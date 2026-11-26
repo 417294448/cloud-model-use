@@ -14,13 +14,13 @@
     "title": "OpenAI 模型选择指南 2026",
     "eyebrow": "OPENAI MODEL SELECTION GUIDE · 2026",
     "h1": "OpenAI 模型选择指南",
-    "hero_desc": "96+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-11-17 同步）",
+    "hero_desc": "100+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-11-26 同步）",
     "home_href": "./index.html",
     "home_title": "返回模型价格对比工具",
     "home_label": "对比工具",
     "stats": [
       {
-        "num": "96",
+        "num": "100",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -36,9 +36,9 @@
       }
     ],
     "footer_title": "OpenAI 模型选择指南",
-    "footer_updated": "2026-11-17",
+    "footer_updated": "2026-11-26",
     "footer_rules": "版本号越大越新 · mini = 省钱 · pro = 增强 · codex = 编程 · nano = 极速 · o 系列 = 推理 · realtime = 实时音频",
-    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-11-17 同步）"
+    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-11-26 同步）"
   },
   "sections": [
     {
@@ -211,7 +211,7 @@
       "id": "frontier",
       "title": "Frontier 前沿模型",
       "icon": "i-spark",
-      "desc": "OpenAI 最先进的模型，推荐用于大多数任务。GPT-6 系列（Astra / Sol / Luna）与 6.1 刷新版（gpt-6.1-sol / gpt-6.1-terra）为最新旗舰，同时支持 Chat Completions 与 Responses API；GPT-5.6 系列（2026-07 发布）支持多智能体编排（预览）与计算机使用，其工具调用请通过 <span class=\"mono\">Responses API</span>（Chat Completions 与函数工具不能同时使用，除非 <span class=\"mono\">reasoning_effort=none</span>）",
+      "desc": "OpenAI 最先进的模型，推荐用于大多数任务。GPT-6.2 系列（gpt-6.2-astra / gpt-6.2-sol）为最新旗舰，GPT-6 / 6.1 系列（Astra / Sol / Luna）紧随其后，同时支持 Chat Completions 与 Responses API；GPT-5.6 系列（2026-07 发布）支持多智能体编排（预览）与计算机使用，其工具调用请通过 <span class=\"mono\">Responses API</span>（Chat Completions 与函数工具不能同时使用，除非 <span class=\"mono\">reasoning_effort=none</span>）",
       "kind": "table",
       "columns": [
         "模型 ID",
@@ -238,6 +238,52 @@
         "mdesc"
       ],
       "rows": [
+        [
+          {
+            "id": "gpt-6.2-astra",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "expensive",
+          [
+            "text",
+            "image"
+          ],
+          5,
+          4,
+          {
+            "v": "1.05M",
+            "hi": true
+          },
+          "922K",
+          "128K",
+          "GPT-6.2 系列旗舰（Astra 刷新），当前最强通用模型，面向最难的项目端到端交付：深度推理、编码、计算机使用与研究；$8/$40"
+        ],
+        [
+          {
+            "id": "gpt-6.2-sol",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "high",
+          [
+            "text",
+            "image"
+          ],
+          5,
+          4,
+          {
+            "v": "1.05M",
+            "hi": true
+          },
+          "922K",
+          "128K",
+          "GPT-6.2 系列（Sol 刷新），日常与 Agentic 工作主力，支持 Ultrafast 极速模式；$2/$10"
+        ],
         [
           {
             "id": "gpt-6-astra",
@@ -1662,6 +1708,36 @@
       "rows": [
         [
           {
+            "id": "gpt-live-1.1",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "high",
+          {
+            "label": "实时对话",
+            "icon": "i-audio"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          {
+            "t": "plain",
+            "v": "$0.05/分钟"
+          },
+          "全双工多语言语音对话（Live API），较 gpt-live-1 转写更准、跨语言音色更一致；边听边说，推理交由后端模型"
+        ],
+        [
+          {
             "id": "gpt-live-1",
             "badges": [
               "NEW"
@@ -2366,6 +2442,25 @@
         "mdesc"
       ],
       "rows": [
+        [
+          {
+            "id": "omni-moderation-latest",
+            "badges": []
+          },
+          "cheap",
+          {
+            "label": "内容审核",
+            "icon": "i-eye"
+          },
+          [
+            "text",
+            "image"
+          ],
+          3,
+          "—",
+          "免费",
+          "多模态内容审核模型（文本 + 图像），免费调用，识别有害内容"
+        ],
         [
           {
             "id": "text-embedding-3-large",

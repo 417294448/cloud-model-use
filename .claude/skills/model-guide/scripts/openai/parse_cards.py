@@ -21,11 +21,17 @@
 """
 import re, os, sys, json, glob
 
+# 卡片结构（2026-11 页面改版后）：标签 div 内嵌 <span data-catalogue-label>，值 div 紧随其后。
+# 标签可选带 data-catalogue-label/其他属性；值 div 内为若干 <svg>（推理/速度格数）或文本（价格/模态）。
 CARD_RE = re.compile(
-    r'<div class="text-sm font-semibold lg:text-xs lg:text-gray-400 lg:uppercase">([^<]+)</div>'
+    r'<div class="text-sm font-semibold lg:text-xs lg:text-gray-400 lg:uppercase">'
+    r'<span[^>]*>([^<]+)</span></div>'
     r'<div class="flex flex-row items-center gap-2 text-lg font-bold lg:text-2xl">(.*?)'
-    r'(?=<div class="text-sm font-semibold lg:text-xs lg:text-gray-400 lg:uppercase">|</div></div></div>)',
+    r'(?=<div class="text-sm font-semibold lg:text-xs lg:text-gray-400 lg:uppercase">'
+    r'|<div class="hidden h-12 w-px bg-primary-soft|</div></div></div>)',
     re.S)
+# 价格改为两个独立 span（title="$8">$8</span> … title="$40">$40</span>），按 title 属性取值。
+PRICE_TITLE_RE = re.compile(r'title="\$([\d.]+)"')
 PRICE_RE = re.compile(r'\$([\d.]+)\s*•\s*\$([\d.]+)')
 
 
@@ -38,7 +44,8 @@ def parse_file(path):
         n_svg = len(re.findall(r'<svg', val))
         txt = re.sub(r'<svg.*?</svg>', '', val, flags=re.S)
         txt = re.sub(r'<[^>]+>', ' ', txt)
-        data[label.strip()] = (n_svg, re.sub(r'\s+', ' ', txt).strip())
+        title_prices = PRICE_TITLE_RE.findall(val)
+        data[label.strip()] = (n_svg, re.sub(r'\s+', ' ', txt).strip(), title_prices)
     if not data:
         return None
     out = {}
@@ -51,9 +58,13 @@ def parse_file(path):
         out['speed_label'], out['speed_icons'] = data['Speed'][1], data['Speed'][0]
     if 'Price' in data:
         out['price_text'] = data['Price'][1]
-        m = PRICE_RE.search(out['price_text'])
-        out['price_in'] = float(m.group(1)) if m else None
-        out['price_out'] = float(m.group(2)) if m else None
+        titles = data['Price'][2]
+        if len(titles) >= 2:
+            out['price_in'], out['price_out'] = float(titles[0]), float(titles[1])
+        else:
+            m = PRICE_RE.search(out['price_text'])
+            out['price_in'] = float(m.group(1)) if m else None
+            out['price_out'] = float(m.group(2)) if m else None
     if 'Input' in data:
         out['input_modalities'] = data['Input'][1]
     if 'Output' in data:

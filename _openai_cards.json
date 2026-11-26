@@ -1,0 +1,437 @@
+{
+ "models": {
+  "chat-latest": {
+   "reasoning_label": "Intelligence",
+   "reasoning_level_text": "High",
+   "reasoning_icons": 3,
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "price_text": "$5 • $30 Input • Output",
+   "price_in": 5.0,
+   "price_out": 30.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.2-pro": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Slowest",
+   "speed_icons": 1,
+   "price_text": "$21 • $168 Input • Output",
+   "price_in": 21.0,
+   "price_out": 168.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.2": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "price_text": "$1.75 • $14 Input • Output",
+   "price_in": 1.75,
+   "price_out": 14.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.4-mini": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Higher",
+   "reasoning_icons": 4,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$0.75 • $4.5 Input • Output",
+   "price_in": 0.75,
+   "price_out": 4.5,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.4-pro": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Slowest",
+   "speed_icons": 1,
+   "price_text": "$30 • $180 Input • Output",
+   "price_in": 30.0,
+   "price_out": 180.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.4": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "price_text": "$2.5 • $15 Input • Output",
+   "price_in": 2.5,
+   "price_out": 15.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.5-pro": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Slowest",
+   "speed_icons": 1,
+   "price_text": "$30 • $180 Input • Output",
+   "price_in": 30.0,
+   "price_out": 180.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.5": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$5 • $30 Input • Output",
+   "price_in": 5.0,
+   "price_out": 30.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.6-cyber": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$12.5 • $75 Input • Output",
+   "price_in": 12.5,
+   "price_out": 75.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.6-luna": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "High",
+   "reasoning_icons": 3,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$0.2 • $1.2 Input • Output",
+   "price_in": 0.2,
+   "price_out": 1.2,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.6-sol": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$4 • $20 Input • Output",
+   "price_in": 4.0,
+   "price_out": 20.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-5.6-terra": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Higher",
+   "reasoning_icons": 4,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$2 • $12 Input • Output",
+   "price_in": 2.0,
+   "price_out": 12.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-6-astra": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$10 • $50 Input • Output",
+   "price_in": 10.0,
+   "price_out": 50.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-6-cyber": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$20 • $100 Input • Output",
+   "price_in": 20.0,
+   "price_out": 100.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-6-luna": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "High",
+   "reasoning_icons": 3,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$0.1 • $0.5 Input • Output",
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-6-sol": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$2 • $10 Input • Output",
+   "price_in": 2.0,
+   "price_out": 10.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-6.1-sol": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$2 • $10 Input • Output",
+   "price_in": 2.0,
+   "price_out": 10.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-6.1-terra": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$1 • $5 Input • Output",
+   "price_in": 1.0,
+   "price_out": 5.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-6.2-astra": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$8 • $40 Input • Output",
+   "price_in": 8.0,
+   "price_out": 40.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-6.2-sol": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$2 • $10 Input • Output",
+   "price_in": 2.0,
+   "price_out": 10.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "gpt-audio-1.5": {
+   "reasoning_label": "Intelligence",
+   "reasoning_level_text": "Higher",
+   "reasoning_icons": 4,
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "price_text": "$2.5 • $10 Input • Output",
+   "price_in": 2.5,
+   "price_out": 10.0,
+   "input_modalities": "Text, Audio",
+   "output_modalities": "Text, Audio"
+  },
+  "gpt-image-2.5-flare": {
+   "speed_label": "Very fast",
+   "speed_icons": 5,
+   "price_text": "$5 • $30 Input • Output",
+   "price_in": 5.0,
+   "price_out": 30.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Image"
+  },
+  "gpt-image-2.5-sunburst": {
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "price_text": "$5 • $30 Input • Output",
+   "price_in": 5.0,
+   "price_out": 30.0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Image"
+  },
+  "gpt-image-2.6-flare": {
+   "speed_label": "— Not specified",
+   "speed_icons": 0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Image"
+  },
+  "gpt-image-2.6-sunburst": {
+   "speed_label": "— Not specified",
+   "speed_icons": 0,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Image"
+  },
+  "gpt-live-1": {
+   "speed_label": "— Not specified",
+   "speed_icons": 0,
+   "price_text": "$0.05 Active",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Audio, Text",
+   "output_modalities": "Audio, Text"
+  },
+  "gpt-live-1.1": {
+   "speed_label": "— Not specified",
+   "speed_icons": 0,
+   "price_text": "$0.05 Active",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Audio, Text",
+   "output_modalities": "Audio, Text"
+  },
+  "gpt-live-transcribe": {
+   "speed_label": "Very fast",
+   "speed_icons": 5,
+   "price_text": "$0.017 Price",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Audio, Text",
+   "output_modalities": "Text"
+  },
+  "gpt-oss-120b": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Higher",
+   "reasoning_icons": 4,
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "input_modalities": "Text",
+   "output_modalities": "Text"
+  },
+  "gpt-oss-20b": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Higher",
+   "reasoning_icons": 4,
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "input_modalities": "Text",
+   "output_modalities": "Text"
+  },
+  "gpt-realtime-1.5": {
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$4 • $16 Input • Output",
+   "price_in": 4.0,
+   "price_out": 16.0,
+   "input_modalities": "Text, Audio, Image",
+   "output_modalities": "Text, Audio"
+  },
+  "gpt-realtime-2": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$4 • $24 Input • Output",
+   "price_in": 4.0,
+   "price_out": 24.0,
+   "input_modalities": "Text, Audio, Image",
+   "output_modalities": "Text, Audio"
+  },
+  "gpt-realtime-2.1-mini": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Higher",
+   "reasoning_icons": 4,
+   "speed_label": "Very fast",
+   "speed_icons": 5,
+   "price_text": "$0.6 • $2.4 Input • Output",
+   "price_in": 0.6,
+   "price_out": 2.4,
+   "input_modalities": "Text, Audio, Image",
+   "output_modalities": "Text, Audio"
+  },
+  "gpt-realtime-2.1": {
+   "reasoning_label": "Reasoning",
+   "reasoning_level_text": "Highest",
+   "reasoning_icons": 5,
+   "speed_label": "Fast",
+   "speed_icons": 4,
+   "price_text": "$4 • $24 Input • Output",
+   "price_in": 4.0,
+   "price_out": 24.0,
+   "input_modalities": "Text, Audio, Image",
+   "output_modalities": "Text, Audio"
+  },
+  "gpt-realtime-translate": {
+   "speed_label": "Very fast",
+   "speed_icons": 5,
+   "price_text": "$0.034 Price",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Audio",
+   "output_modalities": "Audio, Text"
+  },
+  "gpt-realtime-whisper": {
+   "speed_label": "Very fast",
+   "speed_icons": 5,
+   "price_text": "$0.017 Price",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Audio, Text",
+   "output_modalities": "Text"
+  },
+  "gpt-transcribe": {
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "price_text": "$0.0045 Price",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Audio, Text",
+   "output_modalities": "Text"
+  },
+  "omni-moderation-latest": {
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "input_modalities": "Text, Image",
+   "output_modalities": "Text"
+  },
+  "text-embedding-3-large": {
+   "speed_label": "Slow",
+   "speed_icons": 2,
+   "price_text": "$0.13 Cost",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Text",
+   "output_modalities": "Text"
+  },
+  "text-embedding-3-small": {
+   "speed_label": "Medium",
+   "speed_icons": 3,
+   "price_text": "$0.02 Cost",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Text",
+   "output_modalities": "Text"
+  },
+  "text-embedding-ada-002": {
+   "speed_label": "Slow",
+   "speed_icons": 2,
+   "price_text": "$0.1 Cost",
+   "price_in": null,
+   "price_out": null,
+   "input_modalities": "Text",
+   "output_modalities": "Text"
+  }
+ },
+ "skipped": []
+}

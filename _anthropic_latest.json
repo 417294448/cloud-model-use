@@ -1,0 +1,65 @@
+[
+  {
+    "family": "fable",
+    "latest": "5.2",
+    "versions": [
+      "5.2",
+      "5.1",
+      "5"
+    ],
+    "model_id": "claude-fable-5-2",
+    "price": {
+      "input": "8",
+      "output": "40"
+    },
+    "source": "https://www.anthropic.com/claude/fable"
+  },
+  {
+    "family": "opus",
+    "latest": "5.5",
+    "versions": [
+      "5.5",
+      "5",
+      "4.8",
+      "4.7",
+      "4.6"
+    ],
+    "model_id": "claude-opus-5-5",
+    "price": {
+      "input": "4",
+      "output": "20"
+    },
+    "source": "https://www.anthropic.com/claude/opus"
+  },
+  {
+    "family": "sonnet",
+    "latest": "5.5",
+    "versions": [
+      "5.5",
+      "5",
+      "4.6",
+      "4.5",
+      "4"
+    ],
+    "model_id": "claude-sonnet-5-5",
+    "price": {
+      "input": "2",
+      "output": "10"
+    },
+    "source": "https://www.anthropic.com/claude/sonnet"
+  },
+  {
+    "family": "haiku",
+    "latest": "5.5",
+    "versions": [
+      "5.5",
+      "4.5"
+    ],
+    "model_id": "claude-haiku-5-5",
+    "price": {
+      "input": "0.10",
+      "output": "0.50"
+    },
+    "source": "https://www.anthropic.com/claude/haiku"
+  }
+]
