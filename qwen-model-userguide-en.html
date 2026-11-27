@@ -623,8 +623,8 @@
       <div class="hero-eyebrow">QWEN MODEL SELECTION GUIDE · 2026</div><div class="lang-switch" role="group" aria-label="language"><a class="lang-opt" href="qwen-model-userguide.html" data-lang-href="qwen-model-userguide.html">中</a><span class="lang-opt on" aria-current="true">EN</span></div>
     </div>
     <h1>Tongyi Qwen Model Selection Guide</h1>
-    <p class="hero-desc">Tongyi Qwen (Qwen) full model family · hybrid thinking · omni-modal · visual generation · full voice pipeline · open-source deployment — Sources: Alibaba Cloud Model Studio official docs <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">Model catalog</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">Classification docs</a> (synced 2026-11-17)</p>
-    <div class="stat-strip"><div class="stat"><span class="stat-num">162</span><span class="stat-label"><svg class="ic"><use href="#i-models"/></svg><span>Models</span></span></div>
+    <p class="hero-desc">Tongyi Qwen (Qwen) full model family · hybrid thinking · omni-modal · visual generation · full voice pipeline · open-source deployment — Sources: Alibaba Cloud Model Studio official docs <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">model catalog</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">pricing</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">category docs</a> (synced 2026-11-27)</p>
+    <div class="stat-strip"><div class="stat"><span class="stat-num">164</span><span class="stat-label"><svg class="ic"><use href="#i-models"/></svg><span>Models</span></span></div>
       <div class="stat-divider"></div>
       <div class="stat"><span class="stat-num">12</span><span class="stat-label"><svg class="ic"><use href="#i-modes"/></svg><span>Categories</span></span></div>
       <div class="stat-divider"></div>
@@ -739,9 +739,9 @@
 <td class="mono-dim">qwen-audio-3.1-asr-flash</td>
 </tr>
 <tr>
-<td>-realtime</td>
-<td class="plain">WebSocket realtime</td>
-<td class="mono-dim">qwen3.5-omni-plus-realtime</td>
+<td>-realtime / -live</td>
+<td class="plain">WebSocket realtime / full-duplex voice</td>
+<td class="mono-dim">qwen3.5-omni-plus-realtime, qwen-audio-3.1-live</td>
 </tr>
 <tr>
 <td>-filetrans / -streaming</td>
@@ -1096,6 +1096,17 @@
 <td><span class="tag"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span>Fast</span></td>
 <td class="plain">—</td>
 <td class="mdesc">Realtime; no FC/web/thinking</td>
+</tr>
+<tr>
+<td><span class="model-id">qwen-audio-3.1-live</span><span class="badge b-new">NEW</span><span class="badge b-rec">Rec</span></td>
+<td><span class="tier-tag t-flag">Flagship</span></td>
+<td><span class="mono-dim">¥0.00333/sec</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span></div></td>
+<td><div class="mods"><span class="tag t-teal mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span><span class="tag t-teal mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span></div></td>
+<td><span class="mono-dim">WebSocket/WebRTC/AOQ</span></td>
+<td><span class="tag"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span>Fast</span></td>
+<td class="plain">FC + task delegation</td>
+<td class="mdesc">Full-duplex realtime voice conversation that keeps talking while tools run and delegates background tasks; billed per second at ¥0.00333/sec (Beijing)</td>
 </tr>
 <tr>
 <td><span class="model-id">qwen-audio-3.1-realtime-plus</span><span class="badge b-new">NEW</span><span class="badge b-rec">Rec</span></td>
@@ -2229,6 +2240,13 @@
 </thead>
 <tbody>
 <tr>
+<td><span class="model-id">qwen-audio-3.1-captioner</span><span class="badge b-new">NEW</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥0.8/¥2.7</span></td>
+<td class="plain">Audio captioning</td>
+<td class="mdesc">Adds time markers to speech, sound effects and background sounds in recordings and describes the acoustic scene of the whole clip; input ¥0.8/1M, output ¥2.7/1M</td>
+</tr>
+<tr>
 <td><span class="model-id">qwen-mt-uni</span><span class="badge b-new">NEW</span></td>
 <td><span class="tier-tag t-flag">Flagship</span></td>
 <td><span class="mono-dim">Text ¥65/1M</span></td>
@@ -2504,7 +2522,7 @@
 <!-- ===== Legacy & Retiring Models ===== -->
 <section class="sec" id="deprecated">
 <div class="sec-head"><svg class="ic"><use href="#i-circle-off"/></svg><h2 class="sec-title">Legacy & Retiring Models</h2></div>
-<p class="sec-desc">Legacy / retired models covered on this page; migrate as recommended and avoid them in new projects. Source: <a href="https://help.aliyun.com/zh/model-studio/speech-recognition" target="_blank" rel="noopener noreferrer">Alibaba Cloud Model Studio official docs</a> (synced 2026-11-17)</p>
+<p class="sec-desc">Legacy / retired models covered on this page; migrate as recommended and avoid them in new projects. Source: <a href="https://help.aliyun.com/zh/model-studio/speech-recognition" target="_blank" rel="noopener noreferrer">Alibaba Cloud Model Studio official docs</a> (synced 2026-11-27)</p>
 <div class="table-panel">
 <table class="deprecated">
 <thead>
@@ -2708,9 +2726,9 @@
 
 <!-- ===== 页脚 ===== -->
 <footer class="footer">
-  <p><b>Tongyi Qwen Model Selection Guide</b> · Last updated 2026-11-17</p>
+  <p><b>Tongyi Qwen Model Selection Guide</b> · Last updated 2026-11-27</p>
   <p class="rules">max = flagship · prime = faster · plus = balanced · flash = budget · qwq = thinking · omni = omni-modal · vl = vision · realtime = realtime</p>
-  <p>Sources: Alibaba Cloud Model Studio official docs <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">Model catalog</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">Classification docs</a> (synced 2026-11-17)</p>
+  <p>Sources: Alibaba Cloud Model Studio official docs <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">model catalog</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">pricing</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">category docs</a> (synced 2026-11-27)</p>
 </footer>
 
 <script>

@@ -14,10 +14,10 @@
     "title": "Tongyi Qwen Model Selection Guide 2026",
     "eyebrow": "QWEN MODEL SELECTION GUIDE · 2026",
     "h1": "Tongyi Qwen Model Selection Guide",
-    "hero_desc": "Tongyi Qwen (Qwen) full model family · hybrid thinking · omni-modal · visual generation · full voice pipeline · open-source deployment — Sources: Alibaba Cloud Model Studio official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model catalog</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">Classification docs</a> (synced 2026-11-17)",
+    "hero_desc": "Tongyi Qwen (Qwen) full model family · hybrid thinking · omni-modal · visual generation · full voice pipeline · open-source deployment — Sources: Alibaba Cloud Model Studio official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">model catalog</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">category docs</a> (synced 2026-11-27)",
     "stats": [
       {
-        "num": "162",
+        "num": "164",
         "icon": "i-models",
         "label": "Models"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Tongyi Qwen Model Selection Guide",
-    "footer_updated": "2026-11-17",
+    "footer_updated": "2026-11-27",
     "footer_rules": "max = flagship · prime = faster · plus = balanced · flash = budget · qwq = thinking · omni = omni-modal · vl = vision · realtime = realtime",
-    "footer_sources": "Sources: Alibaba Cloud Model Studio official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model catalog</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">Classification docs</a> (synced 2026-11-17)"
+    "footer_sources": "Sources: Alibaba Cloud Model Studio official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">model catalog</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">category docs</a> (synced 2026-11-27)"
   },
   "legend_overrides": {
     "ranges": {
@@ -219,9 +219,9 @@
           "qwen-audio-3.1-asr-flash"
         ],
         [
-          "-realtime",
-          "WebSocket realtime",
-          "qwen3.5-omni-plus-realtime"
+          "-realtime / -live",
+          "WebSocket realtime / full-duplex voice",
+          "qwen3.5-omni-plus-realtime, qwen-audio-3.1-live"
         ],
         [
           "-filetrans / -streaming",
@@ -902,6 +902,34 @@
           1,
           "—",
           "Realtime; no FC/web/thinking"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-live",
+            "badges": [
+              "NEW",
+              "Rec"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥0.00333/sec</span>"
+          },
+          [
+            "audio",
+            "text"
+          ],
+          {
+            "items": [
+              "audio",
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          "WebSocket/WebRTC/AOQ",
+          1,
+          "FC + task delegation",
+          "Full-duplex realtime voice conversation that keeps talking while tools run and delegates background tasks; billed per second at ¥0.00333/sec (Beijing)"
         ],
         [
           {
@@ -2644,6 +2672,20 @@
       "rows": [
         [
           {
+            "id": "qwen-audio-3.1-captioner",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥0.8/¥2.7</span>"
+          },
+          "Audio captioning",
+          "Adds time markers to speech, sound effects and background sounds in recordings and describes the acoustic scene of the whole clip; input ¥0.8/1M, output ¥2.7/1M"
+        ],
+        [
+          {
             "id": "qwen-mt-uni",
             "badges": [
               "NEW"
@@ -3104,7 +3146,7 @@
       "title": "Legacy & Retiring Models",
       "icon": "i-circle-off",
       "nav": "Legacy",
-      "desc": "Legacy / retired models covered on this page; migrate as recommended and avoid them in new projects. Source: <a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">Alibaba Cloud Model Studio official docs</a> (synced 2026-11-17)",
+      "desc": "Legacy / retired models covered on this page; migrate as recommended and avoid them in new projects. Source: <a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">Alibaba Cloud Model Studio official docs</a> (synced 2026-11-27)",
       "table_class": "deprecated",
       "columns": [
         "Model ID",
