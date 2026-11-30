@@ -14,13 +14,13 @@
     "title": "OpenAI 模型选择指南 2026",
     "eyebrow": "OPENAI MODEL SELECTION GUIDE · 2026",
     "h1": "OpenAI 模型选择指南",
-    "hero_desc": "98+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-11-27 同步）",
+    "hero_desc": "99+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-11-30 同步）",
     "home_href": "./index.html",
     "home_title": "返回模型价格对比工具",
     "home_label": "对比工具",
     "stats": [
       {
-        "num": "98",
+        "num": "99",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -36,9 +36,9 @@
       }
     ],
     "footer_title": "OpenAI 模型选择指南",
-    "footer_updated": "2026-11-27",
+    "footer_updated": "2026-11-30",
     "footer_rules": "版本号越大越新 · mini = 省钱 · pro = 增强 · codex = 编程 · nano = 极速 · o 系列 = 推理 · realtime = 实时音频",
-    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-11-27 同步）"
+    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-11-30 同步）"
   },
   "sections": [
     {
@@ -1708,9 +1708,10 @@
       "rows": [
         [
           {
-            "id": "gpt-live-1",
+            "id": "gpt-live-1.1",
             "badges": [
-              "NEW"
+              "NEW",
+              "推荐"
             ]
           },
           "high",
@@ -1734,7 +1735,35 @@
             "t": "plain",
             "v": "$0.05/分钟"
           },
-          "全双工语音对话（Live API），边听边说，推理与工具调用交由后端模型"
+          "GPT-Live 1.1（2026-11-19 API）：全双工语音对话升级版，跨语言口音与音色更一致、语音转写更准确；活跃 $0.05/分钟，待机 $0.02/分钟"
+        ],
+        [
+          {
+            "id": "gpt-live-1",
+            "badges": []
+          },
+          "high",
+          {
+            "label": "实时对话",
+            "icon": "i-audio"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          {
+            "t": "plain",
+            "v": "$0.05/分钟"
+          },
+          "全双工语音对话（Live API），边听边说，推理与工具调用交由后端模型；待机（WebRTC 暂停推理）$0.02/分钟"
         ],
         [
           {

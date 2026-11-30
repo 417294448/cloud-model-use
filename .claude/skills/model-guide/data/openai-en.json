@@ -14,13 +14,13 @@
     "title": "OpenAI Model Selection Guide 2026",
     "eyebrow": "OPENAI MODEL SELECTION GUIDE · 2026",
     "h1": "OpenAI Model Selection Guide",
-    "hero_desc": "98+ models · multimodal · reasoning · context window · price tiers — Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-11-27)",
+    "hero_desc": "99+ models · multimodal · reasoning · context window · price tiers — Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-11-30)",
     "home_href": "./index.html",
     "home_title": "Back to model comparison tool",
     "home_label": "Compare",
     "stats": [
       {
-        "num": "98",
+        "num": "99",
         "icon": "i-models",
         "label": "Models"
       },
@@ -36,9 +36,9 @@
       }
     ],
     "footer_title": "OpenAI Model Selection Guide",
-    "footer_updated": "2026-11-27",
+    "footer_updated": "2026-11-30",
     "footer_rules": "Higher version = newer · mini = budget · pro = enhanced · codex = coding · nano = fastest · o-series = reasoning · realtime = live audio",
-    "footer_sources": "Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-11-27)"
+    "footer_sources": "Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-11-30)"
   },
   "sections": [
     {
@@ -1708,9 +1708,10 @@
       "rows": [
         [
           {
-            "id": "gpt-live-1",
+            "id": "gpt-live-1.1",
             "badges": [
-              "NEW"
+              "NEW",
+              "Rec"
             ]
           },
           "high",
@@ -1734,7 +1735,35 @@
             "t": "plain",
             "v": "$0.05/min"
           },
-          "Full-duplex voice conversation (Live API): listens and speaks at once, delegating reasoning and tool use to a backend model"
+          "GPT-Live 1.1 (API released 2026-11-19): upgraded full-duplex voice conversation with more consistent accents and voices across languages and more accurate transcription; $0.05/min active, $0.02/min standby"
+        ],
+        [
+          {
+            "id": "gpt-live-1",
+            "badges": []
+          },
+          "high",
+          {
+            "label": "Realtime chat",
+            "icon": "i-audio"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          {
+            "t": "plain",
+            "v": "$0.05/min"
+          },
+          "Full-duplex voice conversation (Live API): listens and speaks at once, delegating reasoning and tool use to a backend model; standby (WebRTC with inference paused) is $0.02/min"
         ],
         [
           {

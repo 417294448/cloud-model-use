@@ -620,8 +620,8 @@
       <div class="hero-eyebrow">OPENAI MODEL SELECTION GUIDE · 2026</div><div class="lang-switch" role="group" aria-label="language"><a class="lang-opt" href="openai-model-userguide.html" data-lang-href="openai-model-userguide.html">中</a><span class="lang-opt on" aria-current="true">EN</span></div>
     </div>
     <h1>OpenAI Model Selection Guide</h1>
-    <p class="hero-desc">98+ models · multimodal · reasoning · context window · price tiers — Sources: <a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener noreferrer">OpenAI official docs</a> · <a href="https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure" target="_blank" rel="noopener noreferrer">Azure AI Foundry docs</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule" target="_blank" rel="noopener noreferrer">Azure model retirement</a> (synced 2026-11-27)</p>
-    <div class="stat-strip"><div class="stat"><span class="stat-num">98</span><span class="stat-label"><svg class="ic"><use href="#i-models"/></svg><span>Models</span></span></div>
+    <p class="hero-desc">99+ models · multimodal · reasoning · context window · price tiers — Sources: <a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener noreferrer">OpenAI official docs</a> · <a href="https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure" target="_blank" rel="noopener noreferrer">Azure AI Foundry docs</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule" target="_blank" rel="noopener noreferrer">Azure model retirement</a> (synced 2026-11-30)</p>
+    <div class="stat-strip"><div class="stat"><span class="stat-num">99</span><span class="stat-label"><svg class="ic"><use href="#i-models"/></svg><span>Models</span></span></div>
       <div class="stat-divider"></div>
       <div class="stat"><span class="stat-num">9</span><span class="stat-label"><svg class="ic"><use href="#i-modes"/></svg><span>Categories</span></span></div>
       <div class="stat-divider"></div>
@@ -1581,14 +1581,24 @@
 </thead>
 <tbody>
 <tr>
-<td><span class="model-id">gpt-live-1</span><span class="badge b-new">NEW</span></td>
+<td><span class="model-id">gpt-live-1.1</span><span class="badge b-new">NEW</span><span class="badge b-rec">Rec</span></td>
 <td><span class="tag t-amber price-ico" title="Costly"><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span></td>
 <td><span class="flow"><svg class="ic"><use href="#i-audio"/></svg><span class="fl">Realtime chat</span></span></td>
 <td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
 <td><div class="mods"><span class="tag t-teal mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag t-teal mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
 <td><span class="tag t-teal"><svg class="ic"><use href="#i-bolt"/></svg>Fast</span></td>
 <td class="plain">$0.05/min</td>
-<td class="mdesc">Full-duplex voice conversation (Live API): listens and speaks at once, delegating reasoning and tool use to a backend model</td>
+<td class="mdesc">GPT-Live 1.1 (API released 2026-11-19): upgraded full-duplex voice conversation with more consistent accents and voices across languages and more accurate transcription; $0.05/min active, $0.02/min standby</td>
+</tr>
+<tr>
+<td><span class="model-id">gpt-live-1</span></td>
+<td><span class="tag t-amber price-ico" title="Costly"><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span></td>
+<td><span class="flow"><svg class="ic"><use href="#i-audio"/></svg><span class="fl">Realtime chat</span></span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td><div class="mods"><span class="tag t-teal mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag t-teal mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td><span class="tag t-teal"><svg class="ic"><use href="#i-bolt"/></svg>Fast</span></td>
+<td class="plain">$0.05/min</td>
+<td class="mdesc">Full-duplex voice conversation (Live API): listens and speaks at once, delegating reasoning and tool use to a backend model; standby (WebRTC with inference paused) is $0.02/min</td>
 </tr>
 <tr>
 <td><span class="model-id">gpt-live-transcribe</span><span class="badge b-new">NEW</span><span class="badge b-rec">Rec</span></td>
@@ -2266,9 +2276,9 @@
 
 <!-- ===== 页脚 ===== -->
 <footer class="footer">
-  <p><b>OpenAI Model Selection Guide</b> · Last updated 2026-11-27</p>
+  <p><b>OpenAI Model Selection Guide</b> · Last updated 2026-11-30</p>
   <p class="rules">Higher version = newer · mini = budget · pro = enhanced · codex = coding · nano = fastest · o-series = reasoning · realtime = live audio</p>
-  <p>Sources: <a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener noreferrer">OpenAI official docs</a> · <a href="https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure" target="_blank" rel="noopener noreferrer">Azure AI Foundry docs</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule" target="_blank" rel="noopener noreferrer">Azure model retirement</a> (synced 2026-11-27)</p>
+  <p>Sources: <a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener noreferrer">OpenAI official docs</a> · <a href="https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure" target="_blank" rel="noopener noreferrer">Azure AI Foundry docs</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule" target="_blank" rel="noopener noreferrer">Azure model retirement</a> (synced 2026-11-30)</p>
 </footer>
 
 <script>
