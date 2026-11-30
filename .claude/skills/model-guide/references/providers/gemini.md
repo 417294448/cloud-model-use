@@ -9,15 +9,20 @@
 
 - 来源优先级
 - 可达性：Google 文档的代理通道
+- 快照新鲜度与遗漏复盘（2026-11-30）
 - 各页面内容与用途
 - 价格口径与档位映射
 - 数据注意点
 
 ## 来源优先级
 
-1. `ai.google.dev/gemini-api/docs/models` — **模型清单的唯一权威来源**：全部端点、Stable/Preview 状态、Shut down 标记（页面底部标注 Last updated 日期）
-2. `ai.google.dev/gemini-api/docs/pricing` — **价格的唯一权威来源**：Free/Paid Tier、Standard/Batch/Flex/Priority 四档计费、促销价与生效日期、Grounding 费率
-3. `ai.google.dev/gemini-api/docs/deprecations` — **关停计划的唯一权威来源**：每个模型的弃用公告日期、关停日期（最早可能日期）、官方推荐替代；已关停模型灰底标注
+1. `ai.google.dev/gemini-api/docs/models` — **模型清单的权威来源**：全部端点、Stable/Preview 状态、Shut down 标记（页面底部标注 Last updated 日期）
+2. `ai.google.dev/gemini-api/docs/pricing` — **价格的权威来源**：Free/Paid Tier、Standard/Batch/Flex/Priority 四档计费、促销价与生效日期、Grounding 费率
+3. `ai.google.dev/gemini-api/docs/deprecations` — **关停计划的权威来源**：每个模型的弃用公告日期、关停日期（最早可能日期）、官方推荐替代；已关停模型灰底标注
+4. `aistudio.google.com/docs/pricing` — **AI Studio 定价页**：与 docs pricing 交叉核对（新版模型常先在此可见）；沙箱直连可能不可达，需浏览器/WebFetch 加缓存破坏参数
+5. Google 官方发布博客（`blog.google/.../gemini-models/*`）— **新模型首发来源**：如 Gemini 4 Carbon（2026-11-10）、Hydrogen（2026-11-12）、Neon（2026-11-18）均先于模型清单页更新；模型清单页滞后时以发布博客 + AI Studio 定价页补录
+
+> **新模型发现规则**：模型清单页仍是主来源，但必须与 AI Studio 定价页和发布博客交叉核对；三者任一出现新模型即视为官方新增，不能因 models 页未列出就判定“无变更”。
 
 ## 可达性：Google 文档的代理通道
 
@@ -36,13 +41,36 @@
 
 公共代理均有**速率限制**（连续调用几次后会限流），`scripts/gemini/fetch_docs.py` 已固化**多代理轮询重试**机制（cors.sh → corsproxy.org → allorigins 循环，最多 6 次）。备用方案：若全部失效，`GET https://generativelanguage.googleapis.com/v1beta/models`（需 API key）可列模型清单。
 
-**备用通道（2026-08-30 实测）**：代理通道可能**全部失效**（cors.sh 400/302、corsproxy.org 广告页、corsproxy.io 401、allorigins 522，`fetch_docs.py` 输出为广告垃圾页需弃用），此时可用 IDE 的 **WebFetch 工具直连 `ai.google.dev/gemini-api/docs/{models,pricing,deprecations}`**（实测直连成功，三页均含 Last updated 日期），再按本文件解析规则人工解析。
+**备用通道（2026-08-30 实测）**：代理通道可能**全部失效**（cors.sh 400/302、corsproxy.org 广告页、corsproxy.io 401、allorigins 522，`fetch_docs.py` 输出为广告垃圾页需弃用），此时可用 IDE 的 **WebFetch 工具直连 `ai.google.dev/gemini-api/docs/{models,pricing,deprecations}?v=fresh1`**（必须加 `?v=fresh1` 缓存破坏参数，否则会返回数月前旧快照；实测直连成功，三页均含 Last updated 日期），再按本文件解析规则人工解析，并运行 `verify_models.py` 兜底。
 
 **allorigins 间歇可用（2026-09-01 实测）**：`api.allorigins.win` 对 `ai.google.dev` 的成功率约为 **1/9**（其余返回 520/522/16 字节），但**高重试可以拿到全部三页**——models 147KB、pricing 240KB、deprecations 115KB 均成功。抓取时用**间隔 8 秒 + 最多 20 次重试**的脚本（见 SKILL.md 工作流 B 说明），判定成功标准是 HTTP 200 且 size > 100KB（防止限流页/广告页误判）；`corsproxy.org` 本轮对 Google 源站返回 VPN 广告页（92KB），`proxy.cors.sh` 302，均不可用。
 
 **allorigins 关键用法（2026-09-22 实测，必读）**：`api.allorigins.win/raw?url=` 的 **url 参数必须对目标 URL 整体 URL-encode**（`urllib.parse.quote(url, safe='')`）——不编码时直接 522，编码后首次或数次重试即 200。实测 models 页 151KB（try2 成功）、pricing 页 243KB（给目标追加 `?v=1` 换缓存键后在 try2 成功）。脚本内建议：目标 URL 池轮换（`pricing` / `pricing?v=1` / `pricing?hl=en`）+ 编码 + 间隔 5-6 秒重试 80 次内必成。**WebFetch 回退亦需加缓存破坏参数**（`?v=fresh1`）——不加会返回数月前的旧快照（曾返回 2026-06 版本）；加了即返回当日最新（可与页面 `Last updated` 核对）。
 
 **r.jina.ai 通道可用（2026-10-14 实测，当前最稳回退）**：当 cors.sh / corsproxy.org / allorigins 全部失效时，`https://r.jina.ai/https://ai.google.dev/gemini-api/docs/<page>` 直连返回 Markdown 正文（含页面底部 `Last updated` 日期与全部表格），无需 API key。本轮即经此通道拿到 models（27KB，Last updated 2026-10-13）/ pricing（80KB）/ deprecations（19KB），比公共代理稳定。
+
+## 快照新鲜度与遗漏复盘（2026-11-30）
+
+**事故**：2026-11-30 核对时发现 `data/gemini.json` 只有 `gemini-4-argon`，漏掉 11-10 / 11-12 / 11-18 发布的 `gemini-4-carbon` / `gemini-4-hydrogen` / `gemini-4-neon`。复抓 models 页显示页脚 `Last updated 2026-10-28 UTC`——公共代理返回了一个月前的旧快照；2026-11-27 的更新也据此错误记录为“Gemini 4 无新增”。
+
+**根因**：
+1. `fetch_docs.py` 只校验体积 >30KB，不校验页面 `Last updated`，旧快照被当作成功结果。
+2. 手工 WebFetch 回退未加 `?v=fresh1` 缓存破坏参数（本文件此前已记录该坑）。
+3. 来源只覆盖 ai.google.dev 三页，未纳入 AI Studio 定价页与发布博客；新模型首发常早于 models 页。
+4. 没有官方模型 ID 与 data JSON 的自动差集校验，人工目测旧页必然漏。
+
+**已固化的防护**：
+- `fetch_docs.py` 每次请求自动追加 `v=fresh<时间戳>`；`models` / `pricing` 会解析 `Last updated`，超过 `--max-age-days`（默认 7 天）的旧快照或缺少 `Last updated` 的广告/错误页直接拒绝并换代理重试；`--allow-stale` 仅供排查。AI Studio 定价页为 SPA，请用浏览器 / WebFetch（`?v=fresh1`）交叉核对。
+- 抓取后必须运行 `scripts/gemini/verify_models.py`，把官方文本中的 `gemini-*` 模型 ID 与 `data/gemini.json` 做差集，缺失即 exit 1。
+- 核对顺序：`fetch_docs.py models pricing` → `verify_models.py` → 发布博客 / AI Studio 定价页交叉确认 → 更新 data → `make_gemini_en.py` → `render_guide.py`。
+
+```bash
+# 标准 Gemini 更新链路（项目根目录执行）
+python .claude/skills/model-guide/scripts/gemini/fetch_docs.py models pricing -o _g_gemini/
+python .claude/skills/model-guide/scripts/gemini/verify_models.py _g_gemini/models.txt _g_gemini/pricing.txt
+python .claude/skills/model-guide/scripts/gemini/make_gemini_en.py
+python .claude/skills/model-guide/scripts/render_guide.py .claude/skills/model-guide/data/gemini.json -o gemini-model-userguide.html
+```
 
 ## 各页面内容与用途
 
@@ -51,6 +79,7 @@
 | models | 端点 ID、Stable/Preview 标记、Shut down 模型清单、命名规则（stable/preview/latest/experimental） |
 | pricing | 输入/输出价（$ / 1M tokens）、促销价截止日期（如 2026 促销价至 2026-12-31）、缓存价、Batch/Flex/Priority 倍率、Grounding 免费额度与费率 |
 | deprecations | 弃用公告日、关停日、替代模型、灰色已关停标注 |
+| AI Studio pricing / Gemini 发布博客 | 新模型发布与定价交叉核对（如 Gemini 4 Carbon / Hydrogen / Neon），models 页滞后时以此补录 |
 
 ## 价格口径与档位映射
 

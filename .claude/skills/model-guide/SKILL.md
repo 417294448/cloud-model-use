@@ -15,7 +15,7 @@ description: 生成或更新大模型选择指南 HTML 页面（model userguide 
 |---|---|---|---|---|---|
 | **OpenAI** | `openai-model-userguide.html` / `openai-model-userguide-en.html` | `data/openai.json` + `data/openai-en.json` | `references/providers/openai.md` | `openai/fetch_models.py` / `openai/parse_cards.py` / `openai/make_openai_en.py` | ✅ 已沉淀（全链路验证通过；**中英双语**） |
 | **阿里 Qwen** | `qwen-model-userguide.html` / `qwen-model-userguide-en.html` | `data/qwen.json` + `data/qwen-en.json` | `references/providers/qwen.md` | `qwen/fetch_docs.py` / `qwen/make_qwen_en.py` | ✅ 已沉淀（全链路验证通过；**中英双语**） |
-| **Google Gemini** | `gemini-model-userguide.html` / `gemini-model-userguide-en.html` | `data/gemini.json` + `data/gemini-en.json` | `references/providers/gemini.md` | `gemini/fetch_docs.py` / `gemini/make_gemini_en.py` | ✅ 已沉淀（全链路验证通过；**中英双语**） |
+| **Google Gemini** | `gemini-model-userguide.html` / `gemini-model-userguide-en.html` | `data/gemini.json` + `data/gemini-en.json` | `references/providers/gemini.md` | `gemini/fetch_docs.py` / `gemini/verify_models.py` / `gemini/make_gemini_en.py` | ✅ 已沉淀（全链路验证通过；**中英双语**；快照新鲜度校验） |
 | **智谱 Z.ai** | `zai-model-userguide.html` / `zai-model-userguide-en.html` | `data/zai.json` + `data/zai-en.json` | `references/providers/zai.md` | `scripts/zai/fetch_docs.py` / `zai/make_zai_en.py` | ✅ 已沉淀（模板生成 + 页面生成全链路验证通过；**中英双语**） |
 | **Anthropic** | `anthropic-model-userguide.html` / `anthropic-model-userguide-en.html` | `data/anthropic.json` + `data/anthropic-en.json` | `references/providers/anthropic.md` | `scripts/anthropic/fetch_models.py` / `scripts/anthropic/make_anthropic_en.py` | ✅ 已沉淀（系列页发现通道 + 模板生成全链路验证通过；**中英双语**） |
 | DeepSeek / 其他 | — | — | 待沉淀 | — | ⬜ 待做 |
@@ -106,11 +106,25 @@ python scripts/sync_dates.py --write .claude/skills/model-guide/data/openai.json
 python scripts/render_guide.py .claude/skills/model-guide/data/openai.json -o openai-model-userguide.html
 ```
 
+### 官方快照新鲜度（2026-11-30 复盘）
+
+Google 文档经公共代理 / WebFetch 可能返回数月前旧快照：本次抓到 models 页 `Last updated 2026-10-28`，导致 11-10 / 11-12 / 11-18 发布的 `gemini-4-carbon` / `gemini-4-hydrogen` / `gemini-4-neon` 全部漏收，diff 仍误记为“无变更”。
+
+- `scripts/gemini/fetch_docs.py` 现在会自动追加 `v=fresh<时间戳>` 缓存破坏参数，并对 `models` / `pricing` 校验页面 `Last updated`；超过 `--max-age-days`（默认 7 天）的旧快照、或缺少 `Last updated` 的广告/错误页直接拒绝并换代理重试（`--allow-stale` 仅供排查）。
+- 抓取后必须运行 `scripts/gemini/verify_models.py`，对官方文本与 `data/gemini.json` 做模型 ID 差集；缺失即 exit 1。
+- 手工 WebFetch 回退必须加 `?v=fresh1`，并与 `aistudio.google.com/docs/pricing`、Google 官方发布博客交叉核对；新模型常先出现在博客/定价页，models 页更新滞后。
+
+```bash
+python .claude/skills/model-guide/scripts/gemini/fetch_docs.py models pricing -o _g_gemini/
+python .claude/skills/model-guide/scripts/gemini/verify_models.py _g_gemini/models.txt _g_gemini/pricing.txt
+```
+
 ### 批量更新全部厂商
 ```bash
 # 1. 并行抓取各厂商官方数据
 python scripts/openai/fetch_models.py
-python scripts/gemini/fetch_docs.py
+python scripts/gemini/fetch_docs.py models pricing -o _g_gemini/
+python scripts/gemini/verify_models.py _g_gemini/models.txt _g_gemini/pricing.txt
 python scripts/qwen/fetch_docs.py
 python scripts/zai/fetch_docs.py overview pricing -o _g_zai/
 
@@ -172,12 +186,13 @@ python scripts/sync_index_stats.py --write     # 差异写回 index.html
 
 改 data JSON 或渲染器，但遵守 `references/page-style.md` 的既有约定（如模态列用纯图标 + title、推理用点阵、价格用阶梯信号条、徽章实心白字、定位列在价格列前）。新增展示维度时先想"与官方哪个字段对应"，保持页面数据可溯源。新增单元格类型时在渲染器 CELL_RENDERERS 注册，并同步提取器 parse_cell。
 
-## 四条硬性约定
+## 五条硬性约定
 
 - **样式不即兴**：所有颜色/字体/组件从 index.html 的 CSS 变量复制，不新造色值。
 - **数据可溯源**：每个模型行的关键指标（推理、速度、价格、上下文）必须能对应到官方页面；官方查不到的（如 Azure-only 的 chat 变体）沿用现有值并在总结中注明"未能验证"。**核对结论要落文档**：更新时先用官方数据与 data JSON 做差异核对（模型清单 / 档位 / 价格 / 上下文 / 关停日期），无变化的厂商在 diff 记录里写明「数据核对一致，无变更」，只有真实变化才改数据。
 - **改动后必校验**：`scripts/check_html.py` 全绿才算完成。**渲染后必核根目录页面**：确认根目录 `<厂商>-model-userguide.html`（及 -en）的同步日期与本次一致（`render_guide.py` 的 `-o` 相对当前工作目录，必须在项目根目录执行，否则页面输出到技能目录内、根目录页面不更新）。
 - **更新必同步双语**：任何对 `<厂商>.json` 的模型/文案修改，都必须跑对应 `make_<厂商>_en.py`（漏翻会告警，补翻译表重跑至无告警）并渲染两页（渲染器自动同步 en 页并跑 `check_bilingual.py` 语义校验）；中英文两版缺一、或 `check_bilingual.py` 不一致即视为未完成。
+- **官方快照必验鲜**：抓取 Google 等易被代理缓存的来源时必须带 `v=fresh<时间戳>` 并校验页面 `Last updated`（`gemini/fetch_docs.py` 已内置，默认 7 天）——旧快照视为抓取失败，不得据此判定“无变更”；同时用 `gemini/verify_models.py` 做官方模型 ID 与 data 的差集校验，并与 AI Studio 定价页 / 官方发布博客交叉核对。
 - **任务结束清场**：skill 执行完毕后清理本次产生的临时抓取文件；缓存目录（如 `_model_pages/`、`_model_md/`）可保留但必须在 `.gitignore` 中声明，避免污染版本控制。
 
 ## 中英文切换（全部提供商已落地）
@@ -243,7 +258,8 @@ data/<厂商>-en.json（en 副本）────────render_guide.py --la
 **Google Gemini 专用**
 - `data/gemini.json` — Gemini 页面数据（唯一事实源；USD 计价；PDF 已作为独立输入模态与 text/image/audio/video 并列）
 - `references/providers/gemini.md` — Google 数据源方法（proxy.cors.sh 通道、三页分工、关停日期语义、PDF 模态标注规则）
-- `scripts/gemini/fetch_docs.py` — 抓取 ai.google.dev 文档页转结构化文本（经 proxy.cors.sh 代理）
+- `scripts/gemini/fetch_docs.py` — 抓取 ai.google.dev 文档页转结构化文本（多代理轮询 + `v=fresh<时间戳>` 缓存破坏 + `Last updated` 快照新鲜度校验，默认 7 天；AI Studio 定价页请用浏览器/WebFetch 交叉核对）
+- `scripts/gemini/verify_models.py` — 官方文本模型 ID 与 `data/gemini.json` 差集校验（缺失模型 exit 1）
 - `data/gemini-en.json` — 英文版页面数据（`make_gemini_en.py` 生成）
 - `scripts/gemini/make_gemini_en.py` — 由 gemini.json 生成 gemini-en.json（翻译表 + 漏翻告警）
 
