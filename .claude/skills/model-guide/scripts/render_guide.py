@@ -1,10 +1,11 @@
 """渲染器：data JSON + guide.template.html → 模型指南 HTML。
 
 用法:
-    python render_guide.py <data.json> [-t 模板路径] [-o 输出.html]
+    python render_guide.py <data.json> [-t 模板路径] [-o 输出.html] [--zh-only] [--no-index]
 
 数据文件结构见 references/data-schema.md（由 extract_guide_data.py 反向提取生成，
-手写新厂商数据时照其结构即可）。渲染后自动跑 check_html.py 校验。
+手写新厂商数据时照其结构即可）。渲染后自动跑 check_html.py 校验，
+并自动调用 render_index.py 重渲根目录 index.html 与数据包（--no-index 关闭）。
 
 设计要点（为什么这样设计）:
     - 模板只有 {{TOKEN}} 占位符，无逻辑；全部分支/循环在渲染器里——零依赖，
@@ -18,6 +19,8 @@ import json, os, re, sys
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_TEMPLATE = os.path.join(SKILL_DIR, 'assets', 'guide.template.html')
+SHARED_CSS = os.path.join(SKILL_DIR, 'assets', 'shared.css.part')   # 与聚合页 index.html 共用的样式
+SITE_JSON = os.path.join(SKILL_DIR, 'assets', 'site.json')          # 厂商名 / logo / 站点名（与聚合页同源）
 
 BRAIN = '<svg class="ic"><use href="#i-brain"/></svg>'
 BOLT = '<svg class="ic"><use href="#i-bolt"/></svg>'
@@ -70,6 +73,8 @@ LABELS = {
                           'modality': '模态能力', 'reasoning': '推理强度', 'price': '价格档位'},
         'price_note': '单位：USD / 1M tokens（输入 / 输出）',
         'updated_label': '最后更新',
+        # 页面外壳（顶栏按钮）
+        'full_guide': '完整指南', 'theme': '切换明暗主题', 'top': '回到顶部',
     },
     'en': {
         'price': {'sky': 'Premium', 'expensive': 'Expensive', 'high': 'Costly',
@@ -84,6 +89,7 @@ LABELS = {
                           'modality': 'Modality', 'reasoning': 'Reasoning', 'price': 'Price'},
         'price_note': 'Unit: USD / 1M tokens (input / output)',
         'updated_label': 'Last updated',
+        'full_guide': 'Full guide', 'theme': 'Toggle theme', 'top': 'Back to top',
     },
 }
 
@@ -311,8 +317,7 @@ def build_lang_switch(meta, lang):
 
     meta.lang_switch = {"zh": {"href": "x.html", "label": "中"},
                         "en": {"href": "x-en.html", "label": "EN"}}
-    当前语言项高亮（.on），其余为跳转链接；链接末尾的 ?embed=1 由页内脚本补齐，
-    保证在 index.html 的 iframe 里切换语言不丢嵌入态。"""
+    当前语言项高亮（.on），其余为跳转链接；页内脚本会把当前查询参数补到链接末尾。"""
     ls = meta.get('lang_switch')
     if not ls:
         return ''
@@ -328,10 +333,33 @@ def build_lang_switch(meta, lang):
     return '<div class="lang-switch" role="group" aria-label="language">' + ''.join(parts) + '</div>'
 
 
-def render(data, template_path=DEFAULT_TEMPLATE, lang='zh'):
+def vendor_shell(meta, vendor, lang):
+    """页面外壳的厂商信息：从 assets/site.json 取厂商名 / logo / 站点名，与聚合页同源。
+    vendor 缺省时从 meta.lang_switch 的文件名（<key>-model-userguide.html）推导；
+    未在 site.json 注册的厂商退化为通用图标，且「完整指南」链到聚合页首页。"""
+    site = json.load(open(SITE_JSON, encoding='utf-8')) if os.path.exists(SITE_JSON) else {'vendors': [], 'i18n': {}}
+    if not vendor:
+        href = (meta.get('lang_switch') or {}).get('zh', {}).get('href', '')
+        vendor = href.split('-model-userguide')[0] if '-model-userguide' in href else ''
+    v = next((x for x in site['vendors'] if x['key'] == vendor), None)
+    brand = site['i18n'].get('brand', {}).get(lang, 'LLM Selection Guide')
+    if v:
+        symbol = f'<symbol id="i-brand" viewBox="0 0 24 24"><path fill="currentColor" d="{v["logo"]}"/></symbol>'
+        name = v['name'].get(lang, v['name'].get('en', vendor))
+        index_href = f'index.html?lang={lang}#/{vendor}'
+    else:
+        symbol = ('<symbol id="i-brand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8">'
+                  '<rect x="4" y="4" width="16" height="16" rx="3"/></g></symbol>')
+        name, index_href = vendor or meta['h1'], f'index.html?lang={lang}'
+    return symbol, name, brand, index_href
+
+
+def render(data, template_path=DEFAULT_TEMPLATE, lang='zh', vendor=None):
     global LANG
     LANG = lang if lang in LABELS else 'zh'
     tpl = open(template_path, encoding='utf-8').read()
+    # 共用样式先内联（其内容不含占位符），再统一替换其余占位符
+    tpl = tpl.replace('{{SHARED_CSS}}', open(SHARED_CSS, encoding='utf-8').read().rstrip())
     meta = data['meta']
 
     # 数据文件可显式声明 lang；否则用参数。仅用于 <html lang> 与切换器高亮
@@ -350,7 +378,8 @@ def render(data, template_path=DEFAULT_TEMPLATE, lang='zh'):
     nav_ids = [s['id'] for s in data['sections'] if s.get('nav')]
     if nav_ids:
         sels = ',\n  '.join(f'body:has(#{i}:target) .nav a[href="#{i}"]' for i in nav_ids)
-        nav_spy_css = f'{sels} {{\n    color: var(--accent-bright);\n    border-bottom-color: var(--accent);\n  }}'
+        nav_spy_css = (f'{sels} {{\n    color: var(--ink);\n    background: var(--surface);\n'
+                       f'    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);\n  }}')
     else:
         nav_spy_css = ''
 
@@ -362,7 +391,17 @@ def render(data, template_path=DEFAULT_TEMPLATE, lang='zh'):
     for sec in data['sections']:
         sections.append(render_section(sec))
 
+    labels = LABELS.get(LANG, LABELS['zh'])
+    brand_symbol, vendor_name, site_brand, index_href = vendor_shell(meta, vendor, page_lang)
+
     repl = {
+        'BRAND_SYMBOL': brand_symbol,
+        'VENDOR_NAME': vendor_name,
+        'SITE_BRAND': site_brand,
+        'INDEX_HREF': index_href,
+        'FULL_GUIDE': labels['full_guide'],
+        'THEME_LABEL': labels['theme'],
+        'TOP_LABEL': labels['top'],
         'HTML_LANG': 'zh-CN' if page_lang == 'zh' else 'en',
         'TITLE': meta['title'],
         'EYEBROW': meta['eyebrow'],
@@ -393,7 +432,8 @@ def render(data, template_path=DEFAULT_TEMPLATE, lang='zh'):
 def _render_one(data_path, out_path, template_path, lang):
     """渲染单页并跑结构校验；校验失败退出"""
     data = json.load(open(data_path, encoding='utf-8'))
-    html = render(data, template_path, lang=lang)
+    vendor = re.sub(r'-en$', '', os.path.splitext(os.path.basename(data_path))[0])   # data/<厂商>(-en).json
+    html = render(data, template_path, lang=lang, vendor=vendor)
     open(out_path, 'w', encoding='utf-8').write(html)
     print(f'rendered: {out_path} ({len(html)} bytes, lang={lang})')
     checker = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'check_html.py')
@@ -408,7 +448,8 @@ def main():
     template_path = DEFAULT_TEMPLATE
     lang = 'zh'
     zh_only = '--zh-only' in sys.argv
-    args = [a for a in sys.argv[2:] if a != '--zh-only']
+    no_index = '--no-index' in sys.argv
+    args = [a for a in sys.argv[2:] if a not in ('--zh-only', '--no-index')]
     i = 0
     while i < len(args):
         if args[i] == '-o':
@@ -437,6 +478,13 @@ def main():
             r = os.system(f'{sys.executable} "{bilingual}" "{data_path}" "{en_data}"')
             if r != 0:
                 sys.exit(1)
+
+    # 聚合页联动：index.html 直接内嵌各厂商数据包（不再 iframe 引用子页），
+    # 数据变更后必须重渲 index 才能生效，故默认自动执行；--no-index 关闭
+    if not no_index:
+        index_renderer = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'render_index.py')
+        if os.system(f'{sys.executable} "{index_renderer}"') != 0:
+            sys.exit(1)
 
 
 if __name__ == '__main__':

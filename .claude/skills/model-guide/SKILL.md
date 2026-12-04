@@ -5,7 +5,7 @@ description: 生成或更新大模型选择指南 HTML 页面（model userguide 
 
 # Model Guide 页面生成与更新技能
 
-本技能沉淀了 cloud-model-use 项目中模型选择指南页的两类工作流。核心原则：**设计风格以 index.html 为唯一基准，模型数据以官方文档为唯一基准**，两者都不凭记忆生成。
+本技能沉淀了 cloud-model-use 项目中模型选择指南页的两类工作流。核心原则：**设计风格以模板为唯一基准（共用样式 `assets/shared.css.part`，布局分别在 `assets/guide.template.html` / `assets/index.template.html`），模型数据以官方文档为唯一基准**，两者都不凭记忆生成。
 
 ## 提供商索引（生成方法按提供商分别沉淀）
 
@@ -20,18 +20,18 @@ description: 生成或更新大模型选择指南 HTML 页面（model userguide 
 | **Anthropic** | `anthropic-model-userguide.html` / `anthropic-model-userguide-en.html` | `data/anthropic.json` + `data/anthropic-en.json` | `references/providers/anthropic.md` | `scripts/anthropic/fetch_models.py` / `scripts/anthropic/make_anthropic_en.py` | ✅ 已沉淀（系列页发现通道 + 模板生成全链路验证通过；**中英双语**） |
 | DeepSeek / 其他 | — | — | 待沉淀 | — | ⬜ 待做 |
 
-**OpenAI、Qwen、Gemini、Z.ai、Anthropic 已完成模板化全链路（官方抓取 → 数据文件 → 渲染页面）。五个独立页面通过根目录 `index.html` 以 Tab 形式聚合（iframe 切换，各页独立维护），当前 Tab 顺序为 OpenAI → Anthropic → Gemini → Qwen → Z.ai。新增厂商接入 index.html 的 Tab 需按「接入 index.html 厂商 Tab」小节维护。用户提到 DeepSeek 等页面时，通用工作流（提取/渲染/校验/设计规范）直接适用，但官方数据源方法尚未沉淀——按「新增提供商指南」补做后再大规模更新。
+**OpenAI、Qwen、Gemini、Z.ai、Anthropic 已完成模板化全链路（官方抓取 → 数据文件 → 渲染页面）。根目录 `index.html` 是由 `scripts/render_index.py` 生成的聚合页（不再 iframe 嵌套子页）：复用同一套单元格渲染器把五家厂商数据预渲染进 `assets/guide-data.<lang>.js`，外壳为「顶栏 + 侧栏（厂商/目录）+ 原生内容区」，支持全站模型/场景检索、深链 `#/<厂商>/<区块>`、明暗主题与中英切换。当前厂商顺序为 OpenAI → Anthropic → Gemini → Qwen → Z.ai（由 `assets/site.json` 决定）。新增厂商接入见「接入 index.html 聚合页」小节。用户提到 DeepSeek 等页面时，通用工作流（提取/渲染/校验/设计规范）直接适用，但官方数据源方法尚未沉淀——按「新增提供商指南」补做后再大规模更新。
 
 ## 新增提供商指南
 
 1. **建数据文件**：若项目已有手写页面（如 gemini/qwen），先 `extract_guide_data.py 页面.html -o data/<厂商>.json` 反向提取并渲染回归验证；没有则复制 `data/openai.json` 改写 meta 与 sections。
 2. **写数据源文档**：研究该厂商官方文档的可达性与结构（直连/代理、指标字段、模态与档位口径），沉淀为 `references/providers/<厂商>.md`，格式参照 `openai.md`。
 3. **（可选）写厂商脚本**：官方有结构化指标数据时写 `fetch_<厂商>_*.py` / `parse_<厂商>_cards.py`；`fill_objective_fields.py` 的映射若需适配厂商语义（如 OpenAI 的 Reasoning vs Intelligence），在该脚本内加厂商分支或写 `fill_<厂商>.py`。
-4. **登记**：更新上表状态。
+4. **登记**：更新上表状态；在 `assets/site.json` 的 `vendors` 追加该厂商（key / 中英名 / 24×24 单色 logo path），独立页顶栏 logo、「完整指南」链接与聚合页侧栏都从这里取。
 
 ## 模板化流水线（首选工作方式）
 
-页面已模板化：`assets/guide.template.html`（骨架+样式）+ `data/<厂商>.json`（唯一事实源）→ `scripts/render_guide.py` 渲染出最终页面。**改内容永远改 data JSON 再渲染，不手改 HTML。**
+页面已模板化：`assets/guide.template.html`（骨架 + 独立页布局样式）+ `assets/shared.css.part`（与聚合页共用的配色/组件样式）+ `data/<厂商>.json`（唯一事实源）→ `scripts/render_guide.py` 渲染出最终页面。**改内容永远改 data JSON 再渲染，不手改 HTML。**
 
 ```
 官方文档 ──fetch/parse──► cards.json ──fill──► data/<厂商>.json ──render──► <厂商>-model-userguide.html
@@ -54,10 +54,10 @@ description: 生成或更新大模型选择指南 HTML 页面（model userguide 
 
 ## 工作流 A：生成新页面
 
-1. **读风格基准**：读取项目根目录 `index.html` 的 `<style>` 区（前 ~1300 行）和 `references/page-style.md`，提取设计体系。不要凭印象写样式——index.html 可能已迭代。
+1. **读风格基准**：读 `assets/shared.css.part`（配色 token / 组件，聚合页与独立页共用）与 `references/page-style.md`；新厂商页直接用 `guide.template.html` 渲染即可，不另写样式。不要凭印象写样式。
 2. **收集内容**：确定厂商与模型清单。若用户给了来源（文档/URL），先抓取整理；没有则按工作流 B 的方法从官方文档获取。
-3. **写文件**：单文件 HTML，内联 `<style>`，结构为：hero 页头（eyebrow + 标题 + 描述 + 统计条）→ 吸顶锚点导航 → 图例 → 快速选型卡片 → 各分类表格 → 弃用表 → 能力矩阵 → 页脚。组件规范见 `references/page-style.md`。
-4. **校验**：运行 `python scripts/check_html.py <文件>`，必须标签配对正确、每张表表头列数 == 数据行单元格数。
+3. **写数据、不写 HTML**：复制 `data/openai.json` 为 `data/<厂商>.json` 填写 meta 与 sections（结构见 `references/data-schema.md`），在 `assets/site.json` 注册厂商，然后 `render_guide.py` 渲染——页面骨架（顶栏锚点导航 → 刊头 → 图例 → 快速选型 → 各分类表格 → 弃用表 → 能力矩阵 → 页脚）与样式全部来自模板，聚合页 `index.html` 随之自动重渲。
+4. **校验**：渲染器自动跑 `check_html.py`（标签配对、每张表表头列数 == 数据行单元格数）与 `render_index.py` 结构校验，必须全绿。
 
 ## 工作流 B：更新数据
 
@@ -80,7 +80,7 @@ description: 生成或更新大模型选择指南 HTML 页面（model userguide 
 - 各厂商有独立的 `data/<厂商>.json` 事实源；
 - 各厂商有独立的官方数据源方法、抓取/解析脚本；
 - 渲染生成独立的 `<厂商>-model-userguide.html`；
-- 根目录 `index.html` 只通过 iframe Tab 聚合五个页面，不依赖页面内容，仅在其**统计数字**（Vendors / Models / Max context）与厂商清单变化时才需要更新——用 `scripts/sync_index_stats.py` 汇总同步统计数字（见「接入 index.html 厂商 Tab」）。
+- 根目录 `index.html` + `assets/guide-data.{zh,en}.js` 由 `scripts/render_index.py` 从全部 data JSON 生成，**内嵌各厂商数据**——任一厂商数据变更都必须重渲 index。`render_guide.py` 渲染完成后会**自动调用** `render_index.py`（`--no-index` 可关闭），统计数字（Vendors / Models / Max context）也在此时汇总注入。
 
 因此可以**单独更新任一厂商**，也可以**批量更新全部厂商**，互不影响。
 
@@ -156,39 +156,40 @@ python scripts/sync_dates.py --write --date 2026-09-01 \
   .claude/skills/model-guide/data/zai.json .claude/skills/model-guide/data/zai-en.json \
   .claude/skills/model-guide/data/anthropic.json .claude/skills/model-guide/data/anthropic-en.json
 
-# 4. 汇总同步 index.html 统计数字（Vendors/Models/Max context，--write 写回；只读运行可核对）
-python scripts/sync_index_stats.py --write
+# 4. 重渲聚合页 index.html + 数据包（render_guide.py 已自动执行；改日期等未经 render_guide 的改动后需手动跑）
+python scripts/render_index.py            # --check 只核对不写盘
 
 # 5. 日期同步涉及翻译表日期时，同步更新 make_<厂商>_en.py 中的日期并重跑 en 数据
 ```
 
 无论单独还是批量更新，模型数据变更都按日期写入同一个 `diff/YYYY-MM-DD.md` 文件，以 `## 提供商` 分节追加。
 
-## 接入 index.html 厂商 Tab
+## 接入 index.html 聚合页
 
-根目录 `index.html` 用 iframe Tab 聚合各厂商指南页（当前顺序：OpenAI → Anthropic → Gemini → Qwen → Z.ai）。**新增厂商接入 Tab 时**，以下四处必须手工同步（统计数字除外，用脚本）：
+根目录 `index.html` 由模板生成，**不要手改**。三层结构：
 
-1. **品牌 logo symbol**：在 `<svg><defs>` 的 `i-brand-*` 系列旁加 `i-brand-<厂商>`（单色 path，取官方/开源单色标识，如 simple-icons 的 anthropic）。Tab 按钮与 `tab-logo` 图标 `<use href="#i-brand-<厂商>">`。
-2. **Tab 按钮 + iframe 面板**：`<button class="tab-btn" data-tab="<厂商>"…>` 与其 `<div class="tab-panel" id="panel-<厂商>"…><iframe src="<厂商>-model-userguide-en.html?embed=1" data-zh-src="…-userguide.html?embed=1" data-en-src="…-userguide-en.html?embed=1" data-zh-title/en-title=…>`；**按钮与面板顺序必须一致**（一处排头一处排尾会造成 Tab 与内容错位）。
-3. **I18N 文案**：JS `I18N` 字典加 `'tab-<厂商>'`（当前英文品牌名即可）；如厂商收录模型显著改变总量，同步更新 `hero-desc`/`meta-desc` 里的厂商枚举与 `N+` 计数（英文侧 `'N+ LLMs'`）。
-4. **meta 厂商枚举**：`keywords`、静态 `og:title`/`twitter:description`/`ld+json` 等若要收录该厂商需一并加入。
-
-**统计数字（Vendors / Models / Max context 及 meta 的 `N+` 计数）**：用 `scripts/sync_index_stats.py` 从各 `data/<厂商>.json` 汇总并写回，不要手工改：
-
-```bash
-python scripts/sync_index_stats.py             # 只读报告，无差异退出 0
-python scripts/sync_index_stats.py --write     # 差异写回 index.html
+```
+assets/site.json ──┐  厂商注册表（key/顺序/中英名/logo path）+ 外壳中英文案 + SEO 字段
+data/<厂商>(-en).json ─┼─ scripts/render_index.py ──► index.html（外壳 + 图标库 + 统计 + 厂商导航）
+assets/index.template.html ┘                        └► assets/guide-data.zh.js / .en.js（各厂商预渲染区块 + 检索索引）
 ```
 
-汇总口径：Vendors = data 中文 JSON 数；Models = Σ 各厂商 meta.stats「收录模型」num 向下取整到 10（如 354→`350+`）；Max context = max 各厂商「最大上下文」num（1.05M/10M 等按数值比较取最大，显示原始串）。README 徽章与简介如同步维护，计数口径一致（当时手工漏改 Vendors=4，脚本沉淀即源于此）。
+- **新增厂商**：只需在 `assets/site.json` 的 `vendors` 追加一项（`key` 与 `data/<key>.json` 同名；`logo` 为 24×24 单色 path，如 simple-icons），然后 `python scripts/render_index.py`。data/ 下存在未注册厂商时渲染器会告警。
+- **外壳文案 / SEO**：改 `site.json` 的 `i18n` / `seo`；文案中的 `{models}` `{vendors}` `{ctx}` 由渲染器按汇总值替换（取代旧版 `N+ LLMs` 正则回写）。
+- **统计口径**（渲染时自动汇总）：Vendors = site.json 注册厂商数；Models = Σ 各厂商「收录模型」num 向下取整到 10（如 361→`360+`）；Max context = 各厂商「最大上下文」按数值比较取最大，显示原始串。README 徽章如同步维护，口径一致。
+- **区块角色**（决定聚合页展示与检索）：`kind=quick` → 快速选型卡片（点击直达对应模型行）；`table_class=rules` → 命名规律；`table_class=deprecated` → 弃用区（目录置灰、检索标 Retired）；`id=matrix` → 能力矩阵（推荐模型可点击直达）；其余 table → 模型表（行带 `data-mid`，进入检索索引）。
+- **校验**：`render_index.py` 对外壳与每个厂商片段跑 `check_html` 同款标签配对 + 表格列数校验；`--check` 只比对生成结果与磁盘文件（有差异退出 1，适合提交前核对）。`scripts/sync_index_stats.py` 保留为兼容入口（无参数 = `--check`，`--write` = 重渲）。
+- **与独立页共用样式**：配色 token、刊头、区块、表格、标签色系、图例都在 `assets/shared.css.part`，`render_index.py` / `render_guide.py` 渲染时各自内联；`index.template.html` 只保留顶栏、侧栏（宽屏可收起为图标轨，状态存 `localStorage['model-guide-side']`；收起按钮 `#railBtn` 放在侧栏顶部，不占顶栏 logo 位；窄屏侧栏为抽屉，由顶栏 `#menuBtn` 汉堡按钮开关）、搜索、深链等聚合页专属布局与脚本。
+- **页面能力**（改模板时勿回退）：全站模型 / 场景检索（`/` 或 Ctrl/⌘+K）、快速选型与能力矩阵点击直达模型行、深链 `#/<厂商>/<区块>`、明暗主题（`localStorage['model-guide-theme']`，与独立页互通）、中英切换（`?lang=zh|en` 直链）。
+- **数据包加载**：外壳按语言用 `<script>` 懒加载 `assets/guide-data.<lang>.js?v=<内容哈希>`，`file://` 直接打开同样可用；数据变化后哈希变化，浏览器缓存自动失效。
 
 ## 工作流 C：局部调整
 
-改 data JSON 或渲染器，但遵守 `references/page-style.md` 的既有约定（如模态列用纯图标 + title、推理用点阵、价格用阶梯信号条、徽章实心白字、定位列在价格列前）。新增展示维度时先想"与官方哪个字段对应"，保持页面数据可溯源。新增单元格类型时在渲染器 CELL_RENDERERS 注册，并同步提取器 parse_cell。
+改 data JSON 或渲染器，但遵守 `references/page-style.md` 的既有约定（如模态列用纯图标 + title、推理用点阵、价格用墨色阶梯信号条、徽章浅底描边、定位色 + 形双编码、定位列在价格列前）；纯视觉调整改 `assets/shared.css.part`，两类页面同时生效。新增展示维度时先想"与官方哪个字段对应"，保持页面数据可溯源。新增单元格类型时在渲染器 CELL_RENDERERS 注册，并同步提取器 parse_cell。
 
 ## 五条硬性约定
 
-- **样式不即兴**：所有颜色/字体/组件从 index.html 的 CSS 变量复制，不新造色值。
+- **样式不即兴**：颜色/字体/组件一律改 `assets/shared.css.part`（两类页面同时生效），不在单个模板里新造色值——色彩分层：外壳（侧栏/刊头/卡片/表格结构）只用墨色灰阶 + 单一强调色 `--accent`（仅交互反馈）；语义色只放在标签上，用 7 个同明度低彩度的「矿物色」token（moss/teal/ochre/clay/rust/indigo/slate）区分徽章、定位、速度两端、生命周期与特性标签；价格格数与推理点数保持墨色；不按厂商上色。
 - **数据可溯源**：每个模型行的关键指标（推理、速度、价格、上下文）必须能对应到官方页面；官方查不到的（如 Azure-only 的 chat 变体）沿用现有值并在总结中注明"未能验证"。**核对结论要落文档**：更新时先用官方数据与 data JSON 做差异核对（模型清单 / 档位 / 价格 / 上下文 / 关停日期），无变化的厂商在 diff 记录里写明「数据核对一致，无变更」，只有真实变化才改数据。
 - **改动后必校验**：`scripts/check_html.py` 全绿才算完成。**渲染后必核根目录页面**：确认根目录 `<厂商>-model-userguide.html`（及 -en）的同步日期与本次一致（`render_guide.py` 的 `-o` 相对当前工作目录，必须在项目根目录执行，否则页面输出到技能目录内、根目录页面不更新）。
 - **更新必同步双语**：任何对 `<厂商>.json` 的模型/文案修改，都必须跑对应 `make_<厂商>_en.py`（漏翻会告警，补翻译表重跑至无告警）并渲染两页（渲染器自动同步 en 页并跑 `check_bilingual.py` 语义校验）；中英文两版缺一、或 `check_bilingual.py` 不一致即视为未完成。
@@ -216,7 +217,7 @@ data/<厂商>-en.json（en 副本）────────render_guide.py --la
   # 只需中文页时加 --zh-only；单独重渲英文页：render_guide.py data/qwen-en.json -o qwen-model-userguide-en.html --lang en
   ```
 - **中英文语义 check（`scripts/check_bilingual.py`，渲染时自动执行）**：① sections 结构镜像（id/kind/columns 长度/row_types/行数）；② 语言中立单元格值一致（model_id、tier、price 档位 key、reasoning、speed、mods、ctx、num、lifecycle——仅当 zh 侧不含中文时强制逐字一致，中文编辑值由 make 脚本漏翻告警兜底）；③ 模型 ID 集合（含弃用表）完全一致；④ en 数据无中文残留。任一项失败渲染即退出。
-- **语言切换器**：`meta.lang_switch`（`{"zh": {"href": "…", "label": "中"}, "en": {"href": "…-en.html", "label": "EN"}}`）声明后，渲染器在页头右上角生成 中/EN 静态互链（当前语言高亮）。链接带 `data-lang-href`，页内脚本自动附加 `?embed=1` 保持嵌入态。**嵌入模式（?embed=1）隐藏页头，切换器随页头不显示**——index.html 的页面右上角（hero 顶部）提供全局语言切换：点击「EN」同时切换**外壳文案**（H1/描述/统计标签/Tab 名/`<title>`，经 `data-i18n` + JS `I18N` 字典）与**全部 iframe**（到 `<厂商>-en.html`，保留 `?embed=1`），并用 `localStorage['model-guide-lang']` 记忆偏好、刷新保持。
+- **语言切换器**：`meta.lang_switch`（`{"zh": {"href": "…", "label": "中"}, "en": {"href": "…-en.html", "label": "EN"}}`）声明后，渲染器在页头右上角生成 中/EN 静态互链（当前语言高亮）。链接带 `data-lang-href`，页内脚本会保留当前查询参数。独立页顶栏另有「完整指南」入口（`index.html?lang=<语言>#/<厂商>`，厂商名与 logo 取自 `assets/site.json`）与明暗切换；旧的 `?embed=1` 嵌入模式已移除。index.html 顶栏右侧的「中 / EN」同时切换**外壳文案**（`site.json` 的 `i18n`，经 `data-i18n*` 属性）与**内容数据包**（懒加载 `guide-data.<lang>.js` 并保持当前厂商与区块），偏好记忆在 `localStorage['model-guide-lang']`；也支持 `?lang=zh|en` 直链。
 - **维护约定**：每次更新 zh 数据后同步跑对应 `make_<厂商>_en.py` 并渲染两页；新增模型/字段的中文文案需补翻译表，否则脚本告警。两份 JSON 存在漂移风险，告警机制用于兜底。
 
 ## 已评估暂缓事项
@@ -226,10 +227,11 @@ data/<厂商>-en.json（en 副本）────────render_guide.py --la
 ## 资源索引
 
 **通用资产（所有提供商共用）**
-- `references/page-style.md` — 设计体系完整规范（CSS 变量、厂商主题色、Hero 装饰元素、组件、档位映射表）
+- `references/page-style.md` — 设计体系规范（色彩分层与矿物色、字体图标、页面骨架、组件、档位映射表）
 - `references/data-schema.md` — data JSON 结构说明（手写/手改数据文件时查阅）
-- `assets/guide.template.html` — 页面模板（CSS + 骨架 + {{占位符}}）
-- `scripts/render_guide.py` — 渲染器（data JSON + template → HTML，自动校验；渲染 zh 数据时若存在对应 `<厂商>-en.json` 自动一并渲染 en 页，`--zh-only` 关闭；`--lang en` 渲染英文标签）
+- `assets/shared.css.part` — 共用样式（配色 token / 刊头 / 区块 / 表格 / 标签色系 / 图例），渲染时内联到两个模板的 `{{SHARED_CSS}}`
+- `assets/guide.template.html` — 独立页模板（骨架 + 布局样式 + {{占位符}}；SVG 图标库也定义在此，聚合页复用）
+- `scripts/render_guide.py` — 渲染器（data JSON + guide 模板 + shared.css.part + site.json → 独立页，自动校验；渲染 zh 数据时若存在对应 `<厂商>-en.json` 自动一并渲染 en 页，`--zh-only` 关闭；`--lang en` 渲染英文标签；结束后自动调用 render_index.py，`--no-index` 关闭）
 - `scripts/extract_guide_data.py` — 反向提取（已有 HTML → data JSON）
 - `scripts/fill_objective_fields.py` — 官方数据自动回填客观字段
 - `scripts/check_html.py` — HTML 结构校验（标签配对 + 表格列数）
@@ -237,7 +239,10 @@ data/<厂商>-en.json（en 副本）────────render_guide.py --la
 - `scripts/check_bilingual.py` — 中英文语义一致性校验（结构镜像 / 语言中立值 / 模型 ID 集合 / en 无中文残留；渲染 zh 时自动执行）
 - `scripts/verify_official.py` — 官方交叉校验（模型存在性、价格声称、遗漏差集归因）
 - `scripts/compare_html.py` — HTML 语义对比（回归验证：忽略注释/空白找差异）
-- `scripts/sync_index_stats.py` — 从各 data JSON 汇总 Vendors/Models/Max context 同步 index.html（只读报告 + `--write` 写回；见「接入 index.html 厂商 Tab」）
+- `assets/site.json` — 聚合页站点注册表（厂商清单/顺序/logo、外壳中英文案、SEO）
+- `assets/index.template.html` — 聚合页模板（顶栏 + 侧栏 + 内容区；检索/深链/主题/语言逻辑）
+- `scripts/render_index.py` — 聚合页渲染器（site.json + 全部 data JSON → index.html + assets/guide-data.{zh,en}.js，含结构校验；`--check` 只核对；render_guide.py 渲染后自动调用）
+- `scripts/sync_index_stats.py` — 兼容入口，转调 render_index.py（无参数核对 / `--write` 重渲）
 
 **OpenAI 专用**
 - `data/openai.json` — OpenAI 页面数据（唯一事实源，也是新厂商的参照样例）

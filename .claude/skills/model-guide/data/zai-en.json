@@ -14,7 +14,7 @@
     "title": "Z.ai Model Selection Guide 2026",
     "eyebrow": "Z.AI MODEL SELECTION GUIDE · 2026",
     "h1": "Z.ai Model Selection Guide",
-    "hero_desc": "Zhipu Z.ai full model family · text generation · multimodal understanding · image/video/voice · vector retrieval — Sources: <a href=\"https://docs.bigmodel.cn/cn/guide/start/model-overview\" target=\"_blank\" rel=\"noopener noreferrer\">BigModel model overview</a> · <a href=\"https://open.bigmodel.cn/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> (synced 2026-11-27)",
+    "hero_desc": "Zhipu Z.ai full lineup · text generation · multimodal understanding · image/video/voice · vector retrieval — Sources: <a href=\"https://docs.bigmodel.cn/cn/guide/start/model-overview\" target=\"_blank\" rel=\"noopener noreferrer\">BigModel model overview</a> · <a href=\"https://open.bigmodel.cn/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> (synced 2026-12-04)",
     "stats": [
       {
         "num": "72+",
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Z.ai Model Selection Guide",
-    "footer_updated": "2026-11-27",
-    "footer_rules": "GLM = Zhipu LLM · higher number = newer · 5.x = latest gen · Flash = budget & fast · Turbo = speed-optimized · Air = lightweight & balanced · V = vision · Cog = generative models",
-    "footer_sources": "Sources: <a href=\"https://docs.bigmodel.cn/cn/guide/start/model-overview\" target=\"_blank\" rel=\"noopener noreferrer\">BigModel model overview</a> · <a href=\"https://open.bigmodel.cn/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> (synced 2026-11-27)"
+    "footer_updated": "2026-12-04",
+    "footer_rules": "GLM = Zhipu LLM · higher number = newer · 5.x = latest gen · Flash = budget & fast · FlashX = enhanced high-speed · Turbo = speed-optimized · Air = lightweight & balanced · V = vision · Legal = legal domain · Cog = generative models",
+    "footer_sources": "Sources: <a href=\"https://docs.bigmodel.cn/cn/guide/start/model-overview\" target=\"_blank\" rel=\"noopener noreferrer\">BigModel model overview</a> · <a href=\"https://open.bigmodel.cn/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> (synced 2026-12-04)"
   },
   "legend_overrides": {
     "ranges": {
@@ -60,7 +60,7 @@
         {
           "icon": "i-chat",
           "task": "Chat / Writing",
-          "model": "GLM-5.3"
+          "model": "GLM-5.4"
         },
         {
           "icon": "i-brain",
@@ -70,12 +70,12 @@
         {
           "icon": "i-code",
           "task": "Coding / software engineering",
-          "model": "GLM-5.3"
+          "model": "GLM-5.4"
         },
         {
           "icon": "i-eye",
           "task": "Image / video understanding",
-          "model": "GLM-5.3-Flash"
+          "model": "GLM-5.4"
         },
         {
           "icon": "i-coin",
@@ -141,10 +141,10 @@
         [
           "GLM prefix",
           "Zhipu general-purpose LLM family",
-          "GLM-5.4, GLM-5.3, GLM-4.7"
+          "GLM-5.4, GLM-4.7"
         ],
         [
-          "Version (4→5→5.4)",
+          "Version number (4→5→5.4)",
           "Higher number = newer and stronger",
           "GLM-4 → GLM-5 → GLM-5.4"
         ],
@@ -156,7 +156,12 @@
         [
           "-FlashX",
           "Enhanced high-speed Flash",
-          "GLM-4.7-FlashX"
+          "GLM-5.3-FlashX, GLM-4.7-FlashX"
+        ],
+        [
+          "-Legal",
+          "Legal-domain optimization",
+          "GLM-5.3-FlashX-Legal"
         ],
         [
           "-Turbo",
@@ -266,15 +271,16 @@
           {
             "id": "GLM-5.4",
             "badges": [
-              "NEW",
-              "Rec"
+              "NEW"
             ]
           },
           "flagship",
-          null,
+          "high",
           [
             "text",
-            "image"
+            "image",
+            "video",
+            "pdf"
           ],
           5,
           3,
@@ -287,15 +293,10 @@
             "hi": true
           },
           "128K",
-          "First flagship built on the Loop Transformer architecture, adding visual understanding with 2-3T-class intelligence; fully available to GLM Coding Plan users, with the pay-as-you-go API opening after safety evaluation"
+          "Latest flagship, the first built on the Loop Transformer architecture; adds vision understanding, reaches 2-3T-level intelligence, with markedly improved general coding"
         ],
         [
-          {
-            "id": "GLM-5.3",
-            "badges": [
-              "NEW"
-            ]
-          },
+          "GLM-5.3",
           "flagship",
           "high",
           [
@@ -312,15 +313,10 @@
             "hi": true
           },
           "128K",
-          "Latest flagship for complex software engineering and long-horizon agent tasks; coding experience 50% better than the previous generation"
+          "Previous-generation flagship for complex software engineering and long-horizon agent tasks; coding experience 50% better than the generation before it"
         ],
         [
-          {
-            "id": "GLM-5.3-Flash",
-            "badges": [
-              "NEW"
-            ]
-          },
+          "GLM-5.3-Flash",
           "balanced",
           "mid",
           [
@@ -343,12 +339,7 @@
           "Native multimodal budget model; natively understands images/videos/files; list price ¥0.8/¥2.8, limited-time 50% off (¥0.4/¥1.4)"
         ],
         [
-          {
-            "id": "GLM-5.3-FlashX",
-            "badges": [
-              "NEW"
-            ]
-          },
+          "GLM-5.3-FlashX",
           "balanced",
           "mid",
           [
@@ -368,32 +359,7 @@
             "hi": true
           },
           "128K",
-          "Faster, smoother GLM-5.3-Flash with up to 200 tokens/s; ¥2/¥7"
-        ],
-        [
-          {
-            "id": "GLM-5.3-FlashX-Legal",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "flagship",
-          null,
-          [
-            "text"
-          ],
-          4,
-          5,
-          {
-            "v": "1M",
-            "hi": true
-          },
-          {
-            "v": "1M",
-            "hi": true
-          },
-          "128K",
-          "Optimized for legal scenarios: legal research, contract review and document drafting; pay-as-you-go pricing not yet published on the official pricing page"
+          "Faster, smoother GLM-5.3-Flash with 200 tokens/s inference; natively understands images, videos and files"
         ],
         [
           "GLM-5.2",
@@ -508,6 +474,26 @@
         "mdesc"
       ],
       "rows": [
+        [
+          "GLM-5.3-FlashX-Legal",
+          "balanced",
+          "mid",
+          [
+            "text"
+          ],
+          4,
+          5,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "128K",
+          "Optimized for legal workflows, covering legal research, contract review and document drafting, with Word/WPS plugin support"
+        ],
         [
           "GLM-4.7",
           "balanced",
@@ -887,7 +873,7 @@
           "GLM-OCR",
           "balanced",
           {
-            "raw": "<span class=\"tag t-green\">¥0.2 / 1M tokens</span>"
+            "raw": "<span class=\"tag t-green\">Input ¥0.2 · Output ¥0.2 / 1M tokens</span>"
           },
           [
             "text",
@@ -964,8 +950,8 @@
           ],
           1,
           5,
-          "16K",
-          "16K",
+          "4K",
+          "4K",
           "1K",
           "Free model with image understanding"
         ]
@@ -1334,28 +1320,6 @@
           "128K",
           "32K",
           "Code completion model"
-        ],
-        [
-          "CharGLM-4",
-          "balanced",
-          "mid",
-          [
-            "text"
-          ],
-          "8K",
-          "4K",
-          "Humanlike chat model"
-        ],
-        [
-          "Emohaa",
-          "balanced",
-          "expensive",
-          [
-            "text"
-          ],
-          "8K",
-          "4K",
-          "Emotional support model"
         ]
       ]
     },
@@ -1488,7 +1452,7 @@
           3,
           "128K",
           "128K",
-          "128K",
+          "96K",
           "Pay-as-you-go API retired; available via fine-tuning and private deployment"
         ],
         [
@@ -1542,6 +1506,34 @@
           "8K",
           "8K",
           "Pay-as-you-go API retired; available via fine-tuning and private deployment"
+        ],
+        [
+          "CharGLM-4",
+          "balanced",
+          "mid",
+          [
+            "text"
+          ],
+          3,
+          3,
+          "8K",
+          "8K",
+          "4K",
+          "No longer listed in official docs or pricing; pay-as-you-go API retired"
+        ],
+        [
+          "Emohaa",
+          "balanced",
+          "expensive",
+          [
+            "text"
+          ],
+          3,
+          3,
+          "8K",
+          "8K",
+          "4K",
+          "No longer listed in official docs or pricing; pay-as-you-go API retired"
         ]
       ]
     },
@@ -1570,8 +1562,8 @@
             "icon": "i-code",
             "text": "Complex coding / software engineering"
           },
+          "GLM-5.4",
           "GLM-5.3",
-          "GLM-5.2",
           "<span class=\"tag t-teal\">Reasoning</span> <span class=\"tag t-green\">Long context</span> <span class=\"mono-dim\">Agent</span>"
         ],
         [
@@ -1579,8 +1571,8 @@
             "icon": "i-brain",
             "text": "Deep reasoning / math derivation"
           },
+          "GLM-5.4",
           "GLM-5.3",
-          "GLM-5.1",
           "<span class=\"tag t-teal\">Best reasoning</span> <span class=\"tag t-green\">128K output</span>"
         ],
         [
@@ -1589,7 +1581,7 @@
             "text": "Long-document processing"
           },
           "GLM-4-Long",
-          "GLM-5.3",
+          "GLM-5.4",
           "<span class=\"tag t-green\">1M context</span> <span class=\"mono-dim\">Low cost</span>"
         ],
         [
@@ -1597,8 +1589,8 @@
             "icon": "i-eye",
             "text": "Image / video understanding"
           },
-          "GLM-5.3-Flash",
-          "GLM-4.6V",
+          "GLM-5.4",
+          "GLM-5.3-FlashX",
           "<span class=\"tag t-teal\">Native multimodal</span> <span class=\"tag t-green\">Video understanding</span>"
         ],
         [

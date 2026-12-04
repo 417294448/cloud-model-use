@@ -3,7 +3,7 @@
 > 本文件是 **Google Gemini 模型**（`gemini-model-userguide.html` / `data/gemini.json`）的数据源方法。
 > 通用流水线（模板/渲染/提取/校验）见 SKILL.md；其他提供商见 `references/providers/<厂商>.md`。
 
-核心结论：**ai.google.dev / cloud.google.com 在本项目网络下直连超时，allorigins 等常用代理对 Google 源站返回 520/522；`proxy.cors.sh` 通道可用**，已由 `scripts/gemini/fetch_docs.py` 固化。
+核心结论：**2026-12-04 实测 ai.google.dev 已可直连（models/pricing/deprecations 与模型详情页均 200），优先直连**；历史通道经验（2026-08/09：直连超时、allorigins 520/522 间歇可用、`proxy.cors.sh` 可用）仅作回退预案。`scripts/gemini/fetch_docs.py` 仍保留多代理轮询。
 
 ## 目录
 
@@ -42,6 +42,8 @@
 公共代理均有**速率限制**（连续调用几次后会限流），`scripts/gemini/fetch_docs.py` 已固化**多代理轮询重试**机制（cors.sh → corsproxy.org → allorigins 循环，最多 6 次）。备用方案：若全部失效，`GET https://generativelanguage.googleapis.com/v1beta/models`（需 API key）可列模型清单。
 
 **备用通道（2026-08-30 实测）**：代理通道可能**全部失效**（cors.sh 400/302、corsproxy.org 广告页、corsproxy.io 401、allorigins 522，`fetch_docs.py` 输出为广告垃圾页需弃用），此时可用 IDE 的 **WebFetch 工具直连 `ai.google.dev/gemini-api/docs/{models,pricing,deprecations}?v=fresh1`**（必须加 `?v=fresh1` 缓存破坏参数，否则会返回数月前旧快照；实测直连成功，三页均含 Last updated 日期），再按本文件解析规则人工解析，并运行 `verify_models.py` 兜底。
+
+**直连恢复（2026-12-04 实测）**：`ai.google.dev` 三页 **可直接 curl（200）**：models 98KB、pricing 183KB、deprecations 89KB；模型详情页 `https://ai.google.dev/gemini-api/docs/models/<model-id>` 亦全部 200（注意路径在 `/gemini-api/docs/models/` 下，`/docs/models/` 会 404）。HTML 为服务端渲染，可直接用 `fetch_docs.py` 的 `to_text()` 规则转文本；`WebFetch` 工具本轮被域名安全策略拦截，curl 直连作为首选通道，代理/WebFetch 仅作回退。
 
 **allorigins 间歇可用（2026-09-01 实测）**：`api.allorigins.win` 对 `ai.google.dev` 的成功率约为 **1/9**（其余返回 520/522/16 字节），但**高重试可以拿到全部三页**——models 147KB、pricing 240KB、deprecations 115KB 均成功。抓取时用**间隔 8 秒 + 最多 20 次重试**的脚本（见 SKILL.md 工作流 B 说明），判定成功标准是 HTTP 200 且 size > 100KB（防止限流页/广告页误判）；`corsproxy.org` 本轮对 Google 源站返回 VPN 广告页（92KB），`proxy.cors.sh` 302，均不可用。
 

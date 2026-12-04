@@ -7,6 +7,8 @@
 更新 OpenAI 模型数据时，两个官方来源各有抓取门道。核心结论：**`developers.openai.com` 现可直连抓取（参照 openai-scratch 方法，requests + 浏览器 UA + 重试，无需代理）；Azure Learn 直连作补充**。
 
 > **通道优先级（2026-09-01 最新实测）**：`developers.openai.com` **直连成功**（列表页 `/api/docs/models/all` 200、约 370KB；详情页 200、约 300-420KB；`.md` Markdown 版本 200、约 3-4KB）——用 `requests.get()` + 浏览器 UA + 指数退避重试即可，**无需 allorigins 代理**。列表页可自动发现全量 slug（当前 96 个），抓取方法已沉淀进 `scripts/openai/fetch_models.py`（列表页解析 + UA 轮换 + 重试 + HTML 有效性校验 + 缓存断点续跑）。此前的历史结论（allorigins 代理失效、curl_cffi/Playwright 被 403 拦截、只能靠 Azure 三页直连）已过时；若未来再次被 Cloudflare 拦截，可回退 Azure 三页直连（见下文"来源 1"）与公共代理方案。**编码坑（2026-09-01 实测）**：详情页响应头不带 charset，`requests` 默认按 ISO-8859-1 解码会把 UTF-8 的 `•`（0xE2 0x80 0xA2）误读成 `â€¢`，导致价格正则匹配失败——必须用 `r.content.decode('utf-8')` 解码。
+>
+> **通道经验（2026-12-04 实测）**：直连仍全绿（列表页 448KB；详情页约 485KB；`.md` 约 3-4KB，均 <2 秒）。**站点结构调整**：① 模型列表页新增末尾 `id="deprecated"` 的 "Deprecated models" 区块（69 张卡片，带 `Deprecated` / `Shut down` 徽章），活跃区块共 39 个 slug（Frontier 4 / Image 4 / Realtime & audio 9 / Daybreak 2 / Open-weight 2 / Embedding 3 / More models 14 / ChatGPT 1；新增 `life-sciences` 空区块）。`fetch_models.py` 的 `CATEGORY_IDS` 未含 deprecated 区块，抓全量弃用模型需显式传 slug。② **详情页指标卡（Reasoning/Intelligence/Speed 点阵）已移除**：`lg:uppercase` 卡标签在 2026-12 版页面中不再存在，`parse_cards.py` 对新页面返回 None——推理/速度档位官方已不提供，只能按模型定位做编辑性估计（在 diff/汇报中注明）。③ 新增权威弃用源 `https://developers.openai.com/api/docs/deprecations`（HTML 446KB，追加 `.md` 返回 64KB），含 Upcoming/Past 两表（Shutdown date / Affected model / Status / Recommended replacement / Notice date），比 Azure 退役计划更新更快，本轮弃用表全部以此为准；Azure 页仍可作 token 数/退役日期的交叉核对。④ 弃用模型详情页 `.md` 头部新增 `Status: Deprecated` / `Status: Shut down` 字段，可直接解析生命周期。
 
 ## 目录
 
@@ -23,7 +25,8 @@
 1. `developers.openai.com/api/docs/models/*` — 模型详情页，含官方指标卡（Reasoning/Speed/Price/Input/Output），是**推理/速度档位的唯一权威来源**
 2. `developers.openai.com/api/docs/models/compare` — 对比页，默认只展示最新系列（如 GPT-5.6 三兄弟）
 3. `learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure` — 模型全清单、上下文/输入/输出 token 数、发布日期、训练数据截止；覆盖 OpenAI 站 404 的模型（chat 变体等）
-4. `learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule` — **模型退役计划**（可直连）：每个模型的版本、生命周期（Deprecated/Retired/Legacy/GA/Preview）、退役日期、官方推荐替代，是弃用表的唯一权威来源；页面"Azure OpenAI"模块即 OpenAI 模型部分
+4. `developers.openai.com/api/docs/deprecations` — **官方弃用计划（2026-12-04 起首选）**：Upcoming/Past 两表给出 Shutdown date、生命周期（Deprecated/Shutdown）、官方推荐替代与 Notice date；追加 `.md` 可直接解析。比 Azure 退役计划更新更快，弃用表以本页为准
+5. `learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule` — **模型退役计划**（可直连，回退/交叉核对）：每个模型的版本、生命周期（Deprecated/Retired/Legacy/GA/Preview）、退役日期、官方推荐替代；页面"Azure OpenAI"模块即 OpenAI 模型部分
 
 **弃用表收录规则**：只展示**本页主表已收录**的模型的弃用/退役信息。官方弃用清单中的历史模型（如 dall-e、babbage-002、text-moderation 等从未出现在本页主表的模型）不收录——弃用表的目的是告诉读者"你正在看的这些模型哪些不能用/何时退役"，无关的历史条目只会稀释信息。更新弃用表时以主表模型 ID 集合做过滤校验（参考实现：收集非弃用表全部 model_id，逐行匹配过滤）。
 
@@ -65,6 +68,8 @@ text = r.content.decode("utf-8")   # 必须 content.decode：响应无 charset �
 模型 slug 与 API 模型 ID 一致（`gpt-5.4`、`gpt-5.2-codex`、`o3-pro`、`gpt-realtime-2.1` 等）。索引页 `/api/docs/models` 可列出当前全部有效 slug。
 
 ## 模型详情页的两种指标卡 DOM 结构
+
+> **2026-12-04 注意**：新版详情页已移除 Reasoning/Intelligence/Speed 指标卡（`lg:uppercase` 标签不再出现），`parse_cards.py` 对新页面返回 None。推理/速度档位改为编辑性估计；价格、上下文、输入/输出 token 与模态仍以 `.md` 为准。下述 DOM 结构仅适用于 2026-09 前后的旧版页面。
 
 **结构 A（详情页主体）**：`lg:uppercase">标签</div>` 后跟指标值。标签为 Reasoning/Intelligence、Speed、Price、Input、Output：
 

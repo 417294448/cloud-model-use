@@ -14,10 +14,10 @@
     "title": "Tongyi Qwen Model Selection Guide 2026",
     "eyebrow": "QWEN MODEL SELECTION GUIDE · 2026",
     "h1": "Tongyi Qwen Model Selection Guide",
-    "hero_desc": "Tongyi Qwen (Qwen) full model family · hybrid thinking · omni-modal · visual generation · full voice pipeline · open-source deployment — Sources: Alibaba Cloud Model Studio official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">model catalog</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">category docs</a> (synced 2026-11-27)",
+    "hero_desc": "Qwen (Tongyi Qianwen) full-family model guide (qwen4 new generation) · hybrid thinking · omni-modal · visual generation · full speech pipeline · open-source deployment — Sources: Alibaba Cloud Bailian official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">Model pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">Category docs</a> (synced 2026-12-04)",
     "stats": [
       {
-        "num": "164",
+        "num": "172",
         "icon": "i-models",
         "label": "Models"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Tongyi Qwen Model Selection Guide",
-    "footer_updated": "2026-11-27",
-    "footer_rules": "max = flagship · prime = faster · plus = balanced · flash = budget · qwq = thinking · omni = omni-modal · vl = vision · realtime = realtime",
-    "footer_sources": "Sources: Alibaba Cloud Model Studio official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">model catalog</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">category docs</a> (synced 2026-11-27)"
+    "footer_updated": "2026-12-04",
+    "footer_rules": "qwen4 = new generation · max = flagship · plus = balanced · flash = budget · omni = omni-modal · vl = vision · asr/tts = speech · realtime = realtime",
+    "footer_sources": "Sources: Alibaba Cloud Bailian official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">Model pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">Category docs</a> (synced 2026-12-04)"
   },
   "legend_overrides": {
     "ranges": {
@@ -65,12 +65,12 @@
         {
           "icon": "i-brain",
           "task": "Deep thinking / reasoning",
-          "model": "qwen3.8-max"
+          "model": "qwen4-max"
         },
         {
           "icon": "i-spark",
           "task": "Top flagship",
-          "model": "qwen3.8-max-prime"
+          "model": "qwen4-max"
         },
         {
           "icon": "i-coin",
@@ -80,7 +80,7 @@
         {
           "icon": "i-code",
           "task": "Expert coding",
-          "model": "qwen3-coder-plus"
+          "model": "qwen3-coder-flash"
         },
         {
           "icon": "i-doc",
@@ -90,7 +90,7 @@
         {
           "icon": "i-eye",
           "task": "Image / video understanding",
-          "model": "qwen3-vl-plus"
+          "model": "qwen4-max"
         },
         {
           "icon": "i-modes",
@@ -156,16 +156,16 @@
         [
           "qwen3.X version number",
           "Higher number = newer and stronger",
-          "qwen3 → qwen3.5 → qwen3.8 → qwen4"
+          "qwen3 → qwen3.8 → qwen4"
         ],
         [
           "-max",
           "Flagship, strongest capability",
-          "qwen4-max"
+          "qwen3.8-max"
         ],
         [
           "-prime",
-          "Prime mode, faster, stronger and pricier",
+          "Accelerated/pro edition (video etc.)",
           "wan3.0-video-prime"
         ],
         [
@@ -191,7 +191,7 @@
         [
           "-coder",
           "Coding",
-          "qwen3-coder-plus"
+          "qwen3-coder-flash"
         ],
         [
           "-long",
@@ -206,7 +206,7 @@
         [
           "-omni",
           "Omni-modal (text/image/audio/video)",
-          "qwen3.5-omni-plus"
+          "qwen3.8-omni-flash"
         ],
         [
           "-ocr",
@@ -219,9 +219,14 @@
           "qwen-audio-3.1-asr-flash"
         ],
         [
-          "-realtime / -live",
-          "WebSocket realtime / full-duplex voice",
-          "qwen3.5-omni-plus-realtime, qwen-audio-3.1-live"
+          "-realtime",
+          "WebSocket realtime",
+          "qwen3.8-omni-flash-realtime"
+        ],
+        [
+          "-live",
+          "Realtime full-duplex voice + task delegation",
+          "qwen-audio-3.1-live"
         ],
         [
           "-filetrans / -streaming",
@@ -322,14 +327,12 @@
             "hi": true
           },
           "131k",
-          "New flagship (Qwen4) for best quality; hybrid thinking, 1M context, ¥10/¥30, 1M free tokens"
+          "New-gen flagship (MoE), thinking on by default, ¥10/¥30"
         ],
         [
           {
             "id": "qwen3.8-max",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "flagship",
           "expensive",
@@ -344,8 +347,8 @@
             "v": "1M",
             "hi": true
           },
-          "64k",
-          "Latest flagship, hybrid thinking on by default, ¥12/¥36"
+          "128k",
+          "Previous-gen flagship, hybrid thinking on by default, ¥12/¥36"
         ],
         [
           {
@@ -366,7 +369,7 @@
             "hi": true
           },
           "64k",
-          "Previous-gen flagship, 50% off for a limited time"
+          "Previous-gen flagship, ¥12/¥36"
         ],
         [
           {
@@ -388,15 +391,13 @@
             "v": "1M",
             "hi": true
           },
-          "64k",
+          "128k",
           "Flagship balanced choice, ¥2/¥8 (20% off, limited time), built-in tools + web"
         ],
         [
           {
             "id": "qwen3.8-27b",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "balanced",
           "high",
@@ -454,7 +455,7 @@
             "hi": true
           },
           "64k",
-          "Previous-gen lightweight, from ¥0.2"
+          "Previous-gen lightweight, from ¥0.2; retires 2027-03-01"
         ],
         [
           {
@@ -475,14 +476,12 @@
             "hi": true
           },
           "64k",
-          "Mature and stable"
+          "Mature and stable; retires 2027-01-19"
         ],
         [
           {
             "id": "qwen3.8-flash",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "budget",
           "mid",
@@ -497,7 +496,7 @@
             "v": "1M",
             "hi": true
           },
-          "64k",
+          "128k",
           "Latest lightweight, hybrid thinking on by default, ¥0.8/¥2.7"
         ],
         [
@@ -546,8 +545,32 @@
         ],
         [
           {
+            "id": "qwen3-coder-flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "mid",
+          [
+            "text",
+            "code"
+          ],
+          4,
+          3,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "—",
+          "Coding-specialized, agentic coding optimized, ¥1/¥4; retires 2027-03-01"
+        ],
+        [
+          {
             "id": "qwen3-coder-plus",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "high",
@@ -562,7 +585,7 @@
             "hi": true
           },
           "64k",
-          "Coding-specialized, agentic coding optimized, ¥4/¥16"
+          "Retired 2026-10-10; migrate to qwen3-coder-flash"
         ],
         [
           {
@@ -581,28 +604,14 @@
             "hi": true
           },
           "8k",
-          "Ultra-long text (tens of millions of chars), ¥0.5/¥2"
-        ],
-        [
-          {
-            "id": "qwen-mt-plus",
-            "badges": []
-          },
-          "balanced",
-          "mid",
-          [
-            "text"
-          ],
-          2,
-          4,
-          "—",
-          "—",
-          "Machine translation, multilingual"
+          "Ultra-long text (tens of millions of chars), ¥0.5/¥2; retires 2027-03-01"
         ],
         [
           {
             "id": "qwen3-max",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "high",
@@ -615,7 +624,30 @@
           2,
           "128K",
           "32k",
-          "Qwen3-generation flagship (legacy), from ¥2.5"
+          "Retired 2026-10-10; migrate to qwen3.7-max / qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen3.8-max-prime",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "flagship",
+          "sky",
+          [
+            "text",
+            "image",
+            "video"
+          ],
+          5,
+          2,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "64k",
+          "No longer listed in official docs/pricing; migrate to qwen4-max"
         ]
       ]
     },
@@ -653,7 +685,7 @@
           {
             "id": "qwq-plus",
             "badges": [
-              "Rec"
+              "Deprecated"
             ]
           },
           "balanced",
@@ -665,7 +697,7 @@
           2,
           "128K",
           "32k",
-          "Thinking-only mode, for logic/math reasoning, ¥1.6/¥4"
+          "Retired 2026-10-10; migrate to qwen3.8-max (hybrid thinking)"
         ]
       ]
     },
@@ -707,7 +739,7 @@
               "Rec"
             ]
           },
-          "balanced",
+          "flagship",
           "mid",
           [
             "text",
@@ -721,20 +753,19 @@
             ],
             "cls": "t-teal"
           },
-          "HTTP",
-          3,
-          "Implicit caching",
-          "New omni-modal flagship; 1M context, hybrid thinking on by default; image/audio/video in, text-only out"
+          "Chat/Responses",
+          5,
+          "FC+web",
+          "New-gen omni-modal, 3h audio / 2h video, ¥0.8/¥2.7"
         ],
         [
           {
             "id": "qwen3.8-omni-flash-realtime",
             "badges": [
-              "NEW",
-              "Rec"
+              "NEW"
             ]
           },
-          "balanced",
+          "flagship",
           "mid",
           [
             "text",
@@ -749,10 +780,10 @@
             ],
             "cls": "t-teal"
           },
-          "WebSocket / WebRTC",
+          "WebSocket",
           1,
           "FC+web+MCP",
-          "Omni-modal realtime edition for live audio/video chat; supports voice cloning"
+          "Realtime audio/video chat with voice cloning"
         ],
         [
           {
@@ -856,83 +887,6 @@
         ],
         [
           {
-            "id": "qwen3-omni-flash",
-            "badges": []
-          },
-          "budget",
-          "mid",
-          [
-            "text",
-            "image",
-            "audio",
-            "video"
-          ],
-          {
-            "items": [
-              "text"
-            ],
-            "cls": "t-teal"
-          },
-          "HTTP",
-          3,
-          "FC",
-          "Supports thinking mode; single input limited to 150s"
-        ],
-        [
-          {
-            "id": "qwen3-omni-flash-realtime",
-            "badges": []
-          },
-          "budget",
-          "high",
-          [
-            "text",
-            "image",
-            "audio",
-            "video"
-          ],
-          {
-            "items": [
-              "text",
-              "audio"
-            ],
-            "cls": "t-teal"
-          },
-          "WebSocket",
-          1,
-          "—",
-          "Realtime; no FC/web/thinking"
-        ],
-        [
-          {
-            "id": "qwen-audio-3.1-live",
-            "badges": [
-              "NEW",
-              "Rec"
-            ]
-          },
-          "flagship",
-          {
-            "raw": "<span class=\"mono-dim\">¥0.00333/sec</span>"
-          },
-          [
-            "audio",
-            "text"
-          ],
-          {
-            "items": [
-              "audio",
-              "text"
-            ],
-            "cls": "t-teal"
-          },
-          "WebSocket/WebRTC/AOQ",
-          1,
-          "FC + task delegation",
-          "Full-duplex realtime voice conversation that keeps talking while tools run and delegates background tasks; billed per second at ¥0.00333/sec (Beijing)"
-        ],
-        [
-          {
             "id": "qwen-audio-3.1-realtime-plus",
             "badges": [
               "NEW",
@@ -954,8 +908,8 @@
           },
           "WebSocket",
           1,
-          "Semantic VAD+FC",
-          "New-gen S2S voice chat flagship; meaningless backchannels will not interrupt"
+          "Semantic VAD+FC+web",
+          "Realtime voice chat flagship, upgraded from 3.0"
         ],
         [
           {
@@ -965,7 +919,7 @@
             ]
           },
           "budget",
-          "mid",
+          "high",
           [
             "audio",
             "text"
@@ -979,8 +933,35 @@
           },
           "WebSocket",
           1,
-          "Semantic VAD+FC",
-          "New cost-sensitive S2S voice chat, ¥1.5/6 input and ¥4.5/12 output (per 1M tokens)"
+          "Semantic VAD+FC+web",
+          "Cost-sensitive voice chat"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-live",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥0.00333/sec</span>"
+          },
+          [
+            "audio",
+            "text"
+          ],
+          {
+            "items": [
+              "audio",
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          "WebSocket",
+          1,
+          "FC+task delegation",
+          "Realtime full-duplex voice chat with background task delegation"
         ],
         [
           {
@@ -1003,14 +984,12 @@
           "WebSocket",
           1,
           "Semantic VAD+FC",
-          "Previous-gen S2S voice chat flagship; meaningless backchannels will not interrupt"
+          "Previous-gen realtime voice flagship"
         ],
         [
           {
             "id": "qwen-audio-3.0-realtime-flash",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "budget",
           "high",
@@ -1028,12 +1007,65 @@
           "WebSocket",
           1,
           "Semantic VAD+FC",
-          "Cost-sensitive voice chat"
+          "Previous-gen cost-sensitive edition"
+        ],
+        [
+          {
+            "id": "qwen3-omni-flash",
+            "badges": []
+          },
+          "budget",
+          "mid",
+          [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          {
+            "items": [
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          "HTTP",
+          3,
+          "FC",
+          "Supports thinking mode; single input limited to 150s; retires 2027-03-01"
+        ],
+        [
+          {
+            "id": "qwen3-omni-flash-realtime",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "budget",
+          "high",
+          [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          "WebSocket",
+          1,
+          "—",
+          "Retired 2026-10-10; migrate to qwen3.8-omni-flash-realtime"
         ],
         [
           {
             "id": "qwen-omni-turbo",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -1052,7 +1084,7 @@
           "HTTP",
           1,
           "—",
-          "Legacy omni-modal; migrate to qwen3.5-omni"
+          "Retired 2026-10-10; migrate to qwen3.8-omni-flash"
         ]
       ]
     },
@@ -1100,15 +1132,12 @@
           ],
           "WebSocket",
           "60",
-          "New-gen realtime interpreting; 60 source languages + 29 speech outputs, image input supported"
+          "Top choice for realtime interpreting; 2.3s latency, 29 speech + 31 text outputs"
         ],
         [
           {
             "id": "qwen3.5-livetranslate-flash-realtime",
-            "badges": [
-              "NEW",
-              "Rec"
-            ]
+            "badges": []
           },
           "balanced",
           {
@@ -1119,7 +1148,7 @@
           ],
           "WebSocket",
           "60",
-          "Top choice for realtime interpreting; 29 speech + 31 text outputs"
+          "Previous-gen realtime interpreting, ¥40/1M"
         ],
         [
           {
@@ -1136,12 +1165,14 @@
           ],
           "HTTP",
           "60",
-          "Audio/video file translation"
+          "Audio/video file translation, ¥40/1M"
         ],
         [
           {
             "id": "qwen3-livetranslate-flash-realtime",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           {
@@ -1152,7 +1183,7 @@
           ],
           "WebSocket",
           "18",
-          "Previous-gen realtime, incl. 5 Chinese dialects"
+          "Retired 2026-10-10; migrate to qwen3.8-livetranslate-flash-realtime"
         ],
         [
           {
@@ -1169,7 +1200,7 @@
           ],
           "HTTP",
           "18",
-          "File mode, video-context aware"
+          "File mode, video-context aware; retires 2027-03-01"
         ]
       ]
     },
@@ -1179,7 +1210,7 @@
       "title": "Vision Understanding Models (VL / OCR)",
       "icon": "i-eye",
       "nav": "Vision",
-      "desc": "Image analysis, video understanding, OCR document extraction. Note: all qwen3.8/3.7/3.6/3.5 models in the Text Generation section also support vision input (1M context, up to 2h video); the VL series adds vision-specialized enhancements",
+      "desc": "Image analysis, video understanding, OCR document extraction. Note: all qwen4/qwen3.8/3.7/3.6/3.5 models in the Text Generation section also support vision input (1M context, up to 2h video); the VL series adds vision-specialized enhancements",
       "columns": [
         "Model ID",
         "Tier",
@@ -1224,12 +1255,14 @@
           "256K",
           "64k",
           "1h video",
-          "Vision flagship, from ¥1/¥10"
+          "Vision flagship, from ¥1/¥10; retires 2027-03-01"
         ],
         [
           {
             "id": "qwen3-vl-flash",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -1243,7 +1276,7 @@
           "256K",
           "64k",
           "1h video",
-          "Lightweight vision"
+          "Retired 2026-10-10; migrate to qwen4-max / qwen3-vl-plus"
         ],
         [
           {
@@ -1284,7 +1317,9 @@
         [
           {
             "id": "qvq-max",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "expensive",
@@ -1297,12 +1332,14 @@
           "—",
           "—",
           "Visual reasoning",
-          "Legacy visual reasoning; capability merged into Qwen3-VL"
+          "Retired 2026-10-10; migrate to qwen3-vl-plus / qwen4-max"
         ],
         [
           {
             "id": "qvq-plus",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "high",
@@ -1315,12 +1352,14 @@
           "—",
           "—",
           "Visual reasoning",
-          "Legacy visual reasoning"
+          "Retired 2026-10-10; migrate to qwen3-vl-plus / qwen4-max"
         ],
         [
           {
             "id": "qwen-vl-max",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "mid",
@@ -1333,12 +1372,14 @@
           "—",
           "—",
           "—",
-          "Legacy VL"
+          "Retired 2026-10-10; migrate to qwen3-vl-plus / qwen4-max"
         ],
         [
           {
             "id": "qwen-vl-plus",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -1351,7 +1392,7 @@
           "—",
           "—",
           "—",
-          "Legacy VL"
+          "Retired 2026-10-10; migrate to qwen3-vl-plus / qwen4-max"
         ]
       ]
     },
@@ -1413,6 +1454,36 @@
           "6",
           "2048x2048",
           "Same as above, faster generation"
+        ],
+        [
+          {
+            "id": "qwen-image-2.1-pro",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          "high",
+          "Yes",
+          "Yes",
+          "6",
+          "2048x2048",
+          "Balanced speed/quality/cost; image-to-image with up to 10 references and transparency"
+        ],
+        [
+          {
+            "id": "qwen-image-2.1-turbo",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "low",
+          "Yes",
+          "Yes",
+          "6",
+          "2048x2048",
+          "Best value; image-to-image with up to 10 references and transparency"
         ],
         [
           {
@@ -1486,7 +1557,9 @@
         [
           {
             "id": "qwen-image-max",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "mid",
@@ -1494,12 +1567,14 @@
           "No",
           "1",
           "1664x928",
-          "Legacy flagship"
+          "Retired 2026-10-10; migrate to qwen-image-3.0-pro"
         ],
         [
           {
             "id": "qwen-image-plus",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -1507,12 +1582,14 @@
           "No",
           "1",
           "1664x928",
-          "Legacy balanced"
+          "Retired 2026-10-10; migrate to qwen-image-3.0"
         ],
         [
           {
             "id": "qwen-image-edit-max",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "mid",
@@ -1520,12 +1597,14 @@
           "Yes",
           "6",
           "2048x2048",
-          "Image editing only"
+          "Retired 2026-10-10; migrate to qwen-image-3.0-pro"
         ],
         [
           {
             "id": "qwen-image-edit-plus",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -1533,7 +1612,7 @@
           "Yes",
           "6",
           "2048x2048",
-          "Lightweight image editing"
+          "Retired 2026-10-10; migrate to qwen-image-3.0"
         ],
         [
           {
@@ -1546,7 +1625,7 @@
           "Yes",
           "4",
           "1440x1440",
-          "Wanxiang text-to-image"
+          "Wanxiang text-to-image; retires 2027-03-01"
         ],
         [
           {
@@ -1559,7 +1638,7 @@
           "Yes",
           "4",
           "1440x1440",
-          "Wanxiang image generation & editing"
+          "Wanxiang image generation & editing; retires 2027-03-01"
         ]
       ]
     },
@@ -1625,7 +1704,7 @@
           "Text-to-video",
           "¥0.6-1/sec",
           "1080P",
-          ""
+          "Retires 2027-03-01"
         ],
         [
           {
@@ -1651,7 +1730,7 @@
           "Reference-to-video (with audio)",
           "¥0.6-1/sec",
           "1080P",
-          ""
+          "Retires 2027-03-01"
         ],
         [
           {
@@ -1704,7 +1783,20 @@
           "Video editing",
           "¥0.9-1.6/sec",
           "1080P",
-          "20% off for a limited time; input + output both billed"
+          "20% off for a limited time; input + output both billed; retires 2027-03-01"
+        ],
+        [
+          {
+            "id": "wan2.7-videoedit",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "Video editing",
+          "¥0.6-1/sec",
+          "1080P",
+          "Input + output both billed; retires 2027-03-01"
         ],
         [
           {
@@ -1715,7 +1807,7 @@
           "Text-to-video",
           "Per-second billing",
           "1080P",
-          "Wanxiang text-to-video"
+          "Wanxiang text-to-video; retires 2027-03-01"
         ],
         [
           {
@@ -1726,7 +1818,20 @@
           "Image-to-video",
           "Per-second billing",
           "1080P",
-          "Wanxiang image-to-video"
+          "Wanxiang image-to-video; retires 2027-03-01"
+        ],
+        [
+          {
+            "id": "wan2.6-i2v-flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          "Image-to-video (with/without audio)",
+          "¥0.15-0.5/sec",
+          "1080P",
+          "With audio ¥0.3-0.5, silent ¥0.15-0.25/sec; retires 2027-03-01"
         ],
         [
           {
@@ -1737,33 +1842,7 @@
           "Reference-to-video",
           "Per-second billing",
           "1080P",
-          "Wanxiang reference-to-video"
-        ],
-        [
-          {
-            "id": "wan2.7-videoedit",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "Video editing",
-          "Per-second billing",
-          "720P/1080P",
-          "Wanxiang video editing, ¥0.6/sec at 720P, ¥1/sec at 1080P"
-        ],
-        [
-          {
-            "id": "wan2.6-i2v-flash",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "Image-to-video",
-          "Per-second billing",
-          "720P",
-          "High-speed image-to-video, ¥0.3/sec at 720P, ¥0.5/sec at 1080P (with audio)"
+          "Wanxiang reference-to-video; retires 2027-03-01"
         ],
         [
           {
@@ -1773,10 +1852,10 @@
             ]
           },
           "balanced",
-          "Reference-to-video",
-          "Per-second billing",
-          "720P",
-          "High-speed reference-to-video, ¥0.3/sec at 720P (with audio)"
+          "Reference-to-video (with/without audio)",
+          "¥0.15-0.5/sec",
+          "1080P",
+          "With audio ¥0.3-0.5, silent ¥0.15-0.25/sec; retires 2027-03-01"
         ],
         [
           {
@@ -1787,7 +1866,7 @@
           "Text-to-video",
           "Per-second billing",
           "1080P",
-          "Previous-gen pro"
+          "Previous-gen pro; retires 2027-03-01"
         ],
         [
           {
@@ -1798,7 +1877,7 @@
           "Image-to-video",
           "Per-second billing",
           "1080P",
-          "Previous-gen pro"
+          "Previous-gen pro; retires 2027-03-01"
         ],
         [
           {
@@ -1809,7 +1888,7 @@
           "First/last-frame video",
           "Per-second billing",
           "720P",
-          "Generated by interpolating first + last frames"
+          "Generated by interpolating first + last frames; retires 2027-03-01"
         ],
         [
           {
@@ -1820,7 +1899,7 @@
           "Audio-to-video",
           "Per-second billing",
           "720P",
-          "Audio-driven digital human/animation"
+          "Audio-driven digital human/animation; retires 2027-03-01"
         ],
         [
           {
@@ -1831,7 +1910,7 @@
           "Motion transfer",
           "Per-second billing",
           "720P",
-          "Transfers video motion to an image character"
+          "Transfers video motion to an image character; retires 2027-03-01"
         ],
         [
           {
@@ -1842,7 +1921,7 @@
           "Character swap",
           "Per-second billing",
           "720P",
-          "Character replacement/swap in video"
+          "Character replacement/swap in video; retires 2027-03-01"
         ],
         [
           {
@@ -1853,7 +1932,7 @@
           "Text-to-video",
           "Per-second billing",
           "720P",
-          "Economy"
+          "Economy; retires 2027-03-01"
         ],
         [
           {
@@ -1864,7 +1943,7 @@
           "Image-to-video",
           "Per-second billing",
           "720P",
-          "Economy"
+          "Economy; retires 2027-03-01"
         ],
         [
           {
@@ -1875,7 +1954,7 @@
           "First/last-frame video",
           "Per-second billing",
           "720P",
-          "Economy"
+          "Economy; retires 2027-03-01"
         ],
         [
           {
@@ -1886,7 +1965,7 @@
           "Video editing",
           "Per-second billing",
           "720P",
-          "Wanxiang video editing"
+          "Wanxiang video editing; retires 2027-03-01"
         ]
       ]
     },
@@ -1920,22 +1999,6 @@
       "rows": [
         [
           {
-            "id": "qwen-audio-3.1-asr-flash-message",
-            "badges": [
-              "NEW",
-              "Rec"
-            ]
-          },
-          "flagship",
-          "Realtime",
-          "WebSocket",
-          "Hotwords+context",
-          "—",
-          "—",
-          "Short-utterance recognition for IME and voice messages; lower first-token latency with text polishing"
-        ],
-        [
-          {
             "id": "qwen-audio-3.1-asr-flash-streaming",
             "badges": [
               "NEW",
@@ -1948,7 +2011,37 @@
           "Hotwords+Prompt",
           "—",
           "Unlimited",
-          "New-gen realtime recognition flagship, 30 languages + 10 Chinese dialects"
+          "Realtime recognition flagship, multilingual incl. dialects"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-asr-flash-message",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          "Realtime",
+          "WebSocket",
+          "Hotwords+Prompt",
+          "—",
+          "Short audio",
+          "IME/voice messages, with text polishing"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-asr-flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "Non-realtime",
+          "HTTP",
+          "Hotwords+Prompt",
+          "Yes",
+          "5 min/2GB",
+          "Short-audio transcription flagship, speaker diarization"
         ],
         [
           {
@@ -1964,22 +2057,7 @@
           "Hotwords+Prompt",
           "Yes",
           "12h/2GB",
-          "New-gen file transcription flagship with speaker diarization"
-        ],
-        [
-          {
-            "id": "qwen-audio-3.1-asr-flash",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "Non-realtime",
-          "HTTP",
-          "Hotwords+Prompt",
-          "Yes",
-          "5 min/2GB",
-          "Short-audio transcription with speaker diarization"
+          "File transcription flagship, speaker diarization"
         ],
         [
           {
@@ -1992,7 +2070,7 @@
           "Hotwords+Prompt",
           "—",
           "Unlimited",
-          "Previous-gen realtime recognition flagship, multilingual incl. dialects"
+          "Previous-gen realtime recognition flagship"
         ],
         [
           {
@@ -2005,7 +2083,7 @@
           "Hotwords+Prompt",
           "Yes",
           "12h/2GB",
-          "Previous-gen file transcription flagship, speaker diarization"
+          "Previous-gen file transcription flagship"
         ],
         [
           {
@@ -2018,7 +2096,7 @@
           "Hotwords+Prompt",
           "—",
           "5 min/2GB",
-          "Previous-gen fast short-audio transcription"
+          "Previous-gen short-audio transcription"
         ],
         [
           {
@@ -2035,8 +2113,10 @@
         ],
         [
           {
-            "id": "fun-asr-mtl-realtime",
-            "badges": []
+            "id": "fun-asr-flash-8k-realtime",
+            "badges": [
+              "NEW"
+            ]
           },
           "balanced",
           "Realtime",
@@ -2044,7 +2124,7 @@
           "Hotwords",
           "—",
           "Unlimited",
-          "FunASR multilingual realtime"
+          "8k telephony, Chinese only"
         ],
         [
           {
@@ -2061,8 +2141,10 @@
         ],
         [
           {
-            "id": "fun-asr-mtl",
-            "badges": []
+            "id": "fun-asr-flash-2026-06-15",
+            "badges": [
+              "NEW"
+            ]
           },
           "balanced",
           "Non-realtime",
@@ -2070,7 +2152,37 @@
           "Hotwords",
           "Yes",
           "12h/2GB",
-          "FunASR multilingual"
+          "FunASR file-mode snapshot, equivalent to fun-asr"
+        ],
+        [
+          {
+            "id": "fun-asr-mtl-realtime",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "Realtime",
+          "WebSocket",
+          "Hotwords",
+          "—",
+          "Unlimited",
+          "Retired 2026-10-10; migrate to fun-asr-realtime / fun-asr"
+        ],
+        [
+          {
+            "id": "fun-asr-mtl",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "Non-realtime",
+          "HTTP",
+          "Hotwords",
+          "Yes",
+          "12h/2GB",
+          "Retired 2026-10-10; migrate to fun-asr-realtime / fun-asr"
         ],
         [
           {
@@ -2083,7 +2195,7 @@
           "—",
           "—",
           "Unlimited",
-          "Supports emotion recognition"
+          "Supports emotion recognition; retires 2027-03-01"
         ],
         [
           {
@@ -2096,7 +2208,7 @@
           "—",
           "—",
           "12h/2GB",
-          "Supports emotion recognition"
+          "Supports emotion recognition; retires 2027-03-01"
         ],
         [
           {
@@ -2109,7 +2221,7 @@
           "—",
           "—",
           "5 min/10MB",
-          "Supports emotion recognition"
+          "Supports emotion recognition; retires 2027-03-01"
         ],
         [
           {
@@ -2150,7 +2262,7 @@
           "—",
           "—",
           "—",
-          "Retiring soon; migrate ASAP"
+          "Retired 2026-10-10; migrate to Fun-ASR / Qwen-ASR"
         ],
         [
           {
@@ -2165,7 +2277,7 @@
           "—",
           "—",
           "—",
-          "Retiring soon; migrate ASAP"
+          "Retired 2026-10-10; migrate to Fun-ASR / Qwen-ASR"
         ],
         [
           {
@@ -2180,7 +2292,7 @@
           "—",
           "—",
           "1 min",
-          "Retiring soon; migrate ASAP"
+          "Retired 2026-10-10; migrate to Fun-ASR / Qwen-ASR"
         ]
       ]
     },
@@ -2216,8 +2328,11 @@
       "rows": [
         [
           {
-            "id": "qwen-audio-3.0-tts-plus",
-            "badges": []
+            "id": "qwen-audio-3.1-tts-plus",
+            "badges": [
+              "NEW",
+              "Rec"
+            ]
           },
           "flagship",
           "high",
@@ -2226,23 +2341,7 @@
           "Yes",
           "Yes",
           "Yes",
-          "Latest TTS flagship, full capability"
-        ],
-        [
-          {
-            "id": "qwen-audio-3.0-tts-flash",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "mid",
-          "Qwen-Audio-TTS",
-          "WS / HTTP",
-          "Yes",
-          "Yes",
-          "Yes",
-          "Lightweight"
+          "Latest TTS flagship, full capability, ¥1.4/10K chars"
         ],
         [
           {
@@ -2258,15 +2357,12 @@
           "Yes",
           "Yes",
           "Yes",
-          "New-gen lightweight TTS, ¥1/10K chars"
+          "Low-latency interaction, emotion and rich-language tags, ¥1.5/¥12 per 1M tokens"
         ],
         [
           {
-            "id": "qwen-audio-3.1-tts-plus",
-            "badges": [
-              "NEW",
-              "Rec"
-            ]
+            "id": "qwen-audio-3.0-tts-plus",
+            "badges": []
           },
           "flagship",
           "high",
@@ -2275,23 +2371,21 @@
           "Yes",
           "Yes",
           "Yes",
-          "New-generation flagship TTS, full capabilities, ¥1.4 per 10K characters"
+          "Previous-gen TTS flagship"
         ],
         [
           {
-            "id": "qwen-audio-3.1-tts-next",
-            "badges": [
-              "NEW"
-            ]
+            "id": "qwen-audio-3.0-tts-flash",
+            "badges": []
           },
-          "flagship",
-          "high",
-          "Qwen-Audio-TTS-Next",
-          "HTTP",
-          "—",
-          "—",
-          "—",
-          "Full-scene sound generation (SFX / ambience), token-billed: ¥6 / ¥12 per 1M tokens"
+          "balanced",
+          "mid",
+          "Qwen-Audio-TTS",
+          "WS / HTTP",
+          "Yes",
+          "Yes",
+          "Yes",
+          "Previous-gen lightweight"
         ],
         [
           {
@@ -2347,7 +2441,7 @@
           "Yes",
           "Yes",
           "—",
-          "Previous-gen pro"
+          "Previous-gen pro; retires 2027-03-01"
         ],
         [
           {
@@ -2375,12 +2469,30 @@
           "—",
           "—",
           "—",
-          "Economy standard synthesis"
+          "Economy standard synthesis; retires 2027-03-01"
+        ],
+        [
+          {
+            "id": "qwen3-tts-flash-realtime",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "low",
+          "Qwen3-TTS",
+          "WebSocket",
+          "—",
+          "—",
+          "—",
+          "Realtime synthesis, ¥1/10K chars"
         ],
         [
           {
             "id": "qwen3-tts-instruct-flash",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -2389,12 +2501,14 @@
           "—",
           "—",
           "Yes",
-          "Instructs tone/emotion/style"
+          "Retired 2026-10-10; migrate to qwen-audio-3.1-tts-plus / tts-flash"
         ],
         [
           {
             "id": "qwen3-tts-vc",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "low",
@@ -2403,12 +2517,14 @@
           "Yes",
           "—",
           "—",
-          "Voice cloning only"
+          "Retired 2026-10-10; migrate to qwen-audio-3.1-tts-plus / tts-flash"
         ],
         [
           {
             "id": "qwen3-tts-vd",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "low",
@@ -2417,12 +2533,30 @@
           "—",
           "Yes",
           "—",
-          "Voice design only"
+          "Retired 2026-10-10; migrate to qwen-audio-3.1-tts-plus / tts-flash"
+        ],
+        [
+          {
+            "id": "qwen-tts-flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "mid",
+          "Qwen-TTS",
+          "HTTP",
+          "—",
+          "—",
+          "—",
+          "Token-billed, ¥1.6/¥10 per 1M tokens"
         ],
         [
           {
             "id": "qwen-tts",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -2431,12 +2565,14 @@
           "—",
           "—",
           "—",
-          "Legacy token-billed version; migrate to Qwen3-TTS"
+          "Retired 2026-10-10; migrate to qwen-tts-flash / qwen-audio-3.1-tts-plus"
         ],
         [
           {
             "id": "qwen-voice-enrollment",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           {
@@ -2447,12 +2583,14 @@
           "—",
           "—",
           "—",
-          "Voice registration and management (prerequisite for voice cloning)"
+          "Retired 2026-10-10; voice cloning/design is built into qwen-audio-3.1-tts"
         ],
         [
           {
             "id": "qwen-voice-design",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           {
@@ -2463,7 +2601,7 @@
           "—",
           "—",
           "—",
-          "Creates new voices from text descriptions, billed per voice"
+          "Retired 2026-10-10; voice cloning/design is built into qwen-audio-3.1-tts"
         ]
       ]
     },
@@ -2654,7 +2792,7 @@
       "title": "Specialized Models",
       "icon": "i-target",
       "nav": "Specialized",
-      "desc": "Vertical-use models for translation, document parsing, deep research, text analysis, world models, 3D generation and decision-making",
+      "desc": "Vertical-use models for translation, document parsing, deep research, decision and audio generation",
       "columns": [
         "Model ID",
         "Tier",
@@ -2672,31 +2810,18 @@
       "rows": [
         [
           {
-            "id": "qwen-audio-3.1-captioner",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          {
-            "raw": "<span class=\"mono-dim\">¥0.8/¥2.7</span>"
-          },
-          "Audio captioning",
-          "Adds time markers to speech, sound effects and background sounds in recordings and describes the acoustic scene of the whole clip; input ¥0.8/1M, output ¥2.7/1M"
-        ],
-        [
-          {
             "id": "qwen-mt-uni",
             "badges": [
-              "NEW"
+              "NEW",
+              "Rec"
             ]
           },
           "flagship",
           {
             "raw": "<span class=\"mono-dim\">Text ¥65/1M</span>"
           },
-          "Unified translation",
-          "Unified multimodal translation, priced by input modality: text ¥65/1M, document ¥20/1M, image ¥32/1M, audio ¥400/1M"
+          "Multimodal translation",
+          "Unified text/document/image/audio translation, priced per modality"
         ],
         [
           {
@@ -2706,7 +2831,49 @@
           "balanced",
           "mid",
           "Machine translation",
-          "Multilingual translation, with terminology injection"
+          "Multilingual translation with terminology injection, ¥1.8/¥5.4"
+        ],
+        [
+          {
+            "id": "qwen-mt-flash",
+            "badges": []
+          },
+          "budget",
+          "mid",
+          "Machine translation",
+          "Lightweight, ¥0.7/¥1.95"
+        ],
+        [
+          {
+            "id": "qwen-mt-turbo",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "budget",
+          "mid",
+          "Machine translation",
+          "Retired 2026-10-10; migrate to qwen-mt-flash"
+        ],
+        [
+          {
+            "id": "qwen-mt-lite",
+            "badges": []
+          },
+          "budget",
+          "mid",
+          "Machine translation",
+          "Economy, ¥0.6/¥1.6"
+        ],
+        [
+          {
+            "id": "qwen-mt-image-2.0",
+            "badges": []
+          },
+          "balanced",
+          "mid",
+          "Image translation",
+          "Translates text in images into multiple languages, ¥0.004/image"
         ],
         [
           {
@@ -2751,62 +2918,26 @@
         [
           {
             "id": "qwen-math-plus",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "high",
           "Math reasoning",
-          "Math/contest problem solving, ¥4/¥12"
+          "Retired 2026-10-10; migrate to qwen3.8-max"
         ],
         [
           {
             "id": "qwen-math-turbo",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "high",
           "Math reasoning",
-          "Lightweight math reasoning, ¥2/¥6"
-        ],
-        [
-          {
-            "id": "qwen-mt-flash",
-            "badges": []
-          },
-          "budget",
-          "mid",
-          "Machine translation",
-          "Lightweight, ¥0.7/¥1.95"
-        ],
-        [
-          {
-            "id": "qwen-mt-lite",
-            "badges": []
-          },
-          "budget",
-          "mid",
-          "Machine translation",
-          "Economy, ¥0.6/¥1.6"
-        ],
-        [
-          {
-            "id": "qwen-mt-turbo",
-            "badges": []
-          },
-          "budget",
-          "mid",
-          "Machine translation",
-          "Speed-optimized, ¥0.7/¥1.95"
-        ],
-        [
-          {
-            "id": "qwen-mt-image-2.0",
-            "badges": []
-          },
-          "balanced",
-          "mid",
-          "Image translation",
-          "Translates text in images into multiple languages, ¥0.004/image"
+          "Retired 2026-10-10; migrate to qwen3.8-max"
         ],
         [
           {
@@ -2818,21 +2949,43 @@
             "raw": "<span class=\"mono-dim\">¥0.002/sec</span>"
           },
           "Music generation",
-          "Generates music from lyrics/prompts, billed per second"
+          "Generates music from lyrics/prompts, billed per second; retires 2027-03-01"
         ],
         [
           {
-            "id": "decision-model-preview",
+            "id": "decision-model",
             "badges": [
               "NEW"
             ]
           },
-          "budget",
+          "balanced",
+          "low",
+          "Structured decision",
+          "Classify/judge/score with probability and confidence; 268K context, ¥0.3/1M input"
+        ],
+        [
           {
-            "raw": "<span class=\"mono-dim\">Free for a limited time</span>"
+            "id": "qwen-audio-3.1-captioner",
+            "badges": [
+              "NEW"
+            ]
           },
-          "Decision analysis",
-          "Structured decision model for high-frequency business judgments: classification, yes/no and scoring in a single forward pass, returning a probability distribution and confidence; free for a limited time in Beijing (cn-north-2)"
+          "balanced",
+          "mid",
+          "Audio tagging",
+          "Speech/SFX/background time tagging and acoustic scene description"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-tts-next",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "high",
+          "Audio generation",
+          "Full sound scenes for podcasts/radio dramas (speech + SFX + ambience)"
         ],
         [
           {
@@ -2843,10 +2996,10 @@
           },
           "flagship",
           {
-            "raw": "<span class=\"mono-dim\">¥0.05/call + ¥0.2/sec</span>"
+            "raw": "<span class=\"mono-dim\">¥0.2/sec</span>"
           },
-          "World exploration",
-          "Real-time interactive open-world model: world creation ¥0.05/call, 480P world experience ¥0.2/sec"
+          "World model",
+          "World exploration, 480P; ¥0.05 per world creation"
         ],
         [
           {
@@ -2857,24 +3010,25 @@
           },
           "flagship",
           {
-            "raw": "<span class=\"mono-dim\">¥2/call + ¥0.35-0.55/sec</span>"
+            "raw": "<span class=\"mono-dim\">¥0.35-0.55/sec</span>"
           },
-          "Realtime directing",
-          "Realtime-directing world model: world creation ¥2/call (without reference image) or ¥0.05/call (with reference image), instruction injection ¥0.1/call, world experience ¥0.35/sec at 480P and ¥0.55/sec at 720P"
+          "World model",
+          "Realtime directing; Singapore/US regions only"
         ],
         [
           {
             "id": "happyoyster-1.0-acting",
             "badges": [
-              "NEW"
+              "NEW",
+              "Preview"
             ]
           },
-          "budget",
+          "flagship",
           {
-            "raw": "<span class=\"mono-dim\">¥0.05/call + ¥0.2-0.3/sec</span>"
+            "raw": "<span class=\"mono-dim\">¥0.2-0.3/sec</span>"
           },
-          "Character acting",
-          "Character-acting world model (invite-only beta): world creation ¥0.05/call, instruction injection ¥0.05/call, world experience ¥0.2/sec at 480P and ¥0.3/sec at 720P"
+          "World model",
+          "Role performance (invite-only); Singapore/US regions only"
         ],
         [
           {
@@ -2885,10 +3039,10 @@
           },
           "flagship",
           {
-            "raw": "<span class=\"mono-dim\">¥0.7-3.5/call</span>"
+            "raw": "<span class=\"mono-dim\">Per-call billing</span>"
           },
           "3D generation",
-          "Third-party 3D generation model (text/image-to-3D): billed per call, standard/ultra + texture ¥0.7-3.5/call"
+          "Single/multi-image to 3D, optional HD textures and high-precision geometry"
         ],
         [
           {
@@ -2897,12 +3051,12 @@
               "NEW"
             ]
           },
-          "flagship",
+          "balanced",
           {
-            "raw": "<span class=\"mono-dim\">¥2.1-4.2/call</span>"
+            "raw": "<span class=\"mono-dim\">Per-call billing</span>"
           },
           "3D generation",
-          "Third-party 3D generation model: billed per call, text/image-to-3D without/with texture ¥2.1-4.2/call"
+          "Text/image to 3D assets"
         ]
       ]
     },
@@ -2932,7 +3086,7 @@
       "rows": [
         [
           {
-            "id": "qwen3.8-2.4t-a95b",
+            "id": "qwen4-35b-a3b",
             "badges": [
               "NEW",
               "OSS"
@@ -2943,8 +3097,23 @@
             "raw": "<span class=\"tag t-green\"><svg class=\"ic\"><use href=\"#i-home\"/></svg>Self-hosted</span>"
           },
           5,
-          "—",
-          "Latest open-source flagship, hybrid thinking on by default"
+          "1M",
+          "Latest open-source flagship (MoE 35B-A3B), hybrid thinking on by default, ¥0.4/¥2.4"
+        ],
+        [
+          {
+            "id": "qwen3.8-2.4t-a95b",
+            "badges": [
+              "OSS"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"tag t-green\"><svg class=\"ic\"><use href=\"#i-home\"/></svg>Self-hosted</span>"
+          },
+          5,
+          "1M",
+          "Open-source flagship, thinking-only, ¥12/¥36"
         ],
         [
           {
@@ -2987,7 +3156,7 @@
           },
           4,
           "32K",
-          "Open-source flagship (MoE 397B-A17B)"
+          "Open-source flagship (MoE 397B-A17B); retires 2027-01-19"
         ],
         [
           {
@@ -3002,7 +3171,7 @@
           },
           3,
           "32K",
-          "Open-source mid-size (MoE 122B-A10B)"
+          "Open-source mid-size (MoE 122B-A10B); retires 2027-03-01"
         ],
         [
           {
@@ -3017,7 +3186,7 @@
           },
           3,
           "32K",
-          "Open-source small (MoE 35B-A3B)"
+          "Open-source small (MoE 35B-A3B); retires 2027-03-01"
         ],
         [
           {
@@ -3032,111 +3201,119 @@
           },
           3,
           "32K",
-          "Open-source dense 27B"
+          "Open-source dense 27B; retires 2027-03-01"
         ],
         [
           {
             "id": "qwen3-next-80b-a3b-instruct",
             "badges": [
-              "OSS"
+              "OSS",
+              "Deprecated"
             ]
           },
           "flagship",
           "mid",
           1,
           "256K",
-          "Qwen3-Next new-gen open-source MoE 80B-A3B, ¥1/¥4"
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-next-80b-a3b-thinking",
             "badges": [
-              "OSS"
+              "OSS",
+              "Deprecated"
             ]
           },
           "flagship",
           "mid",
           4,
           "256K",
-          "Qwen3-Next thinking edition (thinking-only), ¥1/¥10"
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-coder-next",
             "badges": [
-              "OSS"
+              "OSS",
+              "Deprecated"
             ]
           },
           "flagship",
           "mid",
           1,
           "256K",
-          "New open-source coding model, ¥1/¥4"
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-235b-a22b-instruct-2507",
             "badges": [
-              "OSS"
+              "OSS",
+              "Deprecated"
             ]
           },
           "flagship",
           "mid",
           1,
           "256K",
-          "Qwen3 open-source flagship MoE 235B-A22B"
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-235b-a22b-thinking-2507",
             "badges": [
-              "OSS"
+              "OSS",
+              "Deprecated"
             ]
           },
           "flagship",
           "mid",
           4,
           "256K",
-          "Qwen3 open-source thinking flagship, ¥2/¥20"
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-vl-235b-a22b-instruct",
             "badges": [
-              "OSS"
+              "OSS",
+              "Deprecated"
             ]
           },
           "flagship",
           "mid",
           1,
           "256K",
-          "Open-source vision flagship MoE 235B-A22B"
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-vl-235b-a22b-thinking",
             "badges": [
-              "OSS"
+              "OSS",
+              "Deprecated"
             ]
           },
           "flagship",
           "mid",
           4,
           "256K",
-          "Open-source vision thinking flagship"
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-omni-30b-a3b-captioner",
             "badges": [
-              "OSS"
+              "OSS",
+              "Deprecated"
             ]
           },
           "balanced",
           "expensive",
           1,
           "—",
-          "Open-source omni-modal video captioning/description"
+          "Retired 2026-10-10; migrate to qwen-audio-3.1-captioner"
         ]
       ]
     },
@@ -3146,7 +3323,7 @@
       "title": "Legacy & Retiring Models",
       "icon": "i-circle-off",
       "nav": "Legacy",
-      "desc": "Legacy / retired models covered on this page; migrate as recommended and avoid them in new projects. Source: <a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">Alibaba Cloud Model Studio official docs</a> (synced 2026-11-27)",
+      "desc": "The following are legacy/sunset models already covered on this page; migrate per the suggestions and do not use in new projects. Source: <a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">Alibaba Cloud Bailian official docs</a> (synced 2026-12-04)",
       "table_class": "deprecated",
       "columns": [
         "Model ID",
@@ -3164,53 +3341,83 @@
         [
           {
             "id": "sensevoice-v1",
-            "badges": [
-              "Deprecated"
-            ]
+            "badges": []
           },
           "deprecated",
           "fun-asr",
-          "Retiring soon; migrate to Fun-ASR / Qwen-ASR"
+          "Retired 2026-10-10; migrate to Fun-ASR / Qwen-ASR"
         ],
         [
           {
             "id": "gummy-realtime-v1",
-            "badges": [
-              "Deprecated"
-            ]
+            "badges": []
           },
           "deprecated",
           "fun-asr-realtime",
-          "Retiring soon; migrate ASAP"
+          "Retired 2026-10-10; migrate to Fun-ASR / Qwen-ASR"
         ],
         [
           {
             "id": "gummy-chat-v1",
-            "badges": [
-              "Deprecated"
-            ]
+            "badges": []
           },
           "deprecated",
           "fun-asr-realtime",
-          "Retiring soon; migrate ASAP"
+          "Retired 2026-10-10; migrate to Fun-ASR / Qwen-ASR"
         ],
         [
           {
             "id": "qwen-omni-turbo",
             "badges": []
           },
-          "legacy",
-          "qwen3.5-omni-plus",
-          "Legacy omni-modal; capabilities fully upgraded"
+          "deprecated",
+          "qwen3.8-omni-flash",
+          "Retired 2026-10-10; capability migrated to Qwen3.8-Omni"
         ],
         [
           {
             "id": "qwen-tts",
             "badges": []
           },
-          "legacy",
-          "qwen3-tts-flash / qwen-audio-3.0-tts-plus",
-          "Legacy token-billed TTS"
+          "deprecated",
+          "qwen-tts-flash / qwen-audio-3.1-tts-plus",
+          "Retired 2026-10-10; migrate to the new TTS models"
+        ],
+        [
+          {
+            "id": "qvq-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-vl-plus / qwen4-max",
+          "Retired 2026-10-10; visual reasoning merged into qwen4-max"
+        ],
+        [
+          {
+            "id": "qvq-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-vl-plus / qwen4-max",
+          "Retired 2026-10-10; visual reasoning merged into qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen-vl-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-vl-plus / qwen4-max",
+          "Retired 2026-10-10; migrate to qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen-vl-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-vl-plus / qwen4-max",
+          "Retired 2026-10-10; migrate to qwen4-max"
         ],
         [
           {
@@ -3218,7 +3425,7 @@
             "badges": []
           },
           "legacy",
-          "fun-asr-realtime / qwen3-asr-flash-realtime",
+          "fun-asr-realtime / qwen-audio-3.1-asr-flash-streaming",
           "Legacy ASR, migration advised"
         ],
         [
@@ -3227,7 +3434,7 @@
             "badges": []
           },
           "legacy",
-          "fun-asr / qwen3-asr-flash-filetrans",
+          "fun-asr / qwen-audio-3.1-asr-flash-filetrans",
           "Legacy ASR"
         ],
         [
@@ -3241,48 +3448,435 @@
         ],
         [
           {
-            "id": "qvq-max",
-            "badges": []
-          },
-          "legacy",
-          "qwen3-vl-plus",
-          "Visual reasoning merged into Qwen3-VL"
-        ],
-        [
-          {
-            "id": "qvq-plus",
-            "badges": []
-          },
-          "legacy",
-          "qwen3-vl-flash",
-          "Legacy visual reasoning"
-        ],
-        [
-          {
-            "id": "qwen-vl-max",
-            "badges": []
-          },
-          "legacy",
-          "qwen3-vl-plus",
-          "Legacy VL"
-        ],
-        [
-          {
-            "id": "qwen-vl-plus",
-            "badges": []
-          },
-          "legacy",
-          "qwen3-vl-flash",
-          "Legacy VL"
-        ],
-        [
-          {
             "id": "qwen3.8-max-prime",
             "badges": []
           },
           "legacy",
           "qwen4-max",
-          "No longer listed on the official pricing page; new projects should migrate to qwen4-max"
+          "No longer listed in official docs/pricing; migrate to qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen3-coder-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-coder-flash",
+          "Retired 2026-10-10; migrate to qwen3-coder-flash"
+        ],
+        [
+          {
+            "id": "qwen3-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.7-max / qwen4-max",
+          "Retired 2026-10-10; migrate to qwen3.7-max / qwen4-max"
+        ],
+        [
+          {
+            "id": "qwq-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-max",
+          "Retired 2026-10-10; use hybrid-thinking qwen3.8-max"
+        ],
+        [
+          {
+            "id": "qwen3-livetranslate-flash-realtime",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-livetranslate-flash-realtime",
+          "Retired 2026-10-10; migrate to qwen3.8-livetranslate-flash-realtime"
+        ],
+        [
+          {
+            "id": "qwen3-vl-flash",
+            "badges": []
+          },
+          "deprecated",
+          "qwen4-max / qwen3-vl-plus",
+          "Retired 2026-10-10; migrate to qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen-image-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-image-3.0-pro",
+          "Retired 2026-10-10; migrate to qwen-image-3.0-pro"
+        ],
+        [
+          {
+            "id": "qwen-image-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-image-3.0",
+          "Retired 2026-10-10; migrate to qwen-image-3.0"
+        ],
+        [
+          {
+            "id": "qwen-image-edit-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-image-3.0-pro",
+          "Retired 2026-10-10; migrate to qwen-image-3.0-pro"
+        ],
+        [
+          {
+            "id": "qwen-image-edit-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-image-3.0",
+          "Retired 2026-10-10; migrate to qwen-image-3.0"
+        ],
+        [
+          {
+            "id": "fun-asr-mtl",
+            "badges": []
+          },
+          "deprecated",
+          "fun-asr",
+          "Retired 2026-10-10; migrate to fun-asr"
+        ],
+        [
+          {
+            "id": "fun-asr-mtl-realtime",
+            "badges": []
+          },
+          "deprecated",
+          "fun-asr-realtime",
+          "Retired 2026-10-10; migrate to fun-asr-realtime"
+        ],
+        [
+          {
+            "id": "qwen3-tts-instruct-flash",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus / tts-flash",
+          "Retired 2026-10-10; instruct control is built into Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen3-tts-vc",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus",
+          "Retired 2026-10-10; voice cloning is built into Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen3-tts-vd",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus",
+          "Retired 2026-10-10; voice design is built into Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen-voice-design",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus",
+          "Retired 2026-10-10; voice design is built into Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen-voice-enrollment",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus",
+          "Retired 2026-10-10; voice cloning is built into Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen-math-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-max",
+          "Retired 2026-10-10; migrate to qwen3.8-max"
+        ],
+        [
+          {
+            "id": "qwen-math-turbo",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-max",
+          "Retired 2026-10-10; migrate to qwen3.8-max"
+        ],
+        [
+          {
+            "id": "qwen-mt-turbo",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-mt-flash",
+          "Retired 2026-10-10; migrate to qwen-mt-flash"
+        ],
+        [
+          {
+            "id": "qwen3-next-80b-a3b-instruct",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-next-80b-a3b-thinking",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-coder-next",
+            "badges": []
+          },
+          "deprecated",
+          "qwen4-35b-a3b",
+          "Retired 2026-10-10; migrate to qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen3-235b-a22b-instruct-2507",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-235b-a22b-thinking-2507",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-vl-235b-a22b-instruct",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-vl-235b-a22b-thinking",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "Retired 2026-10-10; migrate to qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-omni-30b-a3b-captioner",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-captioner",
+          "Retired 2026-10-10; migrate to qwen-audio-3.1-captioner"
+        ],
+        [
+          {
+            "id": "qwen3.5-plus",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.7-plus",
+          "Retires 2027-01-19; migrate to qwen3.7-plus"
+        ],
+        [
+          {
+            "id": "qwen3.5-397b-a17b",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-35b-a3b",
+          "Retires 2027-01-19; migrate to qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen3.5-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.7-flash",
+          "Retires 2027-03-01; migrate to qwen3.7-flash"
+        ],
+        [
+          {
+            "id": "qwen3.5-122b-a10b",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-35b-a3b",
+          "Retires 2027-03-01; migrate to qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen3.5-27b",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-35b-a3b",
+          "Retires 2027-03-01; migrate to qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen3.5-35b-a3b",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-35b-a3b",
+          "Retires 2027-03-01; migrate to qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen-long",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.7-plus",
+          "Retires 2027-03-01; switch to qwen3.7-plus with 1M context"
+        ],
+        [
+          {
+            "id": "qwen3-vl-plus",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-max",
+          "Retires 2027-03-01; vision capability merged into qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen3-coder-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.7-plus / qwen4-max",
+          "Retires 2027-03-01; migrate to qwen3.7-plus / qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen3-omni-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.8-omni-flash",
+          "Retires 2027-03-01; migrate to qwen3.8-omni-flash"
+        ],
+        [
+          {
+            "id": "qwen3-asr-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-asr-flash",
+          "Retires 2027-03-01; migrate to qwen-audio-3.1-asr-flash"
+        ],
+        [
+          {
+            "id": "qwen3-asr-flash-filetrans",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-asr-flash-filetrans",
+          "Retires 2027-03-01; migrate to qwen-audio-3.1-asr-flash-filetrans"
+        ],
+        [
+          {
+            "id": "qwen3-asr-flash-realtime",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-asr-flash-streaming",
+          "Retires 2027-03-01; migrate to qwen-audio-3.1-asr-flash-streaming"
+        ],
+        [
+          {
+            "id": "qwen3-tts-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-tts-flash",
+          "Retires 2027-03-01; migrate to qwen-audio-3.1-tts-flash"
+        ],
+        [
+          {
+            "id": "qwen3-tts-flash-realtime",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-tts-flash",
+          "Retires 2027-03-01; migrate to qwen-audio-3.1-tts-flash"
+        ],
+        [
+          {
+            "id": "qwen-tts-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-tts-plus",
+          "Retires 2027-03-01; migrate to qwen-audio-3.1-tts-plus"
+        ],
+        [
+          {
+            "id": "qwen3-livetranslate-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.5-livetranslate-flash",
+          "Retires 2027-03-01; migrate to qwen3.5-livetranslate-flash"
+        ],
+        [
+          {
+            "id": "cosyvoice-v3-plus",
+            "badges": []
+          },
+          "legacy",
+          "cosyvoice-v3.5-plus",
+          "Retires 2027-03-01; migrate to cosyvoice-v3.5-plus"
+        ],
+        [
+          {
+            "id": "qwen2.5-vl-embedding",
+            "badges": []
+          },
+          "legacy",
+          "qwen3-vl-embedding",
+          "Retires 2027-03-01; migrate to qwen3-vl-embedding"
+        ],
+        [
+          {
+            "id": "fun-music-v1",
+            "badges": []
+          },
+          "legacy",
+          "—",
+          "Retires 2027-03-01"
         ]
       ]
     },
@@ -3320,8 +3914,8 @@
             "icon": "i-brain",
             "text": "Deep thinking / reasoning"
           },
+          "qwen4-max",
           "qwen3.8-max",
-          "qwq-plus",
           "<span class=\"tag t-teal\"><svg class=\"ic\"><use href=\"#i-brain\"/></svg><span class=\"dots\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i></span>Best</span> <span class=\"plain\">Hybrid thinking</span>"
         ],
         [
@@ -3329,9 +3923,9 @@
             "icon": "i-spark",
             "text": "Top flagship"
           },
-          "qwen3.8-max-prime",
+          "qwen4-max",
           "qwen3.8-max",
-          "<span class=\"ctx\">¥24/¥72</span> <span class=\"plain\">Prime mode</span>"
+          "<span class=\"ctx\">¥10/¥30</span> <span class=\"plain\">1M context</span>"
         ],
         [
           {
@@ -3347,7 +3941,7 @@
             "icon": "i-code",
             "text": "Agentic coding workflows"
           },
-          "qwen3-coder-plus",
+          "qwen3-coder-flash",
           "qwen3.7-plus",
           "<span class=\"tag mod-ico\" title=\"Code\"><svg class=\"ic\"><use href=\"#i-code\"/></svg></span> <span class=\"plain\">+ 1M context</span>"
         ],
@@ -3366,8 +3960,8 @@
             "icon": "i-eye",
             "text": "Image / video understanding"
           },
+          "qwen4-max",
           "qwen3-vl-plus",
-          "qwen3.7-plus",
           "<span class=\"ctx\">2h video · 1M context</span>"
         ],
         [
@@ -3402,7 +3996,7 @@
             "icon": "i-speaker",
             "text": "Speech synthesis"
           },
-          "qwen-audio-3.0-tts-plus",
+          "qwen-audio-3.1-tts-plus",
           "cosyvoice-v3.5-plus",
           "<span class=\"mono-dim\">Clone / Design / Instruct</span>"
         ],
@@ -3448,7 +4042,7 @@
             "text": "Self-hosted deployment"
           },
           "qwen3.8-2.4t-a95b",
-          "qwen3.6-35b-a3b",
+          "qwen4-35b-a3b",
           "<span class=\"tag t-teal\">Open weights</span>"
         ]
       ]

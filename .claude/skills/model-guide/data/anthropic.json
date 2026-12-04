@@ -14,10 +14,10 @@
     "title": "Anthropic Claude 模型选择指南 2026",
     "eyebrow": "ANTHROPIC CLAUDE MODEL SELECTION GUIDE · 2026",
     "h1": "Anthropic Claude 模型选择指南",
-    "hero_desc": "Claude Opus / Sonnet / Haiku 全系 · Fable 5.2 超旗舰 · Opus 5.5 / Sonnet 5.5 / Haiku 5.5 · 1M 上下文 · 中英双语 — 数据来源：Anthropic Claude Platform 官方文档 <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/model-deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">模型弃用</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\" target=\"_blank\" rel=\"noopener noreferrer\">模型总览</a>（2026-11-27 同步）",
+    "hero_desc": "Claude Opus / Sonnet / Haiku 全系 · Fable 5.2 超旗舰 · Opus 5.5 新旗舰 · 5.5 全系 1M 上下文 · 中英双语 — 数据来源：Anthropic Claude Platform 官方文档 <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/model-deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">模型弃用</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\" target=\"_blank\" rel=\"noopener noreferrer\">模型总览</a>（2026-12-04 同步）",
     "stats": [
       {
-        "num": "15",
+        "num": "13",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Anthropic Claude 模型选择指南",
-    "footer_updated": "2026-11-27",
+    "footer_updated": "2026-12-04",
     "footer_rules": "opus = 旗舰最强 · sonnet = 均衡性价比 · haiku = 快速经济 · fable = 超旗舰 · 版本号越大越新 · Batch 半价 · 缓存输入约 1 折",
-    "footer_sources": "数据来源：Anthropic Claude Platform 官方文档 <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/model-deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">模型弃用</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\" target=\"_blank\" rel=\"noopener noreferrer\">模型总览</a>（2026-11-27 同步）"
+    "footer_sources": "数据来源：Anthropic Claude Platform 官方文档 <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/model-deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">模型弃用</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\" target=\"_blank\" rel=\"noopener noreferrer\">模型总览</a>（2026-12-04 同步）"
   },
   "legend": "default",
   "legend_overrides": {
@@ -62,12 +62,12 @@
         {
           "icon": "i-brain",
           "task": "最难推理 / 复杂数学",
-          "model": "claude-fable-5-1"
+          "model": "claude-fable-5-2"
         },
         {
           "icon": "i-spark",
           "task": "极限长程自主任务",
-          "model": "claude-fable-5-1"
+          "model": "claude-fable-5-2"
         },
         {
           "icon": "i-code",
@@ -146,19 +146,19 @@
           "claude-opus-…, claude-sonnet-…"
         ],
         [
-          "Fable 5 / 5.1",
-          "2026 超旗舰代号，强于 Opus，定价更高；5.1 为最新一代（2026-09-01）",
-          "claude-fable-5, claude-fable-5-1"
+          "Fable 5 / 5.1 / 5.2",
+          "2026 超旗舰代号，强于 Opus，定价更高；5.2 为最新一代（2026-11-09）",
+          "claude-fable-5, claude-fable-5-1, claude-fable-5-2"
         ],
         [
-          "Mythos 5 / 5.1",
+          "Mythos 5 / 5.1 / 5.2",
           "与 Fable 同能力同价，仅 Project Glasswing 邀请制组织可调用（防御性安全用例）",
-          "claude-mythos-5, claude-mythos-5-1"
+          "claude-mythos-5, claude-mythos-5-2"
         ],
         [
           "版本号演进",
-          "Opus：4.5 → 4.6 → 4.7 → 4.8 → 5 → 5.5；Sonnet：4.5 → 4.6 → 5 → 5.5；Fable：5 → 5.1，越大越新",
-          "claude-opus-4-8 → claude-opus-5 → claude-opus-5-5，claude-fable-5 → claude-fable-5-1"
+          "Opus：4.5 → 4.6 → 4.7 → 4.8 → 5 → 5.5；Sonnet：4.5 → 4.6 → 5 → 5.5；Fable：5 → 5.1 → 5.2，越大越新",
+          "claude-opus-5 → claude-opus-5-5，claude-fable-5-1 → claude-fable-5-2"
         ],
         [
           "-YYYYMMDD 快照",
@@ -173,7 +173,7 @@
         [
           "4.5+ 思考机制",
           "自适应思考 + effort；Fable 深度思考常开",
-          "opus-4.6+/sonnet-5/sonnet-4.6 → adaptive"
+          "opus-5/5.5、sonnet-5/5.5、fable-5.x → adaptive"
         ]
       ]
     },
@@ -183,7 +183,7 @@
       "title": "Claude 现役模型（Fable / Opus / Sonnet / Haiku）",
       "icon": "i-models",
       "nav": "现役模型",
-      "desc": "当前 API 在售模型全谱：Fable 5.1 为 2026 超旗舰（Opus 5.5 评测不足时的终局选择），Opus 5.5 为官方推荐的现役旗舰，Sonnet 5.5 为均衡性价比，Haiku 5.5 为快速经济新一代。均支持文本/图像输入与 PDF/长文档；输出价约输入价 5 倍；Batch 半价，缓存输入约 1 折。价格为 USD / 1M tokens",
+      "desc": "当前 API 在售模型全谱：Fable 5.2 为 2026 超旗舰（2026-11-09 发布，$8/$40），Opus 5.5 为现役旗舰（$4/$20），Sonnet 5.5 为均衡性价比（$2/$10），Haiku 5.5 为快速经济（≤100K 提示 $0.10/$0.50）。5.5 全系均支持 1M 上下文 / 128K 输出、文本/图像输入与 PDF/长文档；Batch 半价，缓存输入约 1 折。价格为 USD / 1M tokens",
       "columns": [
         "模型 ID",
         "定位",
@@ -211,24 +211,20 @@
           {
             "id": "claude-fable-5-2",
             "badges": [
-              "NEW",
-              "推荐"
+              "NEW"
             ]
           },
           "flagship",
-          "high",
+          "expensive",
           5,
           2,
-          {
-            "v": "1M",
-            "hi": true
-          },
+          "1M",
           {
             "v": "1M",
             "hi": true
           },
           "128K",
-          "Claude 超旗舰 Fable 5.2（2026-11-09 发布）：最难深度推理 / 长程自主 Agentic 的终局选择；自适应思考常开（默认 effort high），输出较 5.1 快约 30%，价格降至 $8/$40，缓存读 $0.20/MTok"
+          "Claude 超旗舰 Fable 5.2（2026-11-09 发布）：最难深度推理 / 长程自主 Agentic 的终局选择；输出速度较 5.1 提升约 30%，深度思考常开 + effort（默认 high）；$8/$40，缓存读 $0.20/MTok"
         ],
         [
           {
@@ -245,7 +241,7 @@
             "hi": true
           },
           "128K",
-          "Claude 超旗舰 Fable 5.1（2026-09-01 发布）：最难深度推理 / 长程自主 Agentic 的终局选择；深度思考常开 + effort（默认 high）；缓存读低至 $0.25/MTok；$10/$50"
+          "上代超旗舰 Fable 5.1（2026-09-01 发布，仍可用）：价格/速度已被 5.2 取代（$10/$50），新项目迁移至 Fable 5.2"
         ],
         [
           {
@@ -262,7 +258,7 @@
             "hi": true
           },
           "128K",
-          "上代超旗舰 Fable 5（2026-06-09 发布，Legacy）：仍可用；能力/价格被 5.1 平替，新项目迁移至 Fable 5.1；$10/$50"
+          "初代超旗舰 Fable 5（2026-06-09 发布，仍可用）：新项目迁移至 Fable 5.2；$10/$50"
         ],
         [
           {
@@ -282,14 +278,12 @@
             "hi": true
           },
           "128K",
-          "官方推荐的默认旗舰（Opus 5 的代差升级）——长程 Agentic 编码与知识工作最强；自适应思考常开（effort 默认 medium）；缓存命中 $0.20/MTok；$4/$20"
+          "Opus 5.5（2026-09-22 发布）：长程 Agentic 编码 / 知识工作旗舰；较 Opus 5 降价约 20%、缓存读低至 $0.20/MTok；$4/$20"
         ],
         [
           {
             "id": "claude-opus-5",
-            "badges": [
-              "推荐"
-            ]
+            "badges": []
           },
           "flagship",
           "high",
@@ -301,7 +295,7 @@
             "hi": true
           },
           "128K",
-          "Opus 5（2026-07-24 发布）：对 4.8 代差级升级——深度推理 / 长程 Agentic / 测试时扩展最强 Opus；自适应思考默认开（effort high 及以下可关）+ 可选 Fast 模式；$5/$25"
+          "上代 Opus 旗舰（2026-07-24 发布，仍可用）：被 Opus 5.5 以更低价格取代，新项目迁移；$5/$25"
         ],
         [
           {
@@ -318,7 +312,7 @@
             "hi": true
           },
           "128K",
-          "上代 Opus 旗舰（2026-05-28 发布）：长程自主 Agentic / 知识工作 / 记忆最强 Opus，仍可生产并支持 Fast 模式；新项目建议升级 Opus 5；$5/$25"
+          "4.8 代 Opus（2026-05-28 发布，仍可用，最早 2027-05 退役）：新项目建议升级 Opus 5.5；$5/$25"
         ],
         [
           {
@@ -335,7 +329,7 @@
             "hi": true
           },
           "128K",
-          "上代 Opus，与 4.8 同请求面；仍可生产，新项目建议升级 Opus 5；$5/$25"
+          "4.7 代 Opus（仍可用，最早 2027-04 退役）：新项目建议升级 Opus 5.5；$5/$25"
         ],
         [
           {
@@ -352,21 +346,7 @@
             "hi": true
           },
           "128K",
-          "4.6 系 Opus，仍可用；自适应思考；$5/$25"
-        ],
-        [
-          {
-            "id": "claude-opus-4-5",
-            "badges": []
-          },
-          "flagship",
-          "high",
-          4,
-          3,
-          "200K",
-          "200K",
-          "128K",
-          "2025 末 Opus，仍可用；200K 上下文（1M 需 beta）；思考预算制过渡；$5/$25"
+          "4.6 系 Opus（仍可用，最早 2027-02 退役）：自适应思考；$5/$25"
         ],
         [
           {
@@ -386,14 +366,12 @@
             "hi": true
           },
           "128K",
-          "速度与智能最佳结合：编码/Agentic 高性价比；自适应思考（effort 默认 high）；$2/$10"
+          "Sonnet 5.5（2026-09-28 发布）：较 Sonnet 5 提速 30%+、单任务成本更低；编码与 Agentic 逼近 Opus；$2/$10"
         ],
         [
           {
             "id": "claude-sonnet-5",
-            "badges": [
-              "推荐"
-            ]
+            "badges": []
           },
           "balanced",
           "high",
@@ -405,7 +383,7 @@
             "hi": true
           },
           "128K",
-          "Sonnet 新代：编码与 Agentic 逼近 Opus、价格更低；自适应思考默认开 + effort（默认 high）；$2/$10（intro 价转正——原定 2026-09-01 涨至 $3/$15 已取消）"
+          "Sonnet 5（2026-06-30 发布，仍可用）：$2/$10（原定 2026-09-01 涨至 $3/$15 已取消）；新项目建议 Sonnet 5.5"
         ],
         [
           {
@@ -422,23 +400,7 @@
             "hi": true
           },
           "128K",
-          "上代 Sonnet，仍可用；1M 上下文；$3/$15"
-        ],
-        [
-          {
-            "id": "claude-sonnet-4-5",
-            "badges": [
-              "弃用"
-            ]
-          },
-          "balanced",
-          "high",
-          3,
-          4,
-          "200K",
-          "200K",
-          "128K",
-          "已弃用（2026-09-30 官方公告，2026-11-30 退役）：请迁移至 claude-sonnet-5-5；200K 上下文；$3/$15"
+          "上代 Sonnet（仍可用，最早 2027-02 退役）：$3/$15"
         ],
         [
           {
@@ -458,11 +420,12 @@
             "hi": true
           },
           "128K",
-          "新一代最快最省 Haiku（2026-10-07 发布）：超低延迟，面向高频分类 / 抽取 / 路由 / 摘要；上下文升至 1M，按 prompt 长度分档计价（≤100K $0.10/$0.50，>100K $0.50/$2.50）；输出上限 128K；自适应思考（effort 默认 medium）"
+          "Claude 最快最省（2026-10-07 发布）：高频分类/抽取/摘要/客服；≤100K 提示 $0.10/$0.50，>100K 提示 $0.50/$2.50；输出上限 128K"
         ],
         [
           {
-            "id": "claude-haiku-4-5"
+            "id": "claude-haiku-4-5",
+            "badges": []
           },
           "budget",
           "mid",
@@ -471,17 +434,17 @@
           "200K",
           "200K",
           "64K",
-          "上代快速经济 Haiku，仍可用（200K 上下文）；高频分类 / 抽取 / 摘要 / 客服；输出上限 64K；$1/$5"
+          "上代 Haiku（API 仍可用）：消费端已由 Haiku 5.5 取代；$1/$5"
         ]
       ]
     },
     {
       "id": "deprecated",
       "kind": "table",
-      "title": "已退役模型与迁移指引",
+      "title": "已退役 / 弃用模型与迁移指引",
       "icon": "i-circle-off",
       "nav": "已退役",
-      "desc": "以下 Claude API 模型均已退役（退役后请求返回 404，无宽限期），请按官方推荐迁移。数据来源：Anthropic 官方模型弃用页（2026-11-27 同步）",
+      "desc": "以下 Claude API 模型已退役或已弃用（退役后请求返回 404，无宽限期），请按官方推荐迁移。数据来源：Anthropic 官方模型弃用页（2026-12-04 同步）",
       "table_class": "deprecated",
       "columns": [
         "模型 ID",
@@ -498,6 +461,26 @@
         "mdesc"
       ],
       "rows": [
+        [
+          {
+            "id": "claude-opus-4-5-20251101",
+            "badges": []
+          },
+          "deprecated",
+          "2027-01-22",
+          "claude-opus-5-5",
+          "已弃用，请于退役前迁移"
+        ],
+        [
+          {
+            "id": "claude-sonnet-4-5-20250929",
+            "badges": []
+          },
+          "retired",
+          "2026-11-30",
+          "claude-sonnet-5-5",
+          "已退役，直接迁移"
+        ],
         [
           {
             "id": "claude-opus-4-1-20250805",
@@ -525,7 +508,7 @@
           },
           "retired",
           "2026-06-15",
-          "claude-sonnet-5-5",
+          "claude-sonnet-5",
           "已退役，直接迁移"
         ],
         [
@@ -545,7 +528,7 @@
           },
           "retired",
           "2026-02-19",
-          "claude-sonnet-5-5",
+          "claude-sonnet-5",
           "已退役，直接迁移"
         ],
         [
@@ -575,7 +558,7 @@
           },
           "retired",
           "2025-10-28",
-          "claude-sonnet-5-5",
+          "claude-sonnet-5",
           "已退役，直接迁移"
         ],
         [
@@ -585,7 +568,7 @@
           },
           "retired",
           "2025-10-28",
-          "claude-sonnet-5-5",
+          "claude-sonnet-5",
           "已退役，直接迁移"
         ],
         [
@@ -595,7 +578,7 @@
           },
           "retired",
           "2025-07-21",
-          "claude-sonnet-5-5",
+          "claude-sonnet-5",
           "已退役，直接迁移"
         ],
         [
@@ -605,7 +588,7 @@
           },
           "retired",
           "2025-07-21",
-          "claude-opus-4-8",
+          "claude-sonnet-5",
           "已退役，直接迁移"
         ],
         [
@@ -615,7 +598,7 @@
           },
           "retired",
           "2025-07-21",
-          "claude-opus-4-8",
+          "claude-sonnet-5",
           "已退役，直接迁移"
         ]
       ]
@@ -654,7 +637,7 @@
             "icon": "i-brain",
             "text": "复杂推理 / 数学"
           },
-          "claude-fable-5-1",
+          "claude-fable-5-2",
           "claude-opus-5-5",
           "<span class=\"tag t-teal\"><svg class=\"ic\"><use href=\"#i-brain\"/></svg><span class=\"dots\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i></span>最强</span>"
         ],
@@ -665,14 +648,14 @@
           },
           "claude-opus-5-5",
           "claude-sonnet-5-5",
-          "<span class=\"mono-dim\">Sonnet 逼近 Opus · 高性价比</span>"
+          "<span class=\"mono-dim\">长程 Agentic 编码 · 降本 20%</span>"
         ],
         [
           {
             "icon": "i-spark",
             "text": "极限长程自主任务"
           },
-          "claude-fable-5-1",
+          "claude-fable-5-2",
           "claude-opus-5-5",
           "<span class=\"mono-dim\">thinking 常开 · effort 默认 high</span>"
         ],

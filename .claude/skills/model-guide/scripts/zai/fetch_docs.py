@@ -11,7 +11,8 @@
       python scripts/zai/fetch_docs.py --local-pricing pricing.html -o out/
     - 已验证可用的页面别名：
         overview（模型总览） = docs.bigmodel.cn/cn/guide/start/model-overview
-        pricing（产品价格）  = open.bigmodel.cn/pricing
+        pricing（产品价格概览） = open.bigmodel.cn/pricing
+        api_pricing（完整 API 价格表，静态） = docs.bigmodel.cn/cn/guide/start/pricing
 
 示例:
     python scripts/zai/fetch_docs.py overview -o _g_zai_overview.txt
@@ -27,6 +28,7 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 ALIASES = {
     'overview': 'https://docs.bigmodel.cn/cn/guide/start/model-overview',
     'pricing': 'https://open.bigmodel.cn/pricing',
+    'api_pricing': 'https://docs.bigmodel.cn/cn/guide/start/pricing',
 }
 
 

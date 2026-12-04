@@ -1,125 +1,75 @@
-# 页面设计体系规范（以 index.html 为基准）
+# 页面设计体系规范（「纸本图鉴」视觉，聚合页与独立页共用）
 
-本项目的模型指南页统一采用 index.html 的"精密实验室仪器"美学。生成/修改页面前，先读 index.html 的 `<style>` 区确认最新值，本文件是结构化速查。
+**样式唯一事实源：`assets/shared.css.part`**——配色 token、字体、刊头、区块、表格、标签色系、图例都在这里，渲染时由 `render_guide.py`（独立页）与 `render_index.py`（聚合页）内联到各自模板的 `{{SHARED_CSS}}`。改这一个文件，`index.html` 与 10 个独立页同时生效；两个模板只保留各自布局（聚合页：顶栏 + 侧栏 + 搜索；独立页：顶栏锚点导航 + 单列版面）。本文件是结构化速查，具体数值以 `shared.css.part` 为准。
 
 ## 目录
 
-- 设计基调与 CSS 变量
-  - 厂商主题色
+- 设计基调与色彩分层
 - 字体与图标系统
 - 页面骨架
-- Hero 装饰元素
 - 核心组件规范
-- 数据档位映射表（推理 / 速度 / 价格 / 定位）
-- 展示约定（模态图标、点阵、徽章）
+- 数据档位映射表（推理 / 速度 / 价格 / 定位 / 徽章）
+- 展示约定
 
-## 设计基调与 CSS 变量
+## 设计基调与色彩分层
 
-白底 + 浅冷灰面板，无渐变大字、无 emoji 徽章、无暗色块。`--accent` 默认使用深青蓝（index.html 基准），但各厂商子页采用独立主题色以增强区分度（见下节「厂商主题色」）。直接复制 index.html 的 `:root` 变量：
+暖白纸面（`--paper #f5f4ef`）+ 白色卡片（`--surface`）+ 墨色正文（`--ink / --ink-2 / --ink-3` 三级灰阶）+ 极淡纸面颗粒；暗色主题同一套 token 的暗色取值（`[data-theme="dark"]`，localStorage `model-guide-theme` 两类页面互通）。
 
-```css
---bg: #ffffff;  --bg-soft: #f4f6f8;  --bg-hover: #edf1f4;  --bg-tint: #eef4f6;
---border: #e6eaee;  --border-strong: #d3dae0;
---text: #10151a;  --text-dim: #4d5a64;  --text-faint: #8b98a1;
---accent: #0e7490;  --accent-bright: #0a5c73;  --accent-deep: #083d4d;
---accent-soft: rgba(14,116,144,.09);  --accent-border: rgba(14,116,144,.34);
---best: #0d9463;  --warn: #b4791f;  --orange: #c25e1c;  --danger: #c2493d;
---font-display: 'Sora', 'Noto Sans SC', sans-serif;
---font-mono: 'JetBrains Mono', Consolas, monospace;
---font-sans: 'Manrope', 'Noto Sans SC', 'PingFang SC', sans-serif;
-```
+色彩严格分三层，**新增样式不得越层**：
 
-### 厂商主题色
+| 层 | 用色 | 用在哪 |
+|---|---|---|
+| 外壳 | 墨色灰阶 | 顶栏、侧栏、刊头、卡片、表格结构、区块图标、厂商 logo（单色，选中态墨底白标） |
+| 交互 | 单一强调色 `--accent`（青灰） | 焦点框、链接、搜索聚焦、跳转高亮、同步状态点——只表示「可点 / 有反馈」 |
+| 语义 | 7 个矿物色 token（`--{moss,teal,ochre,clay,rust,indigo,slate}-{fg,bg,bd}`） | 只用于标签：徽章、定位、速度两端、生命周期、数据里的特性 tag |
 
-为增强厂商区分度，各厂商子页在统一白底基础上使用不同的 accent 色系。生成新厂商页面时，从对应厂商 palette 复制；默认/未知厂商仍使用原始深青蓝。
-
-| 厂商 | 风格 | --accent | --accent-bright | --accent-deep | --bg-tint | --accent-soft / --accent-border / --accent-glow |
-|---|---|---|---|---|---|---|
-| OpenAI | 冷灰炭黑 | `#374151` | `#1f2937` | `#111827` | `#f3f4f6` | `rgba(31,41,55,0.09/0.34/0.14)` |
-| 阿里 Qwen | 紫罗兰 | `#7c3aed` | `#6d28d9` | `#5b21b6` | `#f5f3ff` | `rgba(124,58,237,0.09/0.34/0.14)` |
-| Google Gemini | 靛蓝 | `#4f46e5` | `#4338ca` | `#3730a3` | `#eef2ff` | `rgba(79,70,229,0.09/0.34/0.14)` |
-
-同步替换 hero 区 SVG logo 渐变（`#logoGrad`）的深浅端点，使页头 logo 与主题色一致。
-
-标志性细节：`body::before` 顶部 2px 渐变 accent 线；hero 区细网格纹理背景；hero 区右侧 vendor ornament SVG 装饰图（见「Hero 装饰元素」节）；表格行 hover 时首列 `inset 3px 0 0 var(--accent)` 竖条；`::selection` 与滚动条配色；表格行入场 `rowIn` 动画（仅定义 `from`，回到各行自然不透明度，弃用区 0.82 不受影响；`prefers-reduced-motion` 下关闭）。
+矿物色同明度、低彩度，仅色相不同；每个色有 文字 / 浅底 / 描边 三个值，标签统一「浅底 + 同色描边 + 深色字」。**不按厂商上色**；红色（rust）只表示弃用 / 退役 / 最慢。
 
 ## 字体与图标系统
 
-- Google Fonts：Sora（标题）、JetBrains Mono（ID/数字）、Manrope（正文）、Noto Sans SC（中文）
-- 图标：内联 SVG sprite（`<symbol id="i-*">` + `<use href="#i-*">`），与 index.html 同一套线性图标。常用：`i-text i-image i-audio i-video i-code i-brain i-bolt i-home i-doc i-mic i-speaker i-target i-search i-spark i-ruler i-grid i-share i-monitor i-circle-off i-arrow-right i-models i-modes i-coin i-eye i-brush i-chat`
+- Google Fonts：Instrument Serif（刊头与区块标题）+ Noto Serif SC（中文标题）、Instrument Sans + Noto Sans SC（正文）、JetBrains Mono（模型 ID / 数字 / eyebrow）
+- 图标：内联 SVG sprite（`<symbol id="i-*">` + `<use href="#i-*">`），定义在 `guide.template.html`，`render_index.py` 从中抽取复用；厂商 logo 来自 `assets/site.json`（独立页渲染为 `#i-brand`，聚合页为 `#i-brand-<厂商>`）
 - **不用 emoji 做信息载体**——所有模态/等级/类型一律 SVG 图标
 
 ## 页面骨架
 
+独立页（`guide.template.html`）：
+
 ```
-<header class="hero">        eyebrow(等宽大写) + h1 + 描述 + 统计条(stat-num mono)
-<nav class="nav">            吸顶锚点导航（复用 tabs 样式；JS scroll-spy 写 .active 滚动跟随高亮，
-                           无 JS 时 :has(:target) 纯 CSS 规则兜底，由渲染器按导航项自动生成）
-<div class="wrap">
-  <section id="legend">      图例面板（全部符号的对照表，保留图标+文字）
-  <section id="quick">       快速选型 quick-card 栅格
-  <section id="naming">      命名规律表（首列 mono accent）
-  <section id="...">         各分类表格（.table-panel 圆角面板包裹）
-  <section id="deprecated">  弃用表（model-id 红色、行降不透明度）
-  <section id="matrix">      能力矩阵（场景 → 推荐/备选/关键能力）
-</div>
-<footer class="footer">      更新日期 + 速记规则(mono) + 数据来源链接
-<script>                   嵌入检测 + scroll-spy（模板内置，无需占位符）
+<header class="gbar">     站点标识（链回聚合页对应厂商）+ 锚点导航（胶囊式，滚动跟随 .active，
+                          无 JS 时 :has(:target) 兜底，由渲染器生成）+ 完整指南 / 明暗 / 中·EN
+<main class="page">
+  <section class="mast">  墨色 logo 徽标 + .hero-eyebrow + <h1> + .hero-desc + .stat-strip（类名供 extract_guide_data.py 反向提取，勿改）
+  <section id="legend">   图例
+  <section class="sec">…  快速选型 / 命名规律 / 各模型表 / 弃用表 / 能力矩阵
+  <footer class="footer"> 标题 · 最后更新 / 命名规则 / 数据来源
 ```
 
-**嵌入模式**：URL 带 `?embed=1` 时（index.html 标签页内）隐藏 hero 与 `body::before` 顶线，避免与外层框架重复；单独打开不受影响。index.html 的 iframe src 已带该参数。**检测脚本必须内联在 `<head>` 同步执行**（`</style>` 之后），让 `.embedded` 在 body 解析前就位、hero 从首帧起不渲染——放 body 末尾会导致页头闪现一帧。index.html 自身无页脚，以各子页页脚为准（子页独立更新，信息可不一致）。
-
-## Hero 装饰元素
-
-各厂商子页在 `<header class="hero">` 内添加与主题色同色的 SVG 装饰图（`.hero-ornament`），置于 hero 区右侧，不引入外部图片，增强厂商视觉识别：
-
-| 厂商 | 装饰图形 | 语义 |
-|---|---|---|
-| OpenAI | 神经网络节点连线 | 工程与推理 |
-| 阿里 Qwen | 流动波纹 | 通义与中文韵律 |
-| Google Gemini | 放射星形 + 同心圆 | 星辰与多模态辐射 |
-
-CSS 规范：
-
-```css
-.hero-ornament {
-  position: absolute;
-  right: -20px;
-  top: 50%;
-  width: 340px;
-  height: 340px;
-  transform: translateY(-50%);
-  color: var(--accent);
-  opacity: 0.12;
-  pointer-events: none;
-  z-index: 0;
-}
-@media (max-width: 900px) {
-  .hero-ornament { width: 220px; height: 220px; opacity: 0.08; right: -30px; }
-}
-```
-
-装饰图透明度控制在 0.08–0.12，避免干扰文字；移动端缩小尺寸。默认/未知厂商可保留一处通用几何纹样，或省略。
+聚合页骨架见 `index.template.html` 与 SKILL.md「接入 index.html 聚合页」。
 
 ## 核心组件规范
 
 | 组件 | 类名 | 说明 |
 |---|---|---|
-| 药丸标签 | `.tag` + `.t-teal/.t-green/.t-amber/.t-orange/.t-red` | 等级/价格/速度通用载体，统一 22px 等高（表格行高节奏一致） |
-| 定位轻标记 | `.tier-tag` + `.t-flag/.t-bal/.t-bud` | 圆点+着色文字，无底无框（见「定位」节） |
-| 微型徽章 | `.badge` + `.b-new/.b-rec/.b-pro/.b-prev/.b-oss/.b-dep` | 模型名旁状态标记，统一实心白字（见「徽章」节） |
-| 模型 ID | `.model-id` | JetBrains Mono 12.5px accent-bright 600 |
-| 上下文数值 | `.ctx` / `.ctx.hi` | mono；超大上下文（≥1M）用 .hi 高亮 |
-| 表格 | `.table-panel > table` | 灰底表头、细边框、行 hover accent 竖条 |
-| 说明列 | `td.mdesc` | 可换行、12.5px dim，内嵌参数名用 `.mono-dim` |
-| 等级点阵 | `.dots > i`（i.on 实心） | 推理等共用色相时的等级区分 |
-| 语言切换器 | `.lang-switch` + `.lang-opt`（.on 高亮） | 页头右上角 中/EN 静态互链，胶囊边框；嵌入模式随页头隐藏 |
+| 刊头 | `.mast` | 白卡 + 右侧淡点阵 + 巨型 logo 水印（4.5% 透明度）+ 墨底 logo 徽标 + 统计 |
+| 区块标题 | `.sec-head` | 32px 描边图标方块 + 衬线标题 + 计数 + 渐隐细线 |
+| 药丸标签 | `.tag` + `.t-teal/.t-green/.t-amber/.t-orange/.t-red` | 22px 等高；t-* 映射到矿物色（green→moss、teal→teal、amber→ochre、orange→clay、red→rust） |
+| 定位 | `.tier-tag` + `.t-flag/.t-bal/.t-bud` | 浅底胶囊，色 + 形双编码（见「定位」） |
+| 微型徽章 | `.badge` + `.b-new/.b-rec/.b-pro/.b-prev/.b-oss/.b-dep` | 浅底 + 同色描边 + 深色字（见「徽章」） |
+| 模型 ID | `.model-id` | JetBrains Mono 12.5px 600 墨色；弃用表中降为 ink-2 |
+| 上下文数值 | `.ctx` / `.ctx.hi` | mono；≥1M 用 .hi 加粗（不着色） |
+| 表格 | `.table-panel > table` | 白卡、首列横向吸附、行 hover 灰底 + 左侧墨色竖条、横向可滚时右缘阴影 |
+| 说明列 | `td.mdesc` | 可换行、12.5px ink-2，内嵌参数名用 `.mono-dim` |
+| 等级点阵 | `.dots > i`（i.on 实心） | 推理等级，墨色 |
+| 语言切换器 | `.lang-switch` + `.lang-opt`（.on 墨底） | 独立页顶栏右侧 中/EN 静态互链 |
+| 侧栏收起按钮 | `.rail-btn`（`#railBtn`，位于 `.side-tools`） | 仅聚合页宽屏（>1024px）：放在侧栏顶部，展开时靠右、图标轨时居中（图标水平翻转），**不占用顶栏 logo 位置** |
+| 抽屉汉堡按钮 | `.menu-btn`（`#menuBtn`） | 仅聚合页窄屏（≤1024px）：留在顶栏最左，打开/关闭侧栏抽屉；宽屏下隐藏 |
 
 ## 数据档位映射表
 
 ### 推理（5 档，与官方 Reasoning 图标格数 1:1）
 
-| 档位 | 点阵 | 官方等级 | tag 类 |
+| 档位 | 点阵 | 官方等级 | tag 类（渲染器输出） |
 |---|---|---|---|
 | 最强 | ●●●●● | Highest（5格） | t-teal |
 | 深度 | ●●●●○ | Higher（4格） | t-teal |
@@ -131,17 +81,17 @@ CSS 规范：
 
 ### 速度（5 档）
 
-| 档位 | 官方 Speed | tag 类 |
+| 档位 | 官方 Speed | tag 类 → 展示色 |
 |---|---|---|
-| 极速 | Very fast（5格） | t-green |
-| 快速 | Fast（4格） | t-teal |
-| 标准 | Medium（3格） | 默认 |
-| 较慢 | Slow（2格） | t-amber |
-| 很慢 | Slowest（1格） | t-red |
+| 极速 | Very fast（5格） | t-green → 苔绿（加粗） |
+| 快速 | Fast（4格） | t-teal → 苔绿 |
+| 标准 | Medium（3格） | 默认 → 中性灰 |
+| 较慢 | Slow（2格） | t-amber → 陶土 |
+| 很慢 | Slowest（1格） | t-red → 锈红 |
 
 ### 价格（6 档，USD / 1M tokens，按输入价定档）
 
-**符号：阶梯信号条**（`.bars`，一格一档、高度递增、实心=档位色、空槽=灰）——与推理点阵区分开，每个维度一种视觉语言。
+**符号：阶梯信号条**（`.bars`，一格一档、高度递增、实心=墨色、空槽=灰）——与推理点阵区分开，每个维度一种视觉语言。tag 类仍由渲染器输出，但展示层统一为墨色：档位已由格数（长度）编码，再着色只会让整列同色。
 
 | 档位 | 阶梯条 | 输入价区间 | tag 类 |
 |---|---|---|---|
@@ -158,33 +108,33 @@ CSS 规范：
 
 ### 定位（3 档）
 
-旗舰（`t-flag`，warn 琥珀）/ 均衡（`t-bal`，accent-bright 青）/ 经济（`t-bud`，best 绿）。判断依据：同代旗舰版/pro 版 = 旗舰；mini/标准版 = 均衡；nano/轻量版 = 经济。
+旗舰（`t-flag`，赭 ochre · 实心圆 ●）/ 均衡（`t-bal`，青 teal · 半实心 ◐）/ 经济（`t-bud`，苔绿 moss · 空心 ○）——色 + 形双编码，色盲与打印下仍可区分。判断依据：同代旗舰版/pro 版 = 旗舰；mini/标准版 = 均衡；nano/轻量版 = 经济。
 
-**展示形式：轻标记**——`<span class="tier-tag t-flag">旗舰</span>`，6px 着色圆点 + 着色文字，**无底无框**。这是刻意的视觉通道分离：定位列若也用底色药丸，会与相邻价格列（底色药丸+阶梯条）同色相撞（如旗舰 t-amber 与较贵 t-amber 相邻无法区分）。改后：价格=面、定位=点、模态=图标、推理=点阵、速度=闪电，五个维度各占一种视觉通道。
+**展示形式：浅底胶囊**——`<span class="tier-tag t-flag">旗舰</span>`，形状圆点 + 着色文字 + 同色浅底。相邻的价格列已改为无框墨色阶梯条，不再有同色相撞问题：价格=格数、定位=色+形、模态=图标、推理=点阵、速度=闪电（两端着色），五个维度各占一种视觉通道。
 
 **列顺序约定：定位列在价格列前面**（`模型 ID | 定位 | 价格 | …`）——先看模型是什么档次，再看多少钱，符合选型阅读动线。仅对同时含这两列的表（frontier/codex/reasoning/media/legacy）；无定位列的表（audio/oss/embed 等）价格列保持原位。
 
-### 徽章（6 种，统一实心填充白字）
+### 徽章（6 种，浅底 + 同色描边 + 深色字）
 
-| 徽章 | 类名 | 底色 | 语义 |
+| 徽章 | 类名 | 矿物色 | 语义 |
 |---|---|---|---|
-| NEW | `.b-new` | 青蓝 `--accent` | 新发布 |
-| 推荐 / GA / 正式版 | `.b-rec` | 绿 `--best` | 官方推荐/已转正 |
-| PRO | `.b-pro` | 琥珀 `--warn` | 增强版 |
-| 预览 | `.b-prev` | 深灰 `--text-dim` | 预览/试用中 |
-| 开源 | `.b-oss` | 深青 `--accent-deep` | 开源模型（与 NEW 青蓝拉开层次） |
-| 弃用 | `.b-dep` | 红 `--danger` | 已弃用 |
+| NEW | `.b-new` | 青 teal | 新发布 |
+| 推荐 / GA / 正式版 | `.b-rec` | 苔绿 moss | 官方推荐/已转正 |
+| PRO | `.b-pro` | 赭 ochre | 增强版 |
+| 预览 | `.b-prev` | 石板 slate | 预览/试用中 |
+| 开源 | `.b-oss` | 靛 indigo | 开源模型 |
+| 弃用 | `.b-dep` | 锈红 rust | 已弃用（弃用表内隐藏，避免与生命周期列重复） |
 
-徽章构成"状态色板"：绿=推荐、青=新、深青=开源、琥珀=PRO、灰=预览、红=弃用，扫一眼即可读出模型状态。
+徽章构成"状态色板"：苔绿=推荐、青=新、靛=开源、赭=PRO、石板=预览、锈红=弃用，扫一眼即可读出模型状态。
 
-（历史版本为浅色线框 soft 风格，因白底页面存在感弱已改为实心；色值均取自 `:root` 变量，不新造颜色。）
+（色值均取自 `shared.css.part` 的矿物色 token，不新造颜色。）
 
 ## 展示约定
 
 - **模态列用纯图标**：`<span class="tag mod-ico" title="文本"><svg class="ic"><use href="#i-text"/></svg></span>`——图标 + title 悬停提示，`cursor: help`；图例区保留"图标+文字"对照（它是符号说明书）
 - **推理列** = 脑图标 + 5 点点阵 + 档位文字（见上映射）
-- **速度列** = 闪电图标 + 档位文字（颜色即档位，无点阵）
+- **速度列** = 闪电图标 + 档位文字（快=苔绿、标准=灰、慢=陶土/锈红，两端着色）
 - **token 三段式**：上下文 | 输入 | 输出 三列（如 `1.05M | 922K | 128K`），与官方 Context Window / Max Input / Max Output 口径对齐
-- **价格列** = 纯阶梯信号条 + title 档名（颜色已独立编码档位——红=天价、橙=昂贵、琥珀=较贵、灰=适中、绿=实惠、青=白菜价，文字为冗余故移入悬停提示；图例区保留"条+名+区间"对照）
-- **推理列** = 脑图标 + 5 点点阵 + 档位文字（前四档同为青色，档位只能靠点数区分，文字是唯一免"数点"通道，**不可移除**——与价格列的判定规则一致：颜色能独立编码档位的列，文字才可移除）
+- **价格列** = 纯墨色阶梯信号条 + title 档名（格数独立编码档位，文字为冗余故移入悬停提示；图例区保留"条+名+区间"对照）
+- **推理列** = 脑图标 + 5 点点阵 + 档位文字（档位只能靠点数区分，文字是唯一免"数点"通道，**不可移除**）
 - **类型流向**（音频表）= 输入图标 → 输出图标 + 文字（如 mic → text "语音转文字"）

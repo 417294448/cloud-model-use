@@ -5,6 +5,8 @@
 
 核心结论：**docs.bigmodel.cn 可直连静态抓取，open.bigmodel.cn/pricing 是 Vue SPA 需要 Playwright 渲染**；模型概览页决定"有哪些模型"，价格页决定"每个模型多少钱"。
 
+**2026-12-04 实测**：`open.bigmodel.cn/pricing` 已改版为「价格概览」——仅展示旗舰模型卡片与少量「其它模型和服务」，完整按量价格表迁至静态文档页 `docs.bigmodel.cn/cn/guide/start/pricing`（Mintlify 渲染，含全部文本/视觉/生成/语音/向量模型，可直接静态抓取）。核对价格与「是否仍在按量售卖」应优先用该文档页；`open.bigmodel.cn/pricing` 的 SPA 渲染仅用于核对首页旗舰卡片与活动价。
+
 ## 目录
 
 - 抓取脚本
@@ -23,11 +25,14 @@
 # 抓取模型概览（静态，直接成功）
 python scripts/zai/fetch_docs.py overview -o _g_zai/
 
-# 抓取产品价格（Vue SPA，自动使用 Playwright 渲染）
+# 抓取产品价格概览（Vue SPA，自动使用 Playwright 渲染）
 python scripts/zai/fetch_docs.py pricing -o _g_zai/
 
-# 一次抓两个
-python scripts/zai/fetch_docs.py overview pricing -o _g_zai/
+# 抓取完整 API 价格表（静态文档页，推荐用于逐项核对）
+python scripts/zai/fetch_docs.py api_pricing -o _g_zai/
+
+# 一次抓多个
+python scripts/zai/fetch_docs.py overview pricing api_pricing -o _g_zai/
 
 # 若 Playwright 不可用，可手动在浏览器中保存 pricing.html 后解析
 python scripts/zai/fetch_docs.py --local-pricing pricing.html pricing -o _g_zai/
@@ -38,20 +43,23 @@ python scripts/zai/fetch_docs.py --local-pricing pricing.html pricing -o _g_zai/
 ## 来源优先级
 
 1. `docs.bigmodel.cn/cn/guide/start/model-overview` — 模型总览：当前主推模型清单（最新模型、推荐模型、文本/视觉/图像/视频/音视频/向量等分类），发现新一代模型的入口
-2. `open.bigmodel.cn/pricing` — 模型价格：全部模型的 CNY 价格（输入/输出单价、缓存、按次/按分钟等特殊计费），**价格档位的权威来源**
-3. 分类文档（能力特性的权威来源）：模型概览页中各模型链接到 `docs.bigmodel.cn/cn/guide/models/...` 下的详情页，可进一步确认上下文、最大输出、模态与特性
+2. `docs.bigmodel.cn/cn/guide/start/pricing` — **完整 API 价格表**：全部在售模型的 CNY 价格（输入/输出单价、缓存、按次/按分钟/按字符等特殊计费），2026-12-04 起为**价格档位与在售状态的权威来源**（静态页，可直连）
+3. `open.bigmodel.cn/pricing` — 价格概览页（Vue SPA）：仅旗舰卡片与少量其它模型，适合核对首页活动价/限时折扣，不再包含完整价格表
+4. 分类文档（能力特性的权威来源）：模型概览页中各模型链接到 `docs.bigmodel.cn/cn/guide/models/...` 下的详情页，可进一步确认上下文、最大输出、模态与特性
 
 ## 页面机制
 
 - **模型概览页**：静态 HTML，可直接解析表格与列表
-- **价格页**：Vue SPA，初始 HTML 仅加载器，正文由 JS 异步渲染。抓取脚本会先尝试静态请求，失败后自动切换 Playwright 渲染，等待 `table` 选择器出现后提取页面完整 DOM
+- **完整 API 价格页**（`docs.bigmodel.cn/cn/guide/start/pricing`）：Mintlify 静态文档，表格可直接解析；也提供 `.md` 版本（同 URL 加 `.md`）便于精确比对
+- **价格概览页**（`open.bigmodel.cn/pricing`）：Vue SPA，初始 HTML 仅加载器，正文由 JS 异步渲染。抓取脚本会先尝试静态请求，失败后自动切换 Playwright 渲染，等待 `table` 选择器出现后提取页面完整 DOM。2026-12-04 改版后仅旗舰表为 `table`，「其它模型和服务」为卡片列表，解析结果不完整，价格核对改用完整 API 价格页
 
 ## 各页面内容与用途
 
 | 页面 | 提供的关键字段 |
 |---|---|
 | model-overview（总览） | 模型 ID、分类归属、特点、上下文、最大输出、多模态支持 |
-| pricing（价格） | 输入/输出单价（¥/1M tokens）、缓存存储/命中、按次/按分钟等特殊计费、免费模型标注、历史模型 |
+| pricing（完整 API 价格，docs） | 输入/输出单价（¥/1M tokens）、缓存存储/命中、按次/按分钟/按字符等特殊计费、免费模型标注；模型是否仍在按量表内 |
+| pricing（价格概览，open） | 旗舰模型卡片（上下文/输入输出/缓存/模态）、首页活动折扣、少量其它模型 |
 
 ## 价格口径（CNY，与档位映射）
 
@@ -105,5 +113,11 @@ Z.ai 价格为 **元 CNY / 1M tokens**（华北区原价），映射到页面 6 
 | 2026-08-30 | 按定价修正档位：`GLM-5.3-Flash`→mid（原价 ¥0.8）、`GLM-4V-Plus-0111`→high、`GLM-4-Air-250414`/`GLM-Z1-Air`→low、`GLM-Z1-FlashX`→cheap、`Rerank`→mid | pricing 页面单价（输入原价定档） |
 | 2026-08-30 | `GLM-4V` / `GLM-4-Air` / `GLM-4-Flash` 移入 `historical`（官方定价页历史模型区）；`GLM-4.5` / `CogView-3` 按量 API 已下架（仅微调/私有化）移入 `historical` | pricing 页面历史模型区/模型推理区 |
 | 2026-08-30 | 历史区价格按官方更新：`GLM-4-0520`/`GLM-4`→sky(¥100)、`GLM-4V`→sky(¥50)、`GLM-4V-Plus`→high(¥4)、`GLM-4-Air`→low(¥0.5) | pricing 页面历史模型区单价 |
-| 2026-09-20 | 新增 `GLM-5.3-FlashX`（frontier 区）：官方模型概览页推荐表明列，ctx 1M / 输出 128K / 推理速度 200 tokens/s；价格页未列出按量单价，价格列留空 | 模型概览页 |
-| 2026-09-20 | **pricing 通道退化**：新版 `open.bigmodel.cn/pricing` 仅渲染 5 个模型卡片（GLM-5.3 / GLM-5.3-Flash / GLM-5.2 / GLM-OCR / GLM-TTS），`update_data.py` 报出的 34 条「可能下架」全部为误报，**未删任何模型**；建议给抓取加"渲染模型数下限"校验后再跑 diff | pricing 页面实测 |
+| 2026-12-04 | 新增 `GLM-5.4`（旗舰，1M/128K，输入 ¥8/输出 ¥28，新增视觉理解） | 模型概览 + 完整 API 价格页 |
+| 2026-12-04 | 新增 `GLM-5.3-FlashX`（1M/128K，¥2/¥7，原生多模态） | 模型概览 + 完整 API 价格页 |
+| 2026-12-04 | 新增 `GLM-5.3-FlashX-Legal`（1M/128K，¥2/¥7，法律专业） | 模型概览 + 完整 API 价格页 |
+| 2026-12-04 | `CharGLM-4` / `Emohaa` 移入 `historical`：官方文档页 404、完整价格页不再列出 | docs 404 / 完整 API 价格页 |
+| 2026-12-04 | `GLM-4V-Flash` 上下文 16K→4K（输入列同步） | 完整 API 价格页 |
+| 2026-12-04 | `GLM-4.5` 最大输出 128K→96K | 模型概览 |
+| 2026-12-04 | `GLM-OCR` 价格标注补全为输入/输出均 ¥0.2/1M tokens | 完整 API 价格页 |
+| 2026-12-04 | 价格页改版：完整价格表迁至 docs API 定价页（静态），open 价格页仅概述 | 实测 |

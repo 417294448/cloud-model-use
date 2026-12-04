@@ -14,15 +14,15 @@
     "title": "Google Gemini Model Selection Guide 2026",
     "eyebrow": "GOOGLE GEMINI MODEL SELECTION GUIDE · 2026",
     "h1": "Google Gemini Model Selection Guide",
-    "hero_desc": "Gemini 4 / 3 / 2.5 family · Nano Banana 2.1 image · Veo video · Lyria music · agents & robotics models — Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-01)",
+    "hero_desc": "Gemini 4 / 3 / 2.5 family · Nano Banana image · Omni / Genie video · Lyria music · agents & robotics models — Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-04)",
     "stats": [
       {
-        "num": "67",
+        "num": "72",
         "icon": "i-models",
         "label": "Models"
       },
       {
-        "num": "11",
+        "num": "12",
         "icon": "i-modes",
         "label": "Categories"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Google Gemini Model Selection Guide",
-    "footer_updated": "2026-12-01",
-    "footer_rules": "pro = flagship · flash = fast & balanced · lite = budget · nano-banana = image · veo = video · live = realtime · preview = preview",
-    "footer_sources": "Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-01)"
+    "footer_updated": "2026-12-04",
+    "footer_rules": "pro = flagship · flash = fast & balanced · lite = budget · nano-banana = image · omni = video · genie = realtime worlds · live = realtime · preview = preview",
+    "footer_sources": "Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-04)"
   },
   "sections": [
     {
@@ -54,12 +54,12 @@
         {
           "icon": "i-brain",
           "task": "Deep reasoning",
-          "model": "gemini-4-argon"
+          "model": "gemini-4-carbon"
         },
         {
           "icon": "i-code",
           "task": "Coding / Agentic",
-          "model": "gemini-3.8-flash"
+          "model": "gemini-4-carbon"
         },
         {
           "icon": "i-coin",
@@ -69,12 +69,12 @@
         {
           "icon": "i-image",
           "task": "Image generation",
-          "model": "gemini-3-pro-image"
+          "model": "gemini-nano-banana-2.1"
         },
         {
           "icon": "i-video",
           "task": "Video generation",
-          "model": "gemini-omni-1.1-flash"
+          "model": "gemini-omni-1.2-flash"
         },
         {
           "icon": "i-audio",
@@ -84,7 +84,7 @@
         {
           "icon": "i-mic",
           "task": "Realtime voice chat",
-          "model": "gemini-3.8-live"
+          "model": "gemini-4-live"
         },
         {
           "icon": "i-doc",
@@ -99,7 +99,7 @@
         {
           "icon": "i-globe",
           "task": "Realtime speech translation",
-          "model": "gemini-3.5-live-translate-preview"
+          "model": "gemini-4-live-translate"
         },
         {
           "icon": "i-search",
@@ -115,6 +115,11 @@
           "icon": "i-target",
           "task": "Robotics control",
           "model": "gemini-robotics-er-2-preview"
+        },
+        {
+          "icon": "i-video",
+          "task": "Realtime interactive world",
+          "model": "genie-4"
         },
         {
           "icon": "i-home",
@@ -145,17 +150,22 @@
         [
           "gemini-X.Y version number",
           "Higher number = newer and stronger",
-          "gemini-2.0 → 2.5 → 3 → 3.1 → 3.7 → 4"
+          "gemini-2.0 → 2.5 → 3 → 3.1 → 3.8 → 4"
+        ],
+        [
+          "Gemini 4 codename",
+          "Fourth generation uses codenames: Carbon = top reasoning · Neon = frontier fast · Hydrogen = best value · Argon = deprecated",
+          "gemini-4-carbon, gemini-4-neon, gemini-4-hydrogen"
         ],
         [
           "-pro",
           "Flagship enhanced, top reasoning",
-          "gemini-3.1-pro-preview, gemini-2.5-pro"
+          "gemini-3.1-pro-preview"
         ],
         [
           "-flash",
           "Speed-optimized, balanced",
-          "gemini-3.7-flash, gemini-2.5-flash"
+          "gemini-3.8-flash, gemini-3.6-flash"
         ],
         [
           "-flash-lite",
@@ -175,7 +185,7 @@
         [
           "nano-banana (🍌)",
           "Image-generation family codename",
-          "gemini-3-pro-image (Pro), gemini-3.1-flash-image (2)"
+          "gemini-nano-banana-2.1 (2.1), gemini-3-pro-image (Pro)"
         ],
         [
           "-image",
@@ -185,7 +195,7 @@
         [
           "-live",
           "Live API realtime audio/video chat",
-          "gemini-3.8-live"
+          "gemini-4-live, gemini-3.8-live"
         ],
         [
           "-native-audio",
@@ -195,12 +205,12 @@
         [
           "-live-translate",
           "Realtime speech translation",
-          "gemini-3.5-live-translate-preview"
+          "gemini-4-live-translate"
         ],
         [
           "-tts",
           "Text to speech",
-          "gemini-3.1-flash-tts-preview"
+          "gemini-3.8-flash-tts"
         ],
         [
           "-transcribe",
@@ -210,17 +220,22 @@
         [
           "omni-",
           "All-in-one video: generate/edit/interpolate/extend + native audio",
-          "gemini-omni-1.1-flash"
+          "gemini-omni-1.2-flash"
+        ],
+        [
+          "genie-X",
+          "Realtime interactive world generation (Interactions API)",
+          "genie-4"
         ],
         [
           "veo-X",
-          "Video generation family",
+          "Video generation family (shut down on Gemini API; migrate to Omni)",
           "veo-3.1-generate-preview"
         ],
         [
           "lyria-X",
           "Music generation family",
-          "lyria-3-pro-preview, lyria-3-clip-preview"
+          "lyria-3.5, lyria-3-clip-preview"
         ],
         [
           "robotics-er",
@@ -235,11 +250,11 @@
         [
           "antigravity",
           "Hosted general agent (autonomous in sandbox)",
-          "antigravity-preview-05-2026"
+          "antigravity-preview-09-2026"
         ],
         [
           "-computer-use",
-          "Computer use",
+          "Computer use (model shut down; use computer use on Flash)",
           "gemini-2.5-computer-use-preview-10-2025"
         ],
         [
@@ -260,7 +275,7 @@
       "title": "Gemini 4 Frontier Models",
       "icon": "i-spark",
       "nav": "Gemini 4",
-      "desc": "Newest-generation flagship family (rolled out from 2026-10: Argon / Carbon / Hydrogen / Neon), supports thinking and 1M context; Carbon / Argon returned to $4/$20 from 2026-12-01 (previously $2/$10 promotional), Hydrogen / Neon unchanged; supports PDF input",
+      "desc": "Latest generation, released from 2026-11: unified 1M context (input + output), 64K default output and up to 1M in long-decode mode; all support thinking, PDF input and agentic workflows",
       "columns": [
         "Model ID",
         "Tier",
@@ -288,60 +303,6 @@
       "rows": [
         [
           {
-            "id": "gemini-4-argon",
-            "badges": [
-              "NEW",
-              "Rec"
-            ]
-          },
-          "flagship",
-          "high",
-          [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          5,
-          3,
-          "1M",
-          {
-            "v": "1M",
-            "hi": true
-          },
-          "64K",
-          "Gemini 4 first-generation flagship: complex software engineering, deep math & scientific reasoning, autonomous multi-step agents, long decode up to 1M tokens; $4/$20 (regular price restored on 2026-12-01, previously $2/$10 promotional)"
-        ],
-        [
-          {
-            "id": "gemini-4-neon",
-            "badges": [
-              "NEW",
-              "Rec"
-            ]
-          },
-          "flagship",
-          "high",
-          [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          5,
-          4,
-          "1M",
-          {
-            "v": "1M",
-            "hi": true
-          },
-          "64K",
-          "Gemini 4 Neon (released 2026-11-18): frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work and science; no free API tier; $3/$15"
-        ],
-        [
-          {
             "id": "gemini-4-carbon",
             "badges": [
               "NEW",
@@ -364,8 +325,34 @@
             "v": "1M",
             "hi": true
           },
-          "64K",
-          "Gemini 4 Carbon (released 2026-11-10): the strongest model for developer agents, with long-horizon autonomous workflows, complex multi-step tasks, full-stack development and research, plus frontier cybersecurity capabilities; $4/$20 (regular price restored on 2026-12-01, previously $2/$10 promotional)"
+          "64K/1M",
+          "Strongest reasoning: complex software engineering, math/science and autonomous multi-step agents, $4/$20"
+        ],
+        [
+          {
+            "id": "gemini-4-neon",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "high",
+          [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          4,
+          4,
+          "1M",
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "64K/1M",
+          "Frontier-level fast completion of complex engineering and science workflows, $3/$15"
         ],
         [
           {
@@ -383,6 +370,32 @@
             "audio",
             "pdf"
           ],
+          3,
+          4,
+          "1M",
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "64K/1M",
+          "Frontier intelligence at great value for everyday coding and agentic workflows, $1.5/$7.5"
+        ],
+        [
+          {
+            "id": "gemini-4-argon",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "flagship",
+          "high",
+          [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
           4,
           4,
           "1M",
@@ -390,18 +403,18 @@
             "v": "1M",
             "hi": true
           },
-          "64K",
-          "Gemini 4 Hydrogen (released 2026-11-12): a fast, balanced model for everyday coding and agentic workflows, with a free API tier; 1M unified context; $1.5/$7.5"
+          "64K/1M",
+          "Fourth-gen early preview, deprecated (auto-routes to Carbon from 2026-12-15), $4/$20"
         ]
       ]
     },
     {
       "id": "gemini3",
       "kind": "table",
-      "title": "Gemini 3 Frontier Models",
+      "title": "Gemini 3 Models",
       "icon": "i-spark",
       "nav": "Gemini 3",
-      "desc": "Previous-generation flagship (Gemini 3); all support thinking (output price includes thinking tokens) and 1M context; cached input saves up to 90%, Batch at half price; listed prices are 2026 promotional rates (roughly 2x from 2027-01-01); all support PDF input",
+      "desc": "Previous generation: 3.8 Flash is the smartest Flash, 3.5 / 3.1 Flash-Lite focus on low cost; all support thinking, 1M context and PDF input; listed prices are 2026 promotional rates (original prices resume 2027-01-01)",
       "columns": [
         "Model ID",
         "Tier",
@@ -451,13 +464,12 @@
             "hi": true
           },
           "64K",
-          "Current top reasoning, agentic & complex coding, $2/$12"
+          "Top 3.x reasoning for agentic & complex coding, $2/$12; no shutdown date announced"
         ],
         [
           {
             "id": "gemini-3.8-flash",
             "badges": [
-              "NEW",
               "Rec"
             ]
           },
@@ -478,31 +490,7 @@
             "hi": true
           },
           "64K",
-          "Newest, strongest Flash (Stable), long-horizon software engineering & autonomous agents, $0.75/$3.75"
-        ],
-        [
-          {
-            "id": "gemini-3.7-flash",
-            "badges": []
-          },
-          "balanced",
-          "mid",
-          [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          4,
-          4,
-          "1M",
-          {
-            "v": "1M",
-            "hi": true
-          },
-          "64K",
-          "Previous-generation Flash (Stable, official migration to 3.8 recommended); requests auto-route to gemini-3.8-flash; $0.75/$3.75"
+          "Smartest Flash (Stable), long-horizon software engineering & autonomous agents, $0.75/$3.75 (promo through 2026-12-31)"
         ],
         [
           {
@@ -526,31 +514,7 @@
             "hi": true
           },
           "64K",
-          "Previous Flash (Stable), enhanced search & grounding, $0.75/$3.75"
-        ],
-        [
-          {
-            "id": "gemini-3.5-flash",
-            "badges": []
-          },
-          "balanced",
-          "mid",
-          [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          3,
-          4,
-          "1M",
-          {
-            "v": "1M",
-            "hi": true
-          },
-          "64K",
-          "Older Flash (Stable, official migration to 3.6 recommended); requests auto-route to gemini-3.6-flash; $1.5/$9"
+          "Previous Flash (Stable), enhanced search & grounding, $0.75/$3.75 (promo through 2026-12-31)"
         ],
         [
           {
@@ -598,12 +562,14 @@
             "hi": true
           },
           "64K",
-          "Frontier-grade at budget price (Stable), $0.25/$1.5; announced retirement 2027-05"
+          "Frontier-grade at budget price (Stable), $0.25/$1.5; announced shutdown 2027-05-07"
         ],
         [
           {
             "id": "gemini-3-flash-preview",
-            "badges": []
+            "badges": [
+              "Preview"
+            ]
           },
           "balanced",
           "mid",
@@ -623,6 +589,58 @@
           },
           "64K",
           "Early preview, $0.5/$3; migrating to gemini-3.6-flash recommended"
+        ],
+        [
+          {
+            "id": "gemini-3.7-flash",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "mid",
+          [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          4,
+          4,
+          "1M",
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "64K",
+          "Removed from AI Studio; endpoint auto-routes to gemini-3.8-flash (no separate shutdown date), previously $0.75/$3.75"
+        ],
+        [
+          {
+            "id": "gemini-3.5-flash",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "mid",
+          [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          3,
+          4,
+          "1M",
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "64K",
+          "Removed from AI Studio; endpoint auto-routes to gemini-3.6-flash (no separate shutdown date), previously $1.5/$9"
         ],
         [
           {
@@ -681,10 +699,10 @@
     {
       "id": "gemini25",
       "kind": "table",
-      "title": "Gemini 2.5 Workhorses",
+      "title": "Gemini 2.5 Legacy Models",
       "icon": "i-models",
       "nav": "Gemini 2.5",
-      "desc": "Current production workhorses (Stable), 1M context, thinking & Function Calling; all support PDF input",
+      "desc": "The 2.5 generation is retiring: 2.5 Pro / 2.5 Flash shut down 2026-12-01 and route to 3.8 Flash / 3.5 Flash-Lite respectively; 2.5 Flash-Lite remains available (existing users only)",
       "columns": [
         "Model ID",
         "Tier",
@@ -712,58 +730,6 @@
       "rows": [
         [
           {
-            "id": "gemini-2.5-pro",
-            "badges": [
-              "Rec"
-            ]
-          },
-          "flagship",
-          "mid",
-          [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          5,
-          3,
-          "1M",
-          {
-            "v": "1M",
-            "hi": true
-          },
-          "64K",
-          "Strongest of the 2.5 generation, top choice for complex tasks & coding, $1.25/$10"
-        ],
-        [
-          {
-            "id": "gemini-2.5-flash",
-            "badges": [
-              "Rec"
-            ]
-          },
-          "balanced",
-          "low",
-          [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          3,
-          4,
-          "1M",
-          {
-            "v": "1M",
-            "hi": true
-          },
-          "64K",
-          "Best value, low latency high throughput, $0.3/$2.5"
-        ],
-        [
-          {
             "id": "gemini-2.5-flash-lite",
             "badges": []
           },
@@ -784,7 +750,7 @@
             "hi": true
           },
           "64K",
-          "Cheapest of the 2.5 generation, large-scale calls, $0.1/$0.4"
+          "Cheapest of the 2.5 generation, still available (existing users only), $0.1/$0.4"
         ],
         [
           {
@@ -802,7 +768,59 @@
           "64K",
           "64K",
           "32K",
-          "Previous Nano Banana (🍌) image generation, $0.3 input; announced retirement 2026-10"
+          "Previous Nano Banana (🍌) image generation, $0.3 input; shuts down 2027-03-15"
+        ],
+        [
+          {
+            "id": "gemini-2.5-pro",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "flagship",
+          "mid",
+          [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          5,
+          3,
+          "1M",
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "64K",
+          "Strongest of the 2.5 generation; shut down 2026-12-01 and routed to gemini-3.8-flash, $1.25/$10"
+        ],
+        [
+          {
+            "id": "gemini-2.5-flash",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "low",
+          [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          3,
+          4,
+          "1M",
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "64K",
+          "Best value; shut down 2026-12-01 and routed to gemini-3.5-flash-lite, $0.3/$2.5"
         ],
         [
           {
@@ -822,7 +840,7 @@
           "128K",
           "128K",
           "64K",
-          "Watch screen, click/type/navigate; shut down 2026-07-28, migrate to gemini-3.8-flash, $1.25/$10"
+          "Dedicated computer use; shut down 2026-07-28; migrate to gemini-3.8-flash, $1.25/$10"
         ]
       ]
     },
@@ -832,7 +850,7 @@
       "title": "Audio Models (Transcribe / TTS / Live / Translate)",
       "icon": "i-audio",
       "nav": "Audio",
-      "desc": "Speech-to-text, text-to-speech, realtime chat & realtime translation; Live series streams bidirectionally over WebSocket",
+      "desc": "Speech-to-text, text-to-speech, realtime chat & translation; Live models stream bidirectionally over WebSocket / WebRTC; Gemini 4 Live is the latest realtime multimodal audio model",
       "columns": [
         "Model ID",
         "Tier",
@@ -858,7 +876,37 @@
       "rows": [
         [
           {
-            "id": "gemini-3.5-transcribe",
+            "id": "gemini-4-live",
+            "badges": [
+              "NEW",
+              "Rec"
+            ]
+          },
+          "flagship",
+          "mid",
+          {
+            "icon": "i-audio",
+            "label": "Realtime chat"
+          },
+          [
+            "text",
+            "audio",
+            "video"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          5,
+          "Proactive Video / 2000+ voices",
+          "$0.75/$4.5 + audio $12"
+        ],
+        [
+          {
+            "id": "gemini-4-live-translate",
             "badges": [
               "NEW",
               "Rec"
@@ -868,48 +916,22 @@
           "high",
           {
             "from": "i-mic",
-            "to": "i-text",
-            "label": "Speech to text"
+            "to": "i-speaker",
+            "label": "Realtime translation"
           },
           [
             "audio"
           ],
           {
             "items": [
-              "text"
-            ],
-            "cls": "t-teal"
-          },
-          4,
-          "Speaker diarization / word-level timestamps",
-          "Low-latency transcription, $2/$12"
-        ],
-        [
-          {
-            "id": "gemini-3.5-transcribe-live",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "flagship",
-          "high",
-          {
-            "from": "i-mic",
-            "to": "i-text",
-            "label": "Live transcription"
-          },
-          [
-            "audio"
-          ],
-          {
-            "items": [
+              "audio",
               "text"
             ],
             "cls": "t-teal"
           },
           5,
-          "Streaming live",
-          "Realtime streaming transcription, $3.5/$21"
+          "70+ languages",
+          "$3.5/$21"
         ],
         [
           {
@@ -936,8 +958,8 @@
             "cls": "t-teal"
           },
           4,
-          "Voice design / replication",
-          "Flagship creative TTS: studio-grade fidelity and expressiveness, with voice design and replication, $0.5/$9"
+          "Studio-grade audio / 130 languages",
+          "$0.5/$9 ($1/$18 from 2027)"
         ],
         [
           {
@@ -963,121 +985,64 @@
             "cls": "t-teal"
           },
           5,
-          "High throughput / low latency",
-          "Lightweight TTS for high-throughput, real-time voice pipelines, with voice replication, $0.5/$6"
+          "High throughput / 101 languages",
+          "$0.5/$6 ($1/$12 from 2027)"
         ],
         [
           {
-            "id": "gemini-3.1-flash-tts-preview",
-            "badges": []
+            "id": "gemini-3.5-transcribe",
+            "badges": [
+              "Rec"
+            ]
           },
-          "balanced",
-          "mid",
+          "flagship",
+          "high",
           {
-            "from": "i-text",
-            "to": "i-speaker",
-            "label": "Text to speech"
+            "from": "i-mic",
+            "to": "i-text",
+            "label": "Speech to text"
           },
           [
-            "text"
+            "audio"
           ],
           {
             "items": [
-              "audio"
+              "text"
             ],
             "cls": "t-teal"
           },
           4,
-          "Fine-grained audio tags control",
-          "Preview (Legacy); Google recommends migrating to 3.8 Flash TTS, $1/$20"
+          "Speaker diarization / word-level timestamps",
+          "Low-latency transcription, $2/$12"
         ],
         [
           {
-            "id": "gemini-2.5-flash-preview-tts",
-            "badges": [
-              "Preview"
-            ]
+            "id": "gemini-3.5-transcribe-live",
+            "badges": []
           },
-          "balanced",
-          "mid",
+          "flagship",
+          "high",
           {
-            "from": "i-text",
-            "to": "i-speaker",
-            "label": "Text to speech"
+            "from": "i-mic",
+            "to": "i-text",
+            "label": "Live transcription"
           },
           [
-            "text"
+            "audio"
           ],
           {
             "items": [
-              "audio"
+              "text"
             ],
             "cls": "t-teal"
           },
           5,
-          "Style/speed controllable",
-          "Previous TTS, $0.5/$10"
-        ],
-        [
-          {
-            "id": "gemini-2.5-pro-preview-tts",
-            "badges": [
-              "Preview"
-            ]
-          },
-          "flagship",
-          "mid",
-          {
-            "from": "i-text",
-            "to": "i-speaker",
-            "label": "Text to speech"
-          },
-          [
-            "text"
-          ],
-          {
-            "items": [
-              "audio"
-            ],
-            "cls": "t-teal"
-          },
-          4,
-          "High fidelity",
-          "Podcast/audiobook grade, $1/$20"
+          "Streaming live",
+          "Realtime streaming transcription, $3.5/$21"
         ],
         [
           {
             "id": "gemini-3.8-live",
-            "badges": [
-              "NEW",
-              "Rec"
-            ]
-          },
-          "balanced",
-          "mid",
-          {
-            "icon": "i-audio",
-            "label": "Realtime chat"
-          },
-          [
-            "text",
-            "audio",
-            "video"
-          ],
-          {
-            "items": [
-              "text",
-              "audio"
-            ],
-            "cls": "t-teal"
-          },
-          5,
-          "Async tool calling",
-          "Default Live model; tool calls run in the background, $0.75/$4.5"
-        ],
-        [
-          {
-            "id": "gemini-3.8-live-extended-thinking",
             "badges": [
               "NEW"
             ]
@@ -1100,14 +1065,44 @@
             ],
             "cls": "t-teal"
           },
+          5,
+          "Live API / low-latency voice",
+          "Previous default realtime voice chat, $0.75/$4.5 + audio $12"
+        ],
+        [
+          {
+            "id": "gemini-3.8-live-extended-thinking",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "mid",
+          {
+            "icon": "i-audio",
+            "label": "Realtime chat"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
           4,
           "Background reasoning",
-          "Reasons while speaking; multi-step tasks without interruption, $0.75/$4.5"
+          "Realtime voice chat + background reasoning, $0.75/$4.5 + audio $12"
         ],
         [
           {
             "id": "gemini-3.1-flash-live-preview",
-            "badges": []
+            "badges": [
+              "Preview"
+            ]
           },
           "balanced",
           "mid",
@@ -1129,7 +1124,7 @@
           },
           5,
           "Live API",
-          "Previous Live model; Google recommends migrating to 3.8 Live, $0.75/$4.5"
+          "Previous realtime voice chat, $0.75/$4.5"
         ],
         [
           {
@@ -1158,13 +1153,13 @@
           },
           5,
           "Native audio reasoning",
-          "Previous Live API model, $0.5/$2"
+          "Previous Live API model, $0.5/$2; shuts down 2027-03-31"
         ],
         [
           {
             "id": "gemini-3.5-live-translate-preview",
             "badges": [
-              "NEW"
+              "Preview"
             ]
           },
           "flagship",
@@ -1186,7 +1181,88 @@
           },
           5,
           "70+ languages",
-          "Speech-to-speech realtime translation, $3.5/$21"
+          "Previous realtime translation, $3.5/$21"
+        ],
+        [
+          {
+            "id": "gemini-3.1-flash-tts-preview",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "mid",
+          {
+            "from": "i-text",
+            "to": "i-speaker",
+            "label": "Text to speech"
+          },
+          [
+            "text"
+          ],
+          {
+            "items": [
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          "Fine-grained audio tags control",
+          "Preview; shuts down 2026-12-18; migrate to 3.8 Flash TTS"
+        ],
+        [
+          {
+            "id": "gemini-2.5-flash-preview-tts",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "mid",
+          {
+            "from": "i-text",
+            "to": "i-speaker",
+            "label": "Text to speech"
+          },
+          [
+            "text"
+          ],
+          {
+            "items": [
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          5,
+          "Style/speed controllable",
+          "Previous TTS; shuts down 2026-12-18, $0.5/$10"
+        ],
+        [
+          {
+            "id": "gemini-2.5-pro-preview-tts",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "flagship",
+          "mid",
+          {
+            "from": "i-text",
+            "to": "i-speaker",
+            "label": "Text to speech"
+          },
+          [
+            "text"
+          ],
+          {
+            "items": [
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          "High fidelity",
+          "Podcast/audiobook grade; shuts down 2026-12-18, $1/$20"
         ]
       ]
     },
@@ -1196,7 +1272,7 @@
       "title": "Image Generation (Nano Banana 🍌)",
       "icon": "i-image",
       "nav": "Image",
-      "desc": "Nano Banana is the current image-generation workhorse; Imagen 4 has been merged and shut down",
+      "desc": "Nano Banana is the current image-generation lineup (2.1 / 2 / 2 Lite / Pro); Imagen 4 shut down 2026-08-17",
       "columns": [
         "Model ID",
         "Tier",
@@ -1228,7 +1304,8 @@
           "flagship",
           "high",
           [
-            "text"
+            "text",
+            "image"
           ],
           {
             "items": [
@@ -1237,20 +1314,24 @@
             "cls": "t-teal"
           },
           3,
-          "up to 4K",
+          "1K/2K/4K",
           "Nano Banana Pro: SOTA image generation & editing, complex layouts/text rendering, $2/$12"
         ],
         [
           {
             "id": "gemini-nano-banana-2.1",
             "badges": [
-              "NEW"
+              "NEW",
+              "Rec"
             ]
           },
           "balanced",
           "mid",
           [
-            "text"
+            "text",
+            "image",
+            "video",
+            "pdf"
           ],
           {
             "items": [
@@ -1259,8 +1340,8 @@
             "cls": "t-teal"
           },
           4,
-          "up to 4K",
-          "Nano Banana 2.1: an update to Nano Banana 2 with improved visual quality, typography and multi-turn consistency, supporting 1K/2K/4K and search grounding, $1.5 input / $0.034-0.113 per image"
+          "1K/2K/4K",
+          "Nano Banana 2 update: better typography & multi-turn consistency, $1.5/$7.5 + images $30/1M"
         ],
         [
           {
@@ -1270,7 +1351,10 @@
           "balanced",
           "mid",
           [
-            "text"
+            "text",
+            "image",
+            "video",
+            "pdf"
           ],
           {
             "items": [
@@ -1279,8 +1363,8 @@
             "cls": "t-teal"
           },
           4,
-          "2K",
-          "Nano Banana 2: high-efficiency volume generation; migrate to Nano Banana 2.1 per official guidance; $0.5/$3"
+          "0.5K-4K",
+          "Nano Banana 2: high-efficiency volume generation, $0.5/$3"
         ],
         [
           {
@@ -1290,7 +1374,10 @@
           "budget",
           "low",
           [
-            "text"
+            "text",
+            "image",
+            "video",
+            "pdf"
           ],
           {
             "items": [
@@ -1299,7 +1386,7 @@
             "cls": "t-teal"
           },
           5,
-          "Standard",
+          "1K",
           "Nano Banana 2 Lite: ultra-low latency & cost, $0.25/$1.5"
         ],
         [
@@ -1310,7 +1397,8 @@
           "balanced",
           "low",
           [
-            "text"
+            "text",
+            "image"
           ],
           {
             "items": [
@@ -1319,8 +1407,8 @@
             "cls": "t-teal"
           },
           4,
-          "Standard",
-          "Previous-generation Nano Banana (🍌), $0.3 input; announced shutdown on 2027-03-15"
+          "1K",
+          "Previous Nano Banana (🍌), $0.3 input; shuts down 2027-03-15"
         ],
         [
           {
@@ -1349,10 +1437,10 @@
     {
       "id": "video",
       "kind": "table",
-      "title": "Video Generation (Veo / Omni)",
+      "title": "Video Generation (Omni / Genie)",
       "icon": "i-video",
       "nav": "Video",
-      "desc": "Billed by output video seconds, includes synced audio; Veo 3.1 supports up to 4K, Omni supports generate/edit/interpolate/extend",
+      "desc": "Omni generates/edits up to 15s of video with first/last-frame and extension (native audio); Genie 4 streams interactive worlds; Veo 3.1 shut down 2026-10-22",
       "columns": [
         "Model ID",
         "Tier",
@@ -1374,6 +1462,49 @@
       "rows": [
         [
           {
+            "id": "gemini-omni-1.2-flash",
+            "badges": [
+              "NEW",
+              "Rec"
+            ]
+          },
+          "flagship",
+          "Video generate/edit/interpolate/extend",
+          "$1.5/$9 + video $12",
+          3,
+          "360p-4K",
+          "15s video + native audio; full Veo replacement"
+        ],
+        [
+          {
+            "id": "genie-4",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "Realtime interactive world",
+          "$1.5/$9 + video $17.5",
+          4,
+          "720p · 24fps",
+          "Steerable realtime worlds with 48kHz stereo over WebRTC/WebSocket"
+        ],
+        [
+          {
+            "id": "gemini-omni-1.1-flash",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "Video generate/edit",
+          "$1.5/$9 + video $17.5",
+          3,
+          "360p-4K",
+          "Shut down 2026-12-03; routed to 1.2 Flash"
+        ],
+        [
+          {
             "id": "veo-3.1-generate-preview",
             "badges": [
               "Deprecated"
@@ -1384,7 +1515,7 @@
           "$0.4-0.6/sec",
           1,
           "1080p-4K",
-          "Shut down on 2026-10-22; migrate to gemini-omni-1.1-flash"
+          "Shut down 2026-10-22; migrate to gemini-omni-1.2-flash"
         ],
         [
           {
@@ -1398,7 +1529,7 @@
           "$0.1-0.3/sec",
           3,
           "1080p-4K",
-          "Shut down on 2026-10-22; migrate to gemini-omni-1.1-flash"
+          "Shut down 2026-10-22; migrate to gemini-omni-1.2-flash"
         ],
         [
           {
@@ -1412,21 +1543,7 @@
           "$0.05-0.08/sec",
           4,
           "1080p",
-          "Shut down on 2026-10-22; migrate to gemini-omni-1.1-flash"
-        ],
-        [
-          {
-            "id": "gemini-omni-1.1-flash",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "Video generate/edit/interpolate/extend",
-          "$1.5/$9 (token)",
-          3,
-          "—",
-          "Native audio, most complete features"
+          "Shut down 2026-10-22; migrate to gemini-omni-1.2-flash"
         ],
         [
           {
@@ -1440,7 +1557,7 @@
           "$0.2-0.4/sec",
           1,
           "1080p",
-          "Shut down 2026-06-30; migrate to Veo 3.1"
+          "Shut down 2026-06-30; migrate to Omni"
         ],
         [
           {
@@ -1454,7 +1571,7 @@
           "$1.5/$9 (token)",
           3,
           "—",
-          "Shut down on 2026-10-22; migrate to gemini-omni-1.1-flash"
+          "Shut down 2026-10-22; migrate to gemini-omni-1.2-flash"
         ]
       ]
     },
@@ -1583,13 +1700,26 @@
           {
             "id": "antigravity-preview-09-2026",
             "badges": [
+              "NEW",
               "Preview"
             ]
           },
           "flagship",
           null,
           "General agent",
-          "Autonomous planning/reasoning/code execution/file management/web browsing in an isolated Linux sandbox (previous antigravity-preview-05-2026 shut down 2026-10-05)"
+          "Autonomous planning/reasoning/code execution/file management/web browsing in an isolated Linux sandbox (2026-09 version)"
+        ],
+        [
+          {
+            "id": "antigravity-preview-05-2026",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "flagship",
+          null,
+          "General agent",
+          "Early preview; shut down 2026-10-05; migrate to antigravity-preview-09-2026"
         ]
       ]
     },
@@ -1599,7 +1729,7 @@
       "title": "Robotics Models (Gemini Robotics)",
       "icon": "i-target",
       "nav": "Robotics",
-      "desc": "Embodied reasoning: understand physical space, plan multi-step tasks, multi-robot collaboration",
+      "desc": "Embodied reasoning: understand physical space, plan multi-step tasks, multi-robot collaboration; ER 2 promo price $1/$5 (through 2026-12-31)",
       "columns": [
         "Model ID",
         "Tier",
@@ -1629,12 +1759,11 @@
           {
             "id": "gemini-robotics-er-2-preview",
             "badges": [
-              "NEW",
               "Rec"
             ]
           },
           "flagship",
-          "high",
+          "mid",
           [
             "text",
             "image",
@@ -1646,17 +1775,18 @@
           "128K",
           "128K",
           "64K",
-          "Latest embodied reasoning: video understanding/spatial reasoning/multi-step tool orchestration/multi-robot collaboration, $2/$10"
+          "Latest embodied reasoning: video understanding/spatial reasoning/multi-step tool orchestration/multi-robot collaboration, $1/$5 (promo through 2026-12-31)"
         ],
         [
           {
             "id": "gemini-robotics-er-2-streaming-preview",
             "badges": [
-              "NEW"
+              "NEW",
+              "Preview"
             ]
           },
           "flagship",
-          "high",
+          "mid",
           [
             "text",
             "image",
@@ -1668,7 +1798,7 @@
           "128K",
           "128K",
           "64K",
-          "ER 2 streaming variant: continuous audio/video input via the Live API for low-latency robot agents; $2/$10"
+          "Streaming embodied reasoning with realtime video and spatial reasoning, $1/$5 (promo through 2026-12-31)"
         ],
         [
           {
@@ -1690,7 +1820,7 @@
           "128K",
           "128K",
           "64K",
-          "Previous ER, shut down (2026-08-31); migrate to ER 2, $1/$5"
+          "Previous ER, shut down (2026-08-31); migrate to ER 2"
         ],
         [
           {
@@ -1712,7 +1842,7 @@
           "128K",
           "128K",
           "64K",
-          "Previous ER, shut down (2026-04-30); migrate to gemini-robotics-er-1.6-preview"
+          "Previous ER, shut down (2026-04-30); migrate to gemini-robotics-er-2-preview"
         ]
       ]
     },
@@ -1748,7 +1878,6 @@
           {
             "id": "gemini-embedding-2",
             "badges": [
-              "NEW",
               "Rec"
             ]
           },
@@ -1823,7 +1952,6 @@
           {
             "id": "gemma-4",
             "badges": [
-              "NEW",
               "OSS"
             ]
           },
@@ -2089,7 +2217,7 @@
       "title": "Deprecated & Shutdown Schedule",
       "icon": "i-circle-off",
       "nav": "Deprecated",
-      "desc": "Retirement info for the models covered on this page (shutdown dates are the earliest official dates). Source: Gemini official deprecation schedule (synced 2026-12-01)",
+      "desc": "Retirement info for the models covered on this page (shutdown dates are the earliest official dates). Source: Gemini official deprecation schedule (synced 2026-12-04)",
       "table_class": "deprecated",
       "columns": [
         "Model ID",
@@ -2127,8 +2255,8 @@
           },
           "retired",
           "2026-04-30",
-          "gemini-robotics-er-1.6-preview",
-          "Shut down; drop-in replacement"
+          "gemini-robotics-er-2-preview",
+          "Shut down; migrate to ER 2"
         ],
         [
           {
@@ -2168,6 +2296,30 @@
         ],
         [
           {
+            "id": "veo-3.0-generate-001",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-06-30",
+          "gemini-omni-1.2-flash",
+          "Shut down; migrate to Omni"
+        ],
+        [
+          {
+            "id": "gemini-2.5-computer-use-preview-10-2025",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-07-28",
+          "gemini-3.8-flash",
+          "Shut down; use computer use on Flash"
+        ],
+        [
+          {
             "id": "imagen-4.0-generate-001",
             "badges": [
               "Deprecated"
@@ -2177,18 +2329,6 @@
           "2026-08-17",
           "gemini-nano-banana-2.1",
           "Shut down; migrate to Nano Banana 2.1"
-        ],
-        [
-          {
-            "id": "veo-3.0-generate-001",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "retired",
-          "2026-06-30",
-          "gemini-omni-1.1-flash",
-          "Shut down; drop-in replacement"
         ],
         [
           {
@@ -2204,15 +2344,147 @@
         ],
         [
           {
+            "id": "antigravity-preview-05-2026",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-10-05",
+          "antigravity-preview-09-2026",
+          "Shut down; migrate to the 2026-09 version"
+        ],
+        [
+          {
             "id": "gemini-omni-flash-preview",
             "badges": [
               "Deprecated"
             ]
           },
-          "deprecated",
           "retired",
-          "gemini-omni-1.1-flash",
-          "Shut down on 2026-10-22; migrate to gemini-omni-1.1-flash"
+          "2026-10-22",
+          "gemini-omni-1.2-flash",
+          "Shut down; migrate to Omni 1.2"
+        ],
+        [
+          {
+            "id": "veo-3.1-generate-preview",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-10-22",
+          "gemini-omni-1.2-flash",
+          "Shut down; migrate to Omni 1.2"
+        ],
+        [
+          {
+            "id": "veo-3.1-fast-generate-preview",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-10-22",
+          "gemini-omni-1.2-flash",
+          "Shut down; migrate to Omni 1.2"
+        ],
+        [
+          {
+            "id": "veo-3.1-lite-generate-preview",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-10-22",
+          "gemini-omni-1.2-flash",
+          "Shut down; migrate to Omni 1.2"
+        ],
+        [
+          {
+            "id": "gemini-2.5-pro",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-12-01",
+          "gemini-3.8-flash",
+          "Shut down; auto-routes to 3.8 Flash"
+        ],
+        [
+          {
+            "id": "gemini-2.5-flash",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-12-01",
+          "gemini-3.5-flash-lite",
+          "Shut down; auto-routes to 3.5 Flash-Lite"
+        ],
+        [
+          {
+            "id": "gemini-omni-1.1-flash",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "retired",
+          "2026-12-03",
+          "gemini-omni-1.2-flash",
+          "Shut down; auto-routes to Omni 1.2"
+        ],
+        [
+          {
+            "id": "gemini-4-argon",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "deprecated",
+          "2026-12-15",
+          "gemini-4-carbon",
+          "Leaves AI Studio 2026-12-15; routed to Carbon"
+        ],
+        [
+          {
+            "id": "gemini-3.1-flash-tts-preview",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "deprecated",
+          "2026-12-18",
+          "gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts",
+          "Migrate to 3.8 Flash TTS"
+        ],
+        [
+          {
+            "id": "gemini-2.5-flash-preview-tts",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "deprecated",
+          "2026-12-18",
+          "gemini-3.8-flash-tts",
+          "Migrate to 3.8 Flash TTS"
+        ],
+        [
+          {
+            "id": "gemini-2.5-pro-preview-tts",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "deprecated",
+          "2026-12-18",
+          "gemini-3.8-flash-tts",
+          "Migrate to 3.8 Flash TTS"
         ],
         [
           {
@@ -2223,114 +2495,6 @@
           "2027-03-15",
           "gemini-3.1-flash-lite-image",
           "Retirement announced; plan migration"
-        ],
-        [
-          {
-            "id": "gemini-2.5-computer-use-preview-10-2025",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "retired",
-          "2026-07-28",
-          "gemini-3.8-flash",
-          "Shut down; drop-in replacement"
-        ],
-        [
-          {
-            "id": "veo-3.1-generate-preview",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "deprecated",
-          "retired",
-          "gemini-omni-1.1-flash",
-          "Shut down on 2026-10-22; migrate to gemini-omni-1.1-flash"
-        ],
-        [
-          {
-            "id": "veo-3.1-fast-generate-preview",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "deprecated",
-          "retired",
-          "gemini-omni-1.1-flash",
-          "Shut down on 2026-10-22; migrate to gemini-omni-1.1-flash"
-        ],
-        [
-          {
-            "id": "veo-3.1-lite-generate-preview",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "deprecated",
-          "retired",
-          "gemini-omni-1.1-flash",
-          "Shut down on 2026-10-22; migrate to gemini-omni-1.1-flash"
-        ],
-        [
-          {
-            "id": "gemini-3.1-flash-live-preview",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "deprecated",
-          "2026-11-17",
-          "gemini-3.8-live",
-          "Preview; retires on schedule, plan migration"
-        ],
-        [
-          {
-            "id": "gemini-2.5-flash-native-audio-preview-12-2025",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "deprecated",
-          "2026-11-17",
-          "gemini-3.8-live",
-          "Preview; retires on schedule, plan migration"
-        ],
-        [
-          {
-            "id": "gemini-3.1-flash-tts-preview",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "deprecated",
-          "2026-11-17",
-          "gemini-3.8-flash-tts",
-          "Preview; retires on schedule, plan migration"
-        ],
-        [
-          {
-            "id": "gemini-2.5-flash-preview-tts",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "deprecated",
-          "2026-11-17",
-          "gemini-3.8-flash-tts",
-          "Preview; retires on schedule, plan migration"
-        ],
-        [
-          {
-            "id": "gemini-2.5-pro-preview-tts",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "deprecated",
-          "2026-11-17",
-          "gemini-3.8-flash-tts",
-          "Preview; retires on schedule, plan migration"
         ],
         [
           {
@@ -2351,6 +2515,26 @@
           "2028-05-14",
           "gemini-embedding-2",
           "Still usable (until 2028); Embedding 2 recommended for new projects"
+        ],
+        [
+          {
+            "id": "gemini-3.7-flash",
+            "badges": []
+          },
+          "deprecated",
+          "N/A",
+          "gemini-3.8-flash",
+          "Removed from AI Studio; endpoint auto-routes"
+        ],
+        [
+          {
+            "id": "gemini-3.5-flash",
+            "badges": []
+          },
+          "deprecated",
+          "N/A",
+          "gemini-3.6-flash",
+          "Removed from AI Studio; endpoint auto-routes"
         ]
       ]
     },
@@ -2380,7 +2564,7 @@
             "text": "Chat / Writing"
           },
           "gemini-3.8-flash",
-          "gemini-3.6-flash",
+          "gemini-4-hydrogen",
           "<span class=\"ctx hi\">1M context</span> <span class=\"plain\">$0.75/$3.75</span>"
         ],
         [
@@ -2388,8 +2572,8 @@
             "icon": "i-brain",
             "text": "Complex reasoning / Math"
           },
-          "gemini-4-argon",
-          "gemini-3.1-pro-preview",
+          "gemini-4-carbon",
+          "gemini-4-neon",
           "<span class=\"tag t-teal\"><svg class=\"ic\"><use href=\"#i-brain\"/></svg><span class=\"dots\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i></span>Top</span>"
         ],
         [
@@ -2397,8 +2581,8 @@
             "icon": "i-code",
             "text": "Agentic coding workflows"
           },
+          "gemini-4-carbon",
           "gemini-3.8-flash",
-          "gemini-2.5-pro",
           "<span class=\"tag mod-ico\" title=\"Code\"><svg class=\"ic\"><use href=\"#i-code\"/></svg></span> <span class=\"plain\">+ multi-step execution</span>"
         ],
         [
@@ -2407,7 +2591,7 @@
             "text": "Ultra-low cost"
           },
           "gemini-3.1-flash-lite",
-          "gemini-2.5-flash-lite",
+          "gemini-3.5-flash-lite",
           "<span class=\"tag t-green\"><svg class=\"ic\"><use href=\"#i-coin\"/></svg>$0.25/$1.5</span>"
         ],
         [
@@ -2416,8 +2600,8 @@
             "text": "Long-document processing",
             "note": "~1M tokens"
           },
-          "gemini-2.5-pro",
-          "gemini-3.7-flash",
+          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
           "<span class=\"ctx hi\">1M context</span>"
         ],
         [
@@ -2426,7 +2610,7 @@
             "text": "Multimodal understanding (image+audio+video)"
           },
           "gemini-3.8-flash",
-          "gemini-2.5-flash",
+          "gemini-4-hydrogen",
           "<div class=\"mods\"><span class=\"tag mod-ico\" title=\"Image\"><svg class=\"ic\"><use href=\"#i-image\"/></svg></span><span class=\"tag mod-ico\" title=\"Audio\"><svg class=\"ic\"><use href=\"#i-audio\"/></svg></span><span class=\"tag mod-ico\" title=\"Video\"><svg class=\"ic\"><use href=\"#i-video\"/></svg></span><span class=\"tag mod-ico\" title=\"Text\"><svg class=\"ic\"><use href=\"#i-text\"/></svg></span></div>"
         ],
         [
@@ -2434,8 +2618,8 @@
             "icon": "i-mic",
             "text": "Realtime voice chat"
           },
+          "gemini-4-live",
           "gemini-3.8-live",
-          "gemini-3.8-live-extended-thinking",
           "<span class=\"mono-dim\">Live API two-way streaming</span>"
         ],
         [
@@ -2454,15 +2638,15 @@
           },
           "gemini-3.8-flash-tts",
           "gemini-3.8-flash-lite-tts",
-          "<span class=\"mono-dim\">Flagship fidelity / lightweight high-throughput</span>"
+          "<span class=\"mono-dim\">Studio-grade audio / 130 languages</span>"
         ],
         [
           {
             "icon": "i-globe",
             "text": "Realtime speech translation"
           },
+          "gemini-4-live-translate",
           "gemini-3.5-live-translate-preview",
-          "—",
           "<span class=\"ctx\">70+ languages</span>"
         ],
         [
@@ -2471,7 +2655,7 @@
             "text": "High-quality image generation"
           },
           "gemini-3-pro-image",
-          "gemini-3.1-flash-image",
+          "gemini-nano-banana-2.1",
           "<span class=\"ctx\">up to 4K · Nano Banana Pro</span>"
         ],
         [
@@ -2479,9 +2663,18 @@
             "icon": "i-video",
             "text": "Video generation"
           },
-          "veo-3.1-fast-generate-preview",
-          "veo-3.1-generate-preview",
+          "gemini-omni-1.2-flash",
+          "genie-4",
           "<span class=\"ctx\">4K + synced audio</span>"
+        ],
+        [
+          {
+            "icon": "i-video",
+            "text": "Realtime interactive world generation"
+          },
+          "genie-4",
+          "—",
+          "<span class=\"ctx\">24fps · 48kHz stereo</span>"
         ],
         [
           {
@@ -2506,8 +2699,8 @@
             "icon": "i-monitor",
             "text": "Computer use automation"
           },
-          "gemini-2.5-computer-use-preview-10-2025",
-          "—",
+          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
           "<span class=\"mono-dim\">Watch screen, perform UI actions</span>"
         ],
         [
@@ -2516,7 +2709,7 @@
             "text": "Robotics control"
           },
           "gemini-robotics-er-2-preview",
-          "gemini-robotics-er-1.6-preview",
+          "gemini-robotics-er-2-streaming-preview",
           "<span class=\"mono-dim\">Embodied reasoning · multi-robot collaboration</span>"
         ],
         [

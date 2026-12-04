@@ -14,10 +14,10 @@
     "title": "通义千问模型选择指南 2026",
     "eyebrow": "QWEN MODEL SELECTION GUIDE · 2026",
     "h1": "通义千问模型选择指南",
-    "hero_desc": "通义千问（Qwen）全系列模型解析 · 混合思考 · 全模态 · 视觉生成 · 语音全链路 · 开源部署 — 数据来源：阿里云百炼官方文档 <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型大全</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">模型价格</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">分类文档</a>（2026-11-27 同步）",
+    "hero_desc": "通义千问（Qwen）全系列模型解析（qwen4 新一代） · 混合思考 · 全模态 · 视觉生成 · 语音全链路 · 开源部署 — 数据来源：阿里云百炼官方文档 <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型大全</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">模型价格</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">分类文档</a>（2026-12-04 同步）",
     "stats": [
       {
-        "num": "164",
+        "num": "172",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "通义千问模型选择指南",
-    "footer_updated": "2026-11-27",
-    "footer_rules": "max = 旗舰 · prime = 优速 · plus = 均衡 · flash = 省钱 · qwq = 思考 · omni = 全模态 · vl = 视觉 · realtime = 实时",
-    "footer_sources": "数据来源：阿里云百炼官方文档 <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型大全</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">模型价格</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">分类文档</a>（2026-11-27 同步）"
+    "footer_updated": "2026-12-04",
+    "footer_rules": "qwen4 = 新一代 · max = 旗舰 · plus = 均衡 · flash = 省钱 · omni = 全模态 · vl = 视觉 · asr/tts = 语音 · realtime = 实时",
+    "footer_sources": "数据来源：阿里云百炼官方文档 <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型大全</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">模型价格</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">分类文档</a>（2026-12-04 同步）"
   },
   "legend_overrides": {
     "ranges": {
@@ -65,12 +65,12 @@
         {
           "icon": "i-brain",
           "task": "深度思考 / 推理",
-          "model": "qwen3.8-max"
+          "model": "qwen4-max"
         },
         {
           "icon": "i-spark",
           "task": "最强旗舰",
-          "model": "qwen3.8-max-prime"
+          "model": "qwen4-max"
         },
         {
           "icon": "i-coin",
@@ -80,7 +80,7 @@
         {
           "icon": "i-code",
           "task": "专业编程",
-          "model": "qwen3-coder-plus"
+          "model": "qwen3-coder-flash"
         },
         {
           "icon": "i-doc",
@@ -90,7 +90,7 @@
         {
           "icon": "i-eye",
           "task": "图像 / 视频理解",
-          "model": "qwen3-vl-plus"
+          "model": "qwen4-max"
         },
         {
           "icon": "i-modes",
@@ -156,16 +156,16 @@
         [
           "qwen3.X 版本号",
           "数字越大，模型越新越强",
-          "qwen3 → qwen3.5 → qwen3.8 → qwen4"
+          "qwen3 → qwen3.8 → qwen4"
         ],
         [
           "-max",
           "旗舰版，最强能力",
-          "qwen4-max"
+          "qwen3.8-max"
         ],
         [
           "-prime",
-          "优速模式，更快更强更贵",
+          "加速/专业档（视频等）",
           "wan3.0-video-prime"
         ],
         [
@@ -191,7 +191,7 @@
         [
           "-coder",
           "编程专用",
-          "qwen3-coder-plus"
+          "qwen3-coder-flash"
         ],
         [
           "-long",
@@ -206,7 +206,7 @@
         [
           "-omni",
           "全模态（文/图/音/视频）",
-          "qwen3.5-omni-plus"
+          "qwen3.8-omni-flash"
         ],
         [
           "-ocr",
@@ -219,9 +219,14 @@
           "qwen-audio-3.1-asr-flash"
         ],
         [
-          "-realtime / -live",
-          "WebSocket 实时版 / 实时双工对话",
-          "qwen3.5-omni-plus-realtime, qwen-audio-3.1-live"
+          "-realtime",
+          "WebSocket 实时版",
+          "qwen3.8-omni-flash-realtime"
+        ],
+        [
+          "-live",
+          "实时双工语音 + 任务委派",
+          "qwen-audio-3.1-live"
         ],
         [
           "-filetrans / -streaming",
@@ -322,14 +327,12 @@
             "hi": true
           },
           "131k",
-          "新一代旗舰（Qwen4），效果优先；混合思考，1M 上下文，¥10/¥30，100 万免费 Token"
+          "新一代旗舰（MoE），思考默认开启，¥10/¥30"
         ],
         [
           {
             "id": "qwen3.8-max",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "flagship",
           "expensive",
@@ -344,8 +347,8 @@
             "v": "1M",
             "hi": true
           },
-          "64k",
-          "最新旗舰，混合思考默认开启，¥12/¥36"
+          "128k",
+          "上代旗舰，混合思考默认开启，¥12/¥36"
         ],
         [
           {
@@ -366,7 +369,7 @@
             "hi": true
           },
           "64k",
-          "上代旗舰，限时 5 折"
+          "上代旗舰，¥12/¥36"
         ],
         [
           {
@@ -388,15 +391,13 @@
             "v": "1M",
             "hi": true
           },
-          "64k",
+          "128k",
           "旗舰平衡之选，¥2/¥8（限时 8 折），内置工具+联网"
         ],
         [
           {
             "id": "qwen3.8-27b",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "balanced",
           "high",
@@ -454,7 +455,7 @@
             "hi": true
           },
           "64k",
-          "上代轻量版，¥0.2 起"
+          "上代轻量版，¥0.2 起；2027-03-01 下线"
         ],
         [
           {
@@ -475,14 +476,12 @@
             "hi": true
           },
           "64k",
-          "成熟稳定"
+          "成熟稳定；2027-01-19 下线"
         ],
         [
           {
             "id": "qwen3.8-flash",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "budget",
           "mid",
@@ -497,7 +496,7 @@
             "v": "1M",
             "hi": true
           },
-          "64k",
+          "128k",
           "最新轻量版，混合思考默认开启，¥0.8/¥2.7"
         ],
         [
@@ -546,8 +545,32 @@
         ],
         [
           {
+            "id": "qwen3-coder-flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "mid",
+          [
+            "text",
+            "code"
+          ],
+          4,
+          3,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "—",
+          "编程专用，Agentic 编程优化，¥1/¥4；2027-03-01 下线"
+        ],
+        [
+          {
             "id": "qwen3-coder-plus",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "flagship",
           "high",
@@ -562,7 +585,7 @@
             "hi": true
           },
           "64k",
-          "编程专用，Agentic 编程优化，¥4/¥16"
+          "2026-10-10 已下线，迁移 qwen3-coder-flash"
         ],
         [
           {
@@ -581,28 +604,14 @@
             "hi": true
           },
           "8k",
-          "超长文本专用（千万字级），¥0.5/¥2"
-        ],
-        [
-          {
-            "id": "qwen-mt-plus",
-            "badges": []
-          },
-          "balanced",
-          "mid",
-          [
-            "text"
-          ],
-          2,
-          4,
-          "—",
-          "—",
-          "机器翻译专用，多语言互译"
+          "超长文本专用（千万字级），¥0.5/¥2；2027-03-01 下线"
         ],
         [
           {
             "id": "qwen3-max",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "high",
@@ -615,7 +624,30 @@
           2,
           "128K",
           "32k",
-          "Qwen3 代旗舰（旧代），¥2.5 起"
+          "2026-10-10 已下线，迁移 qwen3.7-max / qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen3.8-max-prime",
+            "badges": [
+              "弃用"
+            ]
+          },
+          "flagship",
+          "sky",
+          [
+            "text",
+            "image",
+            "video"
+          ],
+          5,
+          2,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "64k",
+          "官方文档与价格页已不再列出，迁移 qwen4-max"
         ]
       ]
     },
@@ -653,7 +685,7 @@
           {
             "id": "qwq-plus",
             "badges": [
-              "推荐"
+              "弃用"
             ]
           },
           "balanced",
@@ -665,7 +697,7 @@
           2,
           "128K",
           "32k",
-          "仅思考模式，逻辑/数学推理专用，¥1.6/¥4"
+          "2026-10-10 已下线，迁移 qwen3.8-max（混合思考）"
         ]
       ]
     },
@@ -707,7 +739,7 @@
               "推荐"
             ]
           },
-          "balanced",
+          "flagship",
           "mid",
           [
             "text",
@@ -721,20 +753,19 @@
             ],
             "cls": "t-teal"
           },
-          "HTTP",
-          3,
-          "隐式缓存",
-          "全模态新旗舰，1M 上下文，混合思考默认开启；图/音/视输入，仅输出文本"
+          "Chat/Responses",
+          5,
+          "FC+联网",
+          "新一代全模态，音频 3 小时 / 视频 2 小时，¥0.8/¥2.7"
         ],
         [
           {
             "id": "qwen3.8-omni-flash-realtime",
             "badges": [
-              "NEW",
-              "推荐"
+              "NEW"
             ]
           },
-          "balanced",
+          "flagship",
           "mid",
           [
             "text",
@@ -749,10 +780,10 @@
             ],
             "cls": "t-teal"
           },
-          "WebSocket / WebRTC",
+          "WebSocket",
           1,
           "FC+联网+MCP",
-          "全模态实时版，实时音视频对话；支持声音复刻"
+          "实时音视频对话，支持声音复刻"
         ],
         [
           {
@@ -856,83 +887,6 @@
         ],
         [
           {
-            "id": "qwen3-omni-flash",
-            "badges": []
-          },
-          "budget",
-          "mid",
-          [
-            "text",
-            "image",
-            "audio",
-            "video"
-          ],
-          {
-            "items": [
-              "text"
-            ],
-            "cls": "t-teal"
-          },
-          "HTTP",
-          3,
-          "FC",
-          "支持思考模式，单次输入限 150 秒"
-        ],
-        [
-          {
-            "id": "qwen3-omni-flash-realtime",
-            "badges": []
-          },
-          "budget",
-          "high",
-          [
-            "text",
-            "image",
-            "audio",
-            "video"
-          ],
-          {
-            "items": [
-              "text",
-              "audio"
-            ],
-            "cls": "t-teal"
-          },
-          "WebSocket",
-          1,
-          "—",
-          "实时版，不支持 FC/联网/思考"
-        ],
-        [
-          {
-            "id": "qwen-audio-3.1-live",
-            "badges": [
-              "NEW",
-              "推荐"
-            ]
-          },
-          "flagship",
-          {
-            "raw": "<span class=\"mono-dim\">0.00333元/秒</span>"
-          },
-          [
-            "audio",
-            "text"
-          ],
-          {
-            "items": [
-              "audio",
-              "text"
-            ],
-            "cls": "t-teal"
-          },
-          "WebSocket/WebRTC/AOQ",
-          1,
-          "FC+任务委派",
-          "实时双工语音对话，可在工具运行期间继续对话并委派后台任务；按秒计费 ¥0.00333/秒（北京）"
-        ],
-        [
-          {
             "id": "qwen-audio-3.1-realtime-plus",
             "badges": [
               "NEW",
@@ -954,8 +908,8 @@
           },
           "WebSocket",
           1,
-          "语义VAD+FC",
-          "新一代 S2S 语音对话旗舰，无意义附和声不打断"
+          "语义VAD+FC+联网",
+          "实时语音对话旗舰，3.0 升级版"
         ],
         [
           {
@@ -965,7 +919,7 @@
             ]
           },
           "budget",
-          "mid",
+          "high",
           [
             "audio",
             "text"
@@ -979,8 +933,35 @@
           },
           "WebSocket",
           1,
-          "语义VAD+FC",
-          "新一代成本敏感版 S2S 语音对话，¥1.5/6 入、¥4.5/12 出（每百万 Token）"
+          "语义VAD+FC+联网",
+          "成本敏感版语音对话"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-live",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">0.00333元/秒</span>"
+          },
+          [
+            "audio",
+            "text"
+          ],
+          {
+            "items": [
+              "audio",
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          "WebSocket",
+          1,
+          "FC+任务委派",
+          "实时双工语音对话，可委派后台任务"
         ],
         [
           {
@@ -1003,14 +984,12 @@
           "WebSocket",
           1,
           "语义VAD+FC",
-          "上代 S2S 语音对话旗舰，无意义附和声不打断"
+          "上代实时语音旗舰"
         ],
         [
           {
             "id": "qwen-audio-3.0-realtime-flash",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "budget",
           "high",
@@ -1028,12 +1007,65 @@
           "WebSocket",
           1,
           "语义VAD+FC",
-          "成本敏感版语音对话"
+          "上代成本敏感版"
+        ],
+        [
+          {
+            "id": "qwen3-omni-flash",
+            "badges": []
+          },
+          "budget",
+          "mid",
+          [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          {
+            "items": [
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          "HTTP",
+          3,
+          "FC",
+          "支持思考模式，单次输入限 150 秒；2027-03-01 下线"
+        ],
+        [
+          {
+            "id": "qwen3-omni-flash-realtime",
+            "badges": [
+              "弃用"
+            ]
+          },
+          "budget",
+          "high",
+          [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          "WebSocket",
+          1,
+          "—",
+          "2026-10-10 已下线，迁移 qwen3.8-omni-flash-realtime"
         ],
         [
           {
             "id": "qwen-omni-turbo",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           "low",
@@ -1052,7 +1084,7 @@
           "HTTP",
           1,
           "—",
-          "旧版全模态，建议迁移 qwen3.5-omni"
+          "2026-10-10 已下线，迁移 qwen3.8-omni-flash"
         ]
       ]
     },
@@ -1100,15 +1132,12 @@
           ],
           "WebSocket",
           "60",
-          "新一代实时同传，60 种源语言 + 29 种语音输出，支持图像输入"
+          "实时同传首选，2.3 秒延迟，29 种语音+31 种文本输出"
         ],
         [
           {
             "id": "qwen3.5-livetranslate-flash-realtime",
-            "badges": [
-              "NEW",
-              "推荐"
-            ]
+            "badges": []
           },
           "balanced",
           {
@@ -1119,7 +1148,7 @@
           ],
           "WebSocket",
           "60",
-          "实时同传首选，29 种语音+31 种文本输出"
+          "上代实时同传，¥40/1M"
         ],
         [
           {
@@ -1136,12 +1165,14 @@
           ],
           "HTTP",
           "60",
-          "音视频文件翻译"
+          "音视频文件翻译，¥40/1M"
         ],
         [
           {
             "id": "qwen3-livetranslate-flash-realtime",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           {
@@ -1152,7 +1183,7 @@
           ],
           "WebSocket",
           "18",
-          "上代实时版，含 5 种中文方言"
+          "2026-10-10 已下线，迁移 qwen3.8-livetranslate-flash-realtime"
         ],
         [
           {
@@ -1169,7 +1200,7 @@
           ],
           "HTTP",
           "18",
-          "文件模式，视频上下文感知"
+          "文件模式，视频上下文感知；2027-03-01 下线"
         ]
       ]
     },
@@ -1179,7 +1210,7 @@
       "title": "视觉理解模型（VL / OCR）",
       "icon": "i-eye",
       "nav": "视觉",
-      "desc": "图像分析、视频理解、OCR 文档提取。注：文本生成章节中的 qwen3.8/3.7/3.6/3.5 全系同样支持视觉输入（1M 上下文、最长 2 小时视频），VL 系列为视觉专用增强",
+      "desc": "图像分析、视频理解、OCR 文档提取。注：文本生成章节中的 qwen4/qwen3.8/3.7/3.6/3.5 全系同样支持视觉输入（1M 上下文、最长 2 小时视频），VL 系列为视觉专用增强",
       "columns": [
         "模型 ID",
         "定位",
@@ -1224,12 +1255,14 @@
           "256K",
           "64k",
           "视频 1 小时",
-          "视觉旗舰，¥1/¥10 起"
+          "视觉旗舰，¥1/¥10 起；2027-03-01 下线"
         ],
         [
           {
             "id": "qwen3-vl-flash",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           "low",
@@ -1243,7 +1276,7 @@
           "256K",
           "64k",
           "视频 1 小时",
-          "轻量视觉版"
+          "2026-10-10 已下线，迁移 qwen4-max / qwen3-vl-plus"
         ],
         [
           {
@@ -1284,7 +1317,9 @@
         [
           {
             "id": "qvq-max",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "expensive",
@@ -1297,12 +1332,14 @@
           "—",
           "—",
           "视觉推理",
-          "旧版视觉推理，能力已并入 Qwen3-VL"
+          "2026-10-10 已下线，迁移 qwen3-vl-plus / qwen4-max"
         ],
         [
           {
             "id": "qvq-plus",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           "high",
@@ -1315,12 +1352,14 @@
           "—",
           "—",
           "视觉推理",
-          "旧版视觉推理"
+          "2026-10-10 已下线，迁移 qwen3-vl-plus / qwen4-max"
         ],
         [
           {
             "id": "qwen-vl-max",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "mid",
@@ -1333,12 +1372,14 @@
           "—",
           "—",
           "—",
-          "旧版 VL"
+          "2026-10-10 已下线，迁移 qwen3-vl-plus / qwen4-max"
         ],
         [
           {
             "id": "qwen-vl-plus",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           "low",
@@ -1351,7 +1392,7 @@
           "—",
           "—",
           "—",
-          "旧版 VL"
+          "2026-10-10 已下线，迁移 qwen3-vl-plus / qwen4-max"
         ]
       ]
     },
@@ -1413,6 +1454,36 @@
           "6",
           "2048x2048",
           "同上，生成速度更快"
+        ],
+        [
+          {
+            "id": "qwen-image-2.1-pro",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          "high",
+          "支持",
+          "支持",
+          "6",
+          "2048x2048",
+          "速度/效果/成本最均衡，图生图最多 10 张参考、透明通道"
+        ],
+        [
+          {
+            "id": "qwen-image-2.1-turbo",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "low",
+          "支持",
+          "支持",
+          "6",
+          "2048x2048",
+          "极致性价比，图生图最多 10 张参考、透明通道"
         ],
         [
           {
@@ -1486,7 +1557,9 @@
         [
           {
             "id": "qwen-image-max",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "mid",
@@ -1494,12 +1567,14 @@
           "不支持",
           "1",
           "1664x928",
-          "旧版旗舰"
+          "2026-10-10 已下线，迁移 qwen-image-3.0-pro"
         ],
         [
           {
             "id": "qwen-image-plus",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           "low",
@@ -1507,12 +1582,14 @@
           "不支持",
           "1",
           "1664x928",
-          "旧版均衡"
+          "2026-10-10 已下线，迁移 qwen-image-3.0"
         ],
         [
           {
             "id": "qwen-image-edit-max",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "mid",
@@ -1520,12 +1597,14 @@
           "支持",
           "6",
           "2048x2048",
-          "图片编辑专用"
+          "2026-10-10 已下线，迁移 qwen-image-3.0-pro"
         ],
         [
           {
             "id": "qwen-image-edit-plus",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           "low",
@@ -1533,7 +1612,7 @@
           "支持",
           "6",
           "2048x2048",
-          "图片编辑轻量版"
+          "2026-10-10 已下线，迁移 qwen-image-3.0"
         ],
         [
           {
@@ -1546,7 +1625,7 @@
           "支持",
           "4",
           "1440x1440",
-          "万相文生图"
+          "万相文生图；2027-03-01 下线"
         ],
         [
           {
@@ -1559,7 +1638,7 @@
           "支持",
           "4",
           "1440x1440",
-          "万相图像生成与编辑"
+          "万相图像生成与编辑；2027-03-01 下线"
         ]
       ]
     },
@@ -1625,7 +1704,7 @@
           "文生视频",
           "0.6-1元/秒",
           "1080P",
-          ""
+          "2027-03-01 下线"
         ],
         [
           {
@@ -1651,7 +1730,7 @@
           "参考生视频（有声）",
           "0.6-1元/秒",
           "1080P",
-          ""
+          "2027-03-01 下线"
         ],
         [
           {
@@ -1704,7 +1783,20 @@
           "视频编辑",
           "0.9-1.6元/秒",
           "1080P",
-          "限时 8 折，输入+输出均计费"
+          "限时 8 折，输入+输出均计费；2027-03-01 下线"
+        ],
+        [
+          {
+            "id": "wan2.7-videoedit",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "视频编辑",
+          "0.6-1元/秒",
+          "1080P",
+          "输入+输出均计费；2027-03-01 下线"
         ],
         [
           {
@@ -1715,7 +1807,7 @@
           "文生视频",
           "按秒计费",
           "1080P",
-          "万相文生视频"
+          "万相文生视频；2027-03-01 下线"
         ],
         [
           {
@@ -1726,7 +1818,20 @@
           "图生视频",
           "按秒计费",
           "1080P",
-          "万相图生视频"
+          "万相图生视频；2027-03-01 下线"
+        ],
+        [
+          {
+            "id": "wan2.6-i2v-flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          "图生视频（有声/无声）",
+          "0.15-0.5元/秒",
+          "1080P",
+          "有声 0.3-0.5、无声 0.15-0.25 元/秒；2027-03-01 下线"
         ],
         [
           {
@@ -1737,33 +1842,7 @@
           "参考生视频",
           "按秒计费",
           "1080P",
-          "万相参考生视频"
-        ],
-        [
-          {
-            "id": "wan2.7-videoedit",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "视频编辑",
-          "按秒计费",
-          "720P/1080P",
-          "万相视频编辑，720P ¥0.6/秒、1080P ¥1/秒"
-        ],
-        [
-          {
-            "id": "wan2.6-i2v-flash",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "图生视频",
-          "按秒计费",
-          "720P",
-          "图生视频极速版，720P ¥0.3/秒、1080P ¥0.5/秒（有声）"
+          "万相参考生视频；2027-03-01 下线"
         ],
         [
           {
@@ -1773,10 +1852,10 @@
             ]
           },
           "balanced",
-          "参考生视频",
-          "按秒计费",
-          "720P",
-          "参考生视频极速版，720P ¥0.3/秒（有声）"
+          "参考生视频（有声/无声）",
+          "0.15-0.5元/秒",
+          "1080P",
+          "有声 0.3-0.5、无声 0.15-0.25 元/秒；2027-03-01 下线"
         ],
         [
           {
@@ -1787,7 +1866,7 @@
           "文生视频",
           "按秒计费",
           "1080P",
-          "上代专业版"
+          "上代专业版；2027-03-01 下线"
         ],
         [
           {
@@ -1798,7 +1877,7 @@
           "图生视频",
           "按秒计费",
           "1080P",
-          "上代专业版"
+          "上代专业版；2027-03-01 下线"
         ],
         [
           {
@@ -1809,7 +1888,7 @@
           "首尾帧视频",
           "按秒计费",
           "720P",
-          "首帧+尾帧插值生成"
+          "首帧+尾帧插值生成；2027-03-01 下线"
         ],
         [
           {
@@ -1820,7 +1899,7 @@
           "声生视频",
           "按秒计费",
           "720P",
-          "音频驱动数字人/动画"
+          "音频驱动数字人/动画；2027-03-01 下线"
         ],
         [
           {
@@ -1831,7 +1910,7 @@
           "动作迁移",
           "按秒计费",
           "720P",
-          "将视频动作迁移到图片角色"
+          "将视频动作迁移到图片角色；2027-03-01 下线"
         ],
         [
           {
@@ -1842,7 +1921,7 @@
           "角色替换",
           "按秒计费",
           "720P",
-          "视频中角色替换/混合"
+          "视频中角色替换/混合；2027-03-01 下线"
         ],
         [
           {
@@ -1853,7 +1932,7 @@
           "文生视频",
           "按秒计费",
           "720P",
-          "经济版"
+          "经济版；2027-03-01 下线"
         ],
         [
           {
@@ -1864,7 +1943,7 @@
           "图生视频",
           "按秒计费",
           "720P",
-          "经济版"
+          "经济版；2027-03-01 下线"
         ],
         [
           {
@@ -1875,7 +1954,7 @@
           "首尾帧视频",
           "按秒计费",
           "720P",
-          "经济版"
+          "经济版；2027-03-01 下线"
         ],
         [
           {
@@ -1886,7 +1965,7 @@
           "视频编辑",
           "按秒计费",
           "720P",
-          "万相视频编辑"
+          "万相视频编辑；2027-03-01 下线"
         ]
       ]
     },
@@ -1920,22 +1999,6 @@
       "rows": [
         [
           {
-            "id": "qwen-audio-3.1-asr-flash-message",
-            "badges": [
-              "NEW",
-              "推荐"
-            ]
-          },
-          "flagship",
-          "实时",
-          "WebSocket",
-          "热词+上下文",
-          "—",
-          "—",
-          "输入法/语音消息短段语音识别，首字延迟更低，支持文本润色"
-        ],
-        [
-          {
             "id": "qwen-audio-3.1-asr-flash-streaming",
             "badges": [
               "NEW",
@@ -1948,7 +2011,37 @@
           "热词+Prompt",
           "—",
           "无限制",
-          "新一代实时识别旗舰，30 语种 + 10 种方言"
+          "实时识别旗舰，多语种及方言"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-asr-flash-message",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          "实时",
+          "WebSocket",
+          "热词+Prompt",
+          "—",
+          "短音频",
+          "输入法/语音消息，支持文本润色"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-asr-flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "非实时",
+          "HTTP",
+          "热词+Prompt",
+          "支持",
+          "5分钟/2GB",
+          "短音频转写旗舰，支持说话人分离"
         ],
         [
           {
@@ -1964,22 +2057,7 @@
           "热词+Prompt",
           "支持",
           "12小时/2GB",
-          "新一代文件转写旗舰，支持说话人分离"
-        ],
-        [
-          {
-            "id": "qwen-audio-3.1-asr-flash",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "非实时",
-          "HTTP",
-          "热词+Prompt",
-          "支持",
-          "5分钟/2GB",
-          "短音频转写，支持说话人分离"
+          "文件转写旗舰，支持说话人分离"
         ],
         [
           {
@@ -1992,7 +2070,7 @@
           "热词+Prompt",
           "—",
           "无限制",
-          "上代实时识别旗舰，多语种及方言"
+          "上代实时识别旗舰"
         ],
         [
           {
@@ -2005,7 +2083,7 @@
           "热词+Prompt",
           "支持",
           "12小时/2GB",
-          "上代文件转写旗舰，支持说话人分离"
+          "上代文件转写旗舰"
         ],
         [
           {
@@ -2018,7 +2096,7 @@
           "热词+Prompt",
           "—",
           "5分钟/2GB",
-          "上代短音频快速转写"
+          "上代短音频转写"
         ],
         [
           {
@@ -2035,8 +2113,10 @@
         ],
         [
           {
-            "id": "fun-asr-mtl-realtime",
-            "badges": []
+            "id": "fun-asr-flash-8k-realtime",
+            "badges": [
+              "NEW"
+            ]
           },
           "balanced",
           "实时",
@@ -2044,7 +2124,7 @@
           "热词",
           "—",
           "无限制",
-          "FunASR 多语种实时版"
+          "8k 电话场景，仅中文"
         ],
         [
           {
@@ -2061,8 +2141,10 @@
         ],
         [
           {
-            "id": "fun-asr-mtl",
-            "badges": []
+            "id": "fun-asr-flash-2026-06-15",
+            "badges": [
+              "NEW"
+            ]
           },
           "balanced",
           "非实时",
@@ -2070,7 +2152,37 @@
           "热词",
           "支持",
           "12小时/2GB",
-          "FunASR 多语种版"
+          "FunASR 文件版快照，能力等同 fun-asr"
+        ],
+        [
+          {
+            "id": "fun-asr-mtl-realtime",
+            "badges": [
+              "弃用"
+            ]
+          },
+          "balanced",
+          "实时",
+          "WebSocket",
+          "热词",
+          "—",
+          "无限制",
+          "2026-10-10 已下线，迁移 fun-asr-realtime / fun-asr"
+        ],
+        [
+          {
+            "id": "fun-asr-mtl",
+            "badges": [
+              "弃用"
+            ]
+          },
+          "balanced",
+          "非实时",
+          "HTTP",
+          "热词",
+          "支持",
+          "12小时/2GB",
+          "2026-10-10 已下线，迁移 fun-asr-realtime / fun-asr"
         ],
         [
           {
@@ -2083,7 +2195,7 @@
           "—",
           "—",
           "无限制",
-          "支持情感识别"
+          "支持情感识别；2027-03-01 下线"
         ],
         [
           {
@@ -2096,7 +2208,7 @@
           "—",
           "—",
           "12小时/2GB",
-          "支持情感识别"
+          "支持情感识别；2027-03-01 下线"
         ],
         [
           {
@@ -2109,7 +2221,7 @@
           "—",
           "—",
           "5分钟/10MB",
-          "支持情感识别"
+          "支持情感识别；2027-03-01 下线"
         ],
         [
           {
@@ -2150,7 +2262,7 @@
           "—",
           "—",
           "—",
-          "即将下线，尽快迁移"
+          "2026-10-10 已下线，迁移 Fun-ASR / Qwen-ASR"
         ],
         [
           {
@@ -2165,7 +2277,7 @@
           "—",
           "—",
           "—",
-          "即将下线，尽快迁移"
+          "2026-10-10 已下线，迁移 Fun-ASR / Qwen-ASR"
         ],
         [
           {
@@ -2180,7 +2292,7 @@
           "—",
           "—",
           "1分钟",
-          "即将下线，尽快迁移"
+          "2026-10-10 已下线，迁移 Fun-ASR / Qwen-ASR"
         ]
       ]
     },
@@ -2216,8 +2328,11 @@
       "rows": [
         [
           {
-            "id": "qwen-audio-3.0-tts-plus",
-            "badges": []
+            "id": "qwen-audio-3.1-tts-plus",
+            "badges": [
+              "NEW",
+              "推荐"
+            ]
           },
           "flagship",
           "high",
@@ -2226,23 +2341,7 @@
           "支持",
           "支持",
           "支持",
-          "最新 TTS 旗舰，全能力"
-        ],
-        [
-          {
-            "id": "qwen-audio-3.0-tts-flash",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          "mid",
-          "Qwen-Audio-TTS",
-          "WS / HTTP",
-          "支持",
-          "支持",
-          "支持",
-          "轻量版"
+          "最新 TTS 旗舰，全能力，1.4元/万字符"
         ],
         [
           {
@@ -2258,15 +2357,12 @@
           "支持",
           "支持",
           "支持",
-          "新一代轻量 TTS，1元/万字符"
+          "低延迟交互，支持情感与富语言标签，1.5元/12元 每百万 Token"
         ],
         [
           {
-            "id": "qwen-audio-3.1-tts-plus",
-            "badges": [
-              "NEW",
-              "推荐"
-            ]
+            "id": "qwen-audio-3.0-tts-plus",
+            "badges": []
           },
           "flagship",
           "high",
@@ -2275,23 +2371,21 @@
           "支持",
           "支持",
           "支持",
-          "新一代 TTS 旗舰，全能力，1.4元/万字符"
+          "上代 TTS 旗舰"
         ],
         [
           {
-            "id": "qwen-audio-3.1-tts-next",
-            "badges": [
-              "NEW"
-            ]
+            "id": "qwen-audio-3.0-tts-flash",
+            "badges": []
           },
-          "flagship",
-          "high",
-          "Qwen-Audio-TTS-Next",
-          "HTTP",
-          "—",
-          "—",
-          "—",
-          "完整场景声音生成（音效/环境音），按 token 计费：6元/12元 每百万 Token"
+          "balanced",
+          "mid",
+          "Qwen-Audio-TTS",
+          "WS / HTTP",
+          "支持",
+          "支持",
+          "支持",
+          "上代轻量版"
         ],
         [
           {
@@ -2347,7 +2441,7 @@
           "支持",
           "支持",
           "—",
-          "上代专业版"
+          "上代专业版；2027-03-01 下线"
         ],
         [
           {
@@ -2375,12 +2469,30 @@
           "—",
           "—",
           "—",
-          "标准合成经济版"
+          "标准合成经济版；2027-03-01 下线"
+        ],
+        [
+          {
+            "id": "qwen3-tts-flash-realtime",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "low",
+          "Qwen3-TTS",
+          "WebSocket",
+          "—",
+          "—",
+          "—",
+          "实时合成，1元/万字符"
         ],
         [
           {
             "id": "qwen3-tts-instruct-flash",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           "low",
@@ -2389,12 +2501,14 @@
           "—",
           "—",
           "支持",
-          "指令控制语气/情绪/风格"
+          "2026-10-10 已下线，迁移 qwen-audio-3.1-tts-plus / tts-flash"
         ],
         [
           {
             "id": "qwen3-tts-vc",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "low",
@@ -2403,12 +2517,14 @@
           "支持",
           "—",
           "—",
-          "声音复刻专用"
+          "2026-10-10 已下线，迁移 qwen-audio-3.1-tts-plus / tts-flash"
         ],
         [
           {
             "id": "qwen3-tts-vd",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "low",
@@ -2417,12 +2533,30 @@
           "—",
           "支持",
           "—",
-          "声音设计专用"
+          "2026-10-10 已下线，迁移 qwen-audio-3.1-tts-plus / tts-flash"
+        ],
+        [
+          {
+            "id": "qwen-tts-flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "mid",
+          "Qwen-TTS",
+          "HTTP",
+          "—",
+          "—",
+          "—",
+          "按 Token 计费，1.6元/10元 每百万 Token"
         ],
         [
           {
             "id": "qwen-tts",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "budget",
           "low",
@@ -2431,12 +2565,14 @@
           "—",
           "—",
           "—",
-          "按 Token 计费旧版，建议迁移 Qwen3-TTS"
+          "2026-10-10 已下线，迁移 qwen-tts-flash / qwen-audio-3.1-tts-plus"
         ],
         [
           {
             "id": "qwen-voice-enrollment",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           {
@@ -2447,12 +2583,14 @@
           "—",
           "—",
           "—",
-          "音色注册与管理（声音复刻前置）"
+          "2026-10-10 已下线，音色复刻/设计已内置到 qwen-audio-3.1-tts"
         ],
         [
           {
             "id": "qwen-voice-design",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           {
@@ -2463,7 +2601,7 @@
           "—",
           "—",
           "—",
-          "文字描述创建新音色，按个计费"
+          "2026-10-10 已下线，音色复刻/设计已内置到 qwen-audio-3.1-tts"
         ]
       ]
     },
@@ -2654,7 +2792,7 @@
       "title": "专用模型",
       "icon": "i-target",
       "nav": "专用",
-      "desc": "翻译、文档解析、深度研究、文本分析、世界模型、3D 生成与决策等垂直场景专用模型",
+      "desc": "翻译、文档解析、深度研究、决策与音频生成等垂直场景专用模型",
       "columns": [
         "模型 ID",
         "定位",
@@ -2672,31 +2810,18 @@
       "rows": [
         [
           {
-            "id": "qwen-audio-3.1-captioner",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "balanced",
-          {
-            "raw": "<span class=\"mono-dim\">¥0.8/¥2.7</span>"
-          },
-          "音频打标",
-          "为录音中的语音、音效和背景声添加时间标记，并描述整段录音的声学场景；输入 ¥0.8/1M、输出 ¥2.7/1M"
-        ],
-        [
-          {
             "id": "qwen-mt-uni",
             "badges": [
-              "NEW"
+              "NEW",
+              "推荐"
             ]
           },
           "flagship",
           {
             "raw": "<span class=\"mono-dim\">文本 ¥65/1M</span>"
           },
-          "统一翻译",
-          "统一多模态翻译，按输入模态计价：文本 ¥65/1M、文档 ¥20/1M、图片 ¥32/1M、音频 ¥400/1M"
+          "多模态翻译",
+          "文本/文档/图片/音频统一翻译，按模态计价"
         ],
         [
           {
@@ -2706,7 +2831,49 @@
           "balanced",
           "mid",
           "机器翻译",
-          "多语言互译专用，支持术语注入"
+          "多语言互译专用，支持术语注入，¥1.8/¥5.4"
+        ],
+        [
+          {
+            "id": "qwen-mt-flash",
+            "badges": []
+          },
+          "budget",
+          "mid",
+          "机器翻译",
+          "轻量版，¥0.7/¥1.95"
+        ],
+        [
+          {
+            "id": "qwen-mt-turbo",
+            "badges": [
+              "弃用"
+            ]
+          },
+          "budget",
+          "mid",
+          "机器翻译",
+          "2026-10-10 已下线，迁移 qwen-mt-flash"
+        ],
+        [
+          {
+            "id": "qwen-mt-lite",
+            "badges": []
+          },
+          "budget",
+          "mid",
+          "机器翻译",
+          "经济版，¥0.6/¥1.6"
+        ],
+        [
+          {
+            "id": "qwen-mt-image-2.0",
+            "badges": []
+          },
+          "balanced",
+          "mid",
+          "图像翻译",
+          "图片中文字翻译为多国语言，0.004元/张"
         ],
         [
           {
@@ -2749,62 +2916,26 @@
         [
           {
             "id": "qwen-math-plus",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "flagship",
           "high",
           "数学推理",
-          "数学/竞赛题求解专用，¥4/¥12"
+          "2026-10-10 已下线，迁移 qwen3.8-max"
         ],
         [
           {
             "id": "qwen-math-turbo",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "high",
           "数学推理",
-          "数学推理轻量版，¥2/¥6"
-        ],
-        [
-          {
-            "id": "qwen-mt-flash",
-            "badges": []
-          },
-          "budget",
-          "mid",
-          "机器翻译",
-          "轻量版，¥0.7/¥1.95"
-        ],
-        [
-          {
-            "id": "qwen-mt-lite",
-            "badges": []
-          },
-          "budget",
-          "mid",
-          "机器翻译",
-          "经济版，¥0.6/¥1.6"
-        ],
-        [
-          {
-            "id": "qwen-mt-turbo",
-            "badges": []
-          },
-          "budget",
-          "mid",
-          "机器翻译",
-          "速度优化版，¥0.7/¥1.95"
-        ],
-        [
-          {
-            "id": "qwen-mt-image-2.0",
-            "badges": []
-          },
-          "balanced",
-          "mid",
-          "图像翻译",
-          "图片中文字翻译为多国语言，0.004元/张"
+          "2026-10-10 已下线，迁移 qwen3.8-max"
         ],
         [
           {
@@ -2816,21 +2947,43 @@
             "raw": "<span class=\"mono-dim\">0.002元/秒</span>"
           },
           "音乐生成",
-          "按歌词/提示词生成音乐，按秒计费"
+          "按歌词/提示词生成音乐，按秒计费；2027-03-01 下线"
         ],
         [
           {
-            "id": "decision-model-preview",
+            "id": "decision-model",
             "badges": [
               "NEW"
             ]
           },
-          "budget",
+          "balanced",
+          "low",
+          "结构化决策",
+          "分类/判断/评分并返回概率与置信度；268K 上下文，0.3元/1M 输入"
+        ],
+        [
           {
-            "raw": "<span class=\"mono-dim\">限时免费</span>"
+            "id": "qwen-audio-3.1-captioner",
+            "badges": [
+              "NEW"
+            ]
           },
-          "决策分析",
-          "面向高频业务判断的结构化决策模型：一次前向完成分类、是非判断与评分，返回概率分布与置信度；华北2限时免费"
+          "balanced",
+          "mid",
+          "音频打标",
+          "语音/音效/背景声时间标注与声学场景描述"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-tts-next",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "high",
+          "音频生成",
+          "播客/广播剧等完整声音场景（语音+音效+环境音）"
         ],
         [
           {
@@ -2841,10 +2994,10 @@
           },
           "flagship",
           {
-            "raw": "<span class=\"mono-dim\">0.05元/次 + 0.2元/秒</span>"
+            "raw": "<span class=\"mono-dim\">0.2元/秒</span>"
           },
-          "世界探索",
-          "实时交互的开放式世界模型：世界创建 0.05元/次，480P 世界体验 0.2元/秒"
+          "世界模型",
+          "世界探索，480P；创建 0.05元/次"
         ],
         [
           {
@@ -2855,24 +3008,25 @@
           },
           "flagship",
           {
-            "raw": "<span class=\"mono-dim\">2元/次 + 0.35-0.55元/秒</span>"
+            "raw": "<span class=\"mono-dim\">0.35-0.55元/秒</span>"
           },
-          "实时导演",
-          "实时导演世界模型：世界创建（无参考图）2元/次、有参考图 0.05元/次，指令注入 0.1元/次，世界体验 480P 0.35元/秒、720P 0.55元/秒"
+          "世界模型",
+          "实时导演，仅新加坡/美国地域"
         ],
         [
           {
             "id": "happyoyster-1.0-acting",
             "badges": [
-              "NEW"
+              "NEW",
+              "预览"
             ]
           },
-          "budget",
+          "flagship",
           {
-            "raw": "<span class=\"mono-dim\">0.05元/次 + 0.2-0.3元/秒</span>"
+            "raw": "<span class=\"mono-dim\">0.2-0.3元/秒</span>"
           },
-          "角色演绎",
-          "角色演绎世界模型（邀测中）：世界创建 0.05元/次、指令注入 0.05元/次，世界体验 480P 0.2元/秒、720P 0.3元/秒"
+          "世界模型",
+          "角色演绎（邀测），仅新加坡/美国地域"
         ],
         [
           {
@@ -2883,10 +3037,10 @@
           },
           "flagship",
           {
-            "raw": "<span class=\"mono-dim\">0.7-3.5元/次</span>"
+            "raw": "<span class=\"mono-dim\">按次计费</span>"
           },
           "3D 生成",
-          "第三方 3D 生成模型（文生3D/图生3D）：按次计费，标准/超清版+贴图 0.7-3.5元/次"
+          "单图/多图生 3D，可选高清贴图与高精度几何"
         ],
         [
           {
@@ -2895,12 +3049,12 @@
               "NEW"
             ]
           },
-          "flagship",
+          "balanced",
           {
-            "raw": "<span class=\"mono-dim\">2.1-4.2元/次</span>"
+            "raw": "<span class=\"mono-dim\">按次计费</span>"
           },
           "3D 生成",
-          "第三方 3D 生成模型：按次计费，文生3D/图生3D 无贴图/带贴图 2.1-4.2元/次"
+          "文生/图生 3D 资产"
         ]
       ]
     },
@@ -2930,7 +3084,7 @@
       "rows": [
         [
           {
-            "id": "qwen3.8-2.4t-a95b",
+            "id": "qwen4-35b-a3b",
             "badges": [
               "NEW",
               "开源"
@@ -2941,8 +3095,23 @@
             "raw": "<span class=\"tag t-green\"><svg class=\"ic\"><use href=\"#i-home\"/></svg>自托管</span>"
           },
           5,
-          "—",
-          "最新开源旗舰，混合思考默认开启"
+          "1M",
+          "最新开源旗舰（MoE 35B-A3B），混合思考默认开启，¥0.4/¥2.4"
+        ],
+        [
+          {
+            "id": "qwen3.8-2.4t-a95b",
+            "badges": [
+              "开源"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"tag t-green\"><svg class=\"ic\"><use href=\"#i-home\"/></svg>自托管</span>"
+          },
+          5,
+          "1M",
+          "开源旗舰，仅思考模式，¥12/¥36"
         ],
         [
           {
@@ -2985,7 +3154,7 @@
           },
           4,
           "32K",
-          "开源旗舰（MoE 397B-A17B）"
+          "开源旗舰（MoE 397B-A17B）；2027-01-19 下线"
         ],
         [
           {
@@ -3000,7 +3169,7 @@
           },
           3,
           "32K",
-          "开源中杯（MoE 122B-A10B）"
+          "开源中杯（MoE 122B-A10B）；2027-03-01 下线"
         ],
         [
           {
@@ -3015,7 +3184,7 @@
           },
           3,
           "32K",
-          "开源小杯（MoE 35B-A3B）"
+          "开源小杯（MoE 35B-A3B）；2027-03-01 下线"
         ],
         [
           {
@@ -3030,111 +3199,119 @@
           },
           3,
           "32K",
-          "开源稠密版 27B"
+          "开源稠密版 27B；2027-03-01 下线"
         ],
         [
           {
             "id": "qwen3-next-80b-a3b-instruct",
             "badges": [
-              "开源"
+              "开源",
+              "弃用"
             ]
           },
           "flagship",
           "mid",
           1,
           "256K",
-          "Qwen3-Next 新一代开源 MoE 80B-A3B，¥1/¥4"
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-next-80b-a3b-thinking",
             "badges": [
-              "开源"
+              "开源",
+              "弃用"
             ]
           },
           "flagship",
           "mid",
           4,
           "256K",
-          "Qwen3-Next 思考版（仅思考），¥1/¥10"
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-coder-next",
             "badges": [
-              "开源"
+              "开源",
+              "弃用"
             ]
           },
           "flagship",
           "mid",
           1,
           "256K",
-          "开源编程新版，¥1/¥4"
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-235b-a22b-instruct-2507",
             "badges": [
-              "开源"
+              "开源",
+              "弃用"
             ]
           },
           "flagship",
           "mid",
           1,
           "256K",
-          "Qwen3 开源旗舰 MoE 235B-A22B"
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-235b-a22b-thinking-2507",
             "badges": [
-              "开源"
+              "开源",
+              "弃用"
             ]
           },
           "flagship",
           "mid",
           4,
           "256K",
-          "Qwen3 开源思考旗舰，¥2/¥20"
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-vl-235b-a22b-instruct",
             "badges": [
-              "开源"
+              "开源",
+              "弃用"
             ]
           },
           "flagship",
           "mid",
           1,
           "256K",
-          "开源视觉旗舰 MoE 235B-A22B"
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-vl-235b-a22b-thinking",
             "badges": [
-              "开源"
+              "开源",
+              "弃用"
             ]
           },
           "flagship",
           "mid",
           4,
           "256K",
-          "开源视觉思考旗舰"
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b / qwen4-35b-a3b"
         ],
         [
           {
             "id": "qwen3-omni-30b-a3b-captioner",
             "badges": [
-              "开源"
+              "开源",
+              "弃用"
             ]
           },
           "balanced",
           "expensive",
           1,
           "—",
-          "开源全模态视频字幕/描述"
+          "2026-10-10 已下线，迁移 qwen-audio-3.1-captioner"
         ]
       ]
     },
@@ -3144,7 +3321,7 @@
       "title": "旧版与即将下线模型",
       "icon": "i-circle-off",
       "nav": "旧版",
-      "desc": "以下为本页已收录模型中的旧版/下线信息，请按建议迁移，勿在新项目中使用。数据来源：<a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">阿里云百炼官方文档</a>（2026-11-27 同步）",
+      "desc": "以下为本页已收录模型中的旧版/下线信息，请按建议迁移，勿在新项目中使用。数据来源：<a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">阿里云百炼官方文档</a>（2026-12-04 同步）",
       "table_class": "deprecated",
       "columns": [
         "模型 ID",
@@ -3162,53 +3339,83 @@
         [
           {
             "id": "sensevoice-v1",
-            "badges": [
-              "弃用"
-            ]
+            "badges": []
           },
           "deprecated",
           "fun-asr",
-          "即将下线，尽快迁移 Fun-ASR / Qwen-ASR"
+          "2026-10-10 已下线，迁移 Fun-ASR / Qwen-ASR"
         ],
         [
           {
             "id": "gummy-realtime-v1",
-            "badges": [
-              "弃用"
-            ]
+            "badges": []
           },
           "deprecated",
           "fun-asr-realtime",
-          "即将下线，尽快迁移"
+          "2026-10-10 已下线，迁移 Fun-ASR / Qwen-ASR"
         ],
         [
           {
             "id": "gummy-chat-v1",
-            "badges": [
-              "弃用"
-            ]
+            "badges": []
           },
           "deprecated",
           "fun-asr-realtime",
-          "即将下线，尽快迁移"
+          "2026-10-10 已下线，迁移 Fun-ASR / Qwen-ASR"
         ],
         [
           {
             "id": "qwen-omni-turbo",
             "badges": []
           },
-          "legacy",
-          "qwen3.5-omni-plus",
-          "旧版全模态，能力已全面升级"
+          "deprecated",
+          "qwen3.8-omni-flash",
+          "2026-10-10 已下线，能力已迁移至 Qwen3.8-Omni"
         ],
         [
           {
             "id": "qwen-tts",
             "badges": []
           },
-          "legacy",
-          "qwen3-tts-flash / qwen-audio-3.0-tts-plus",
-          "按 Token 计费旧版 TTS"
+          "deprecated",
+          "qwen-tts-flash / qwen-audio-3.1-tts-plus",
+          "2026-10-10 已下线，迁移至新 TTS"
+        ],
+        [
+          {
+            "id": "qvq-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-vl-plus / qwen4-max",
+          "2026-10-10 已下线，视觉推理并入 qwen4-max"
+        ],
+        [
+          {
+            "id": "qvq-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-vl-plus / qwen4-max",
+          "2026-10-10 已下线，视觉推理并入 qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen-vl-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-vl-plus / qwen4-max",
+          "2026-10-10 已下线，迁移 qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen-vl-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-vl-plus / qwen4-max",
+          "2026-10-10 已下线，迁移 qwen4-max"
         ],
         [
           {
@@ -3216,7 +3423,7 @@
             "badges": []
           },
           "legacy",
-          "fun-asr-realtime / qwen3-asr-flash-realtime",
+          "fun-asr-realtime / qwen-audio-3.1-asr-flash-streaming",
           "旧代 ASR，建议迁移"
         ],
         [
@@ -3225,7 +3432,7 @@
             "badges": []
           },
           "legacy",
-          "fun-asr / qwen3-asr-flash-filetrans",
+          "fun-asr / qwen-audio-3.1-asr-flash-filetrans",
           "旧代 ASR"
         ],
         [
@@ -3239,48 +3446,435 @@
         ],
         [
           {
-            "id": "qvq-max",
-            "badges": []
-          },
-          "legacy",
-          "qwen3-vl-plus",
-          "视觉推理能力已并入 Qwen3-VL"
-        ],
-        [
-          {
-            "id": "qvq-plus",
-            "badges": []
-          },
-          "legacy",
-          "qwen3-vl-flash",
-          "旧版视觉推理"
-        ],
-        [
-          {
-            "id": "qwen-vl-max",
-            "badges": []
-          },
-          "legacy",
-          "qwen3-vl-plus",
-          "旧版 VL"
-        ],
-        [
-          {
-            "id": "qwen-vl-plus",
-            "badges": []
-          },
-          "legacy",
-          "qwen3-vl-flash",
-          "旧版 VL"
-        ],
-        [
-          {
             "id": "qwen3.8-max-prime",
             "badges": []
           },
           "legacy",
           "qwen4-max",
-          "官方价格页已不再收录，新项目请迁移 qwen4-max"
+          "官方文档与价格页已不再列出，建议迁移 qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen3-coder-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3-coder-flash",
+          "2026-10-10 已下线，迁移 qwen3-coder-flash"
+        ],
+        [
+          {
+            "id": "qwen3-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.7-max / qwen4-max",
+          "2026-10-10 已下线，迁移 qwen3.7-max / qwen4-max"
+        ],
+        [
+          {
+            "id": "qwq-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-max",
+          "2026-10-10 已下线，改用混合思考模式的 qwen3.8-max"
+        ],
+        [
+          {
+            "id": "qwen3-livetranslate-flash-realtime",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-livetranslate-flash-realtime",
+          "2026-10-10 已下线，迁移 qwen3.8-livetranslate-flash-realtime"
+        ],
+        [
+          {
+            "id": "qwen3-vl-flash",
+            "badges": []
+          },
+          "deprecated",
+          "qwen4-max / qwen3-vl-plus",
+          "2026-10-10 已下线，迁移 qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen-image-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-image-3.0-pro",
+          "2026-10-10 已下线，迁移 qwen-image-3.0-pro"
+        ],
+        [
+          {
+            "id": "qwen-image-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-image-3.0",
+          "2026-10-10 已下线，迁移 qwen-image-3.0"
+        ],
+        [
+          {
+            "id": "qwen-image-edit-max",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-image-3.0-pro",
+          "2026-10-10 已下线，迁移 qwen-image-3.0-pro"
+        ],
+        [
+          {
+            "id": "qwen-image-edit-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-image-3.0",
+          "2026-10-10 已下线，迁移 qwen-image-3.0"
+        ],
+        [
+          {
+            "id": "fun-asr-mtl",
+            "badges": []
+          },
+          "deprecated",
+          "fun-asr",
+          "2026-10-10 已下线，迁移 fun-asr"
+        ],
+        [
+          {
+            "id": "fun-asr-mtl-realtime",
+            "badges": []
+          },
+          "deprecated",
+          "fun-asr-realtime",
+          "2026-10-10 已下线，迁移 fun-asr-realtime"
+        ],
+        [
+          {
+            "id": "qwen3-tts-instruct-flash",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus / tts-flash",
+          "2026-10-10 已下线，指令控制已内置到 Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen3-tts-vc",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus",
+          "2026-10-10 已下线，音色复刻已内置到 Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen3-tts-vd",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus",
+          "2026-10-10 已下线，音色设计已内置到 Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen-voice-design",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus",
+          "2026-10-10 已下线，音色设计已内置到 Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen-voice-enrollment",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-tts-plus",
+          "2026-10-10 已下线，音色复刻已内置到 Qwen-Audio-TTS"
+        ],
+        [
+          {
+            "id": "qwen-math-plus",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-max",
+          "2026-10-10 已下线，迁移 qwen3.8-max"
+        ],
+        [
+          {
+            "id": "qwen-math-turbo",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-max",
+          "2026-10-10 已下线，迁移 qwen3.8-max"
+        ],
+        [
+          {
+            "id": "qwen-mt-turbo",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-mt-flash",
+          "2026-10-10 已下线，迁移 qwen-mt-flash"
+        ],
+        [
+          {
+            "id": "qwen3-next-80b-a3b-instruct",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-next-80b-a3b-thinking",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-coder-next",
+            "badges": []
+          },
+          "deprecated",
+          "qwen4-35b-a3b",
+          "2026-10-10 已下线，迁移 qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen3-235b-a22b-instruct-2507",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-235b-a22b-thinking-2507",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-vl-235b-a22b-instruct",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-vl-235b-a22b-thinking",
+            "badges": []
+          },
+          "deprecated",
+          "qwen3.8-2.4t-a95b",
+          "2026-10-10 已下线，迁移 qwen3.8-2.4t-a95b"
+        ],
+        [
+          {
+            "id": "qwen3-omni-30b-a3b-captioner",
+            "badges": []
+          },
+          "deprecated",
+          "qwen-audio-3.1-captioner",
+          "2026-10-10 已下线，迁移 qwen-audio-3.1-captioner"
+        ],
+        [
+          {
+            "id": "qwen3.5-plus",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.7-plus",
+          "2027-01-19 下线，迁移 qwen3.7-plus"
+        ],
+        [
+          {
+            "id": "qwen3.5-397b-a17b",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-35b-a3b",
+          "2027-01-19 下线，迁移 qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen3.5-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.7-flash",
+          "2027-03-01 下线，迁移 qwen3.7-flash"
+        ],
+        [
+          {
+            "id": "qwen3.5-122b-a10b",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-35b-a3b",
+          "2027-03-01 下线，迁移 qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen3.5-27b",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-35b-a3b",
+          "2027-03-01 下线，迁移 qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen3.5-35b-a3b",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-35b-a3b",
+          "2027-03-01 下线，迁移 qwen4-35b-a3b"
+        ],
+        [
+          {
+            "id": "qwen-long",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.7-plus",
+          "2027-03-01 下线，改用 1M 上下文的 qwen3.7-plus"
+        ],
+        [
+          {
+            "id": "qwen3-vl-plus",
+            "badges": []
+          },
+          "legacy",
+          "qwen4-max",
+          "2027-03-01 下线，视觉能力并入 qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen3-coder-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.7-plus / qwen4-max",
+          "2027-03-01 下线，迁移 qwen3.7-plus / qwen4-max"
+        ],
+        [
+          {
+            "id": "qwen3-omni-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.8-omni-flash",
+          "2027-03-01 下线，迁移 qwen3.8-omni-flash"
+        ],
+        [
+          {
+            "id": "qwen3-asr-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-asr-flash",
+          "2027-03-01 下线，迁移 qwen-audio-3.1-asr-flash"
+        ],
+        [
+          {
+            "id": "qwen3-asr-flash-filetrans",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-asr-flash-filetrans",
+          "2027-03-01 下线，迁移 qwen-audio-3.1-asr-flash-filetrans"
+        ],
+        [
+          {
+            "id": "qwen3-asr-flash-realtime",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-asr-flash-streaming",
+          "2027-03-01 下线，迁移 qwen-audio-3.1-asr-flash-streaming"
+        ],
+        [
+          {
+            "id": "qwen3-tts-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-tts-flash",
+          "2027-03-01 下线，迁移 qwen-audio-3.1-tts-flash"
+        ],
+        [
+          {
+            "id": "qwen3-tts-flash-realtime",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-tts-flash",
+          "2027-03-01 下线，迁移 qwen-audio-3.1-tts-flash"
+        ],
+        [
+          {
+            "id": "qwen-tts-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen-audio-3.1-tts-plus",
+          "2027-03-01 下线，迁移 qwen-audio-3.1-tts-plus"
+        ],
+        [
+          {
+            "id": "qwen3-livetranslate-flash",
+            "badges": []
+          },
+          "legacy",
+          "qwen3.5-livetranslate-flash",
+          "2027-03-01 下线，迁移 qwen3.5-livetranslate-flash"
+        ],
+        [
+          {
+            "id": "cosyvoice-v3-plus",
+            "badges": []
+          },
+          "legacy",
+          "cosyvoice-v3.5-plus",
+          "2027-03-01 下线，迁移 cosyvoice-v3.5-plus"
+        ],
+        [
+          {
+            "id": "qwen2.5-vl-embedding",
+            "badges": []
+          },
+          "legacy",
+          "qwen3-vl-embedding",
+          "2027-03-01 下线，迁移 qwen3-vl-embedding"
+        ],
+        [
+          {
+            "id": "fun-music-v1",
+            "badges": []
+          },
+          "legacy",
+          "—",
+          "2027-03-01 下线"
         ]
       ]
     },
@@ -3318,8 +3912,8 @@
             "icon": "i-brain",
             "text": "深度思考 / 推理"
           },
+          "qwen4-max",
           "qwen3.8-max",
-          "qwq-plus",
           "<span class=\"tag t-teal\"><svg class=\"ic\"><use href=\"#i-brain\"/></svg><span class=\"dots\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i></span>最强</span> <span class=\"plain\">混合思考</span>"
         ],
         [
@@ -3327,9 +3921,9 @@
             "icon": "i-spark",
             "text": "最强旗舰"
           },
-          "qwen3.8-max-prime",
+          "qwen4-max",
           "qwen3.8-max",
-          "<span class=\"ctx\">¥24/¥72</span> <span class=\"plain\">优速模式</span>"
+          "<span class=\"ctx\">¥10/¥30</span> <span class=\"plain\">1M 上下文</span>"
         ],
         [
           {
@@ -3345,7 +3939,7 @@
             "icon": "i-code",
             "text": "Agentic 编程工作流"
           },
-          "qwen3-coder-plus",
+          "qwen3-coder-flash",
           "qwen3.7-plus",
           "<span class=\"tag mod-ico\" title=\"代码\"><svg class=\"ic\"><use href=\"#i-code\"/></svg></span> <span class=\"plain\">+ 1M 上下文</span>"
         ],
@@ -3364,8 +3958,8 @@
             "icon": "i-eye",
             "text": "图像 / 视频理解"
           },
+          "qwen4-max",
           "qwen3-vl-plus",
-          "qwen3.7-plus",
           "<span class=\"ctx\">2 小时视频 · 1M 上下文</span>"
         ],
         [
@@ -3400,7 +3994,7 @@
             "icon": "i-speaker",
             "text": "语音合成"
           },
-          "qwen-audio-3.0-tts-plus",
+          "qwen-audio-3.1-tts-plus",
           "cosyvoice-v3.5-plus",
           "<span class=\"mono-dim\">复刻 / 设计 / 指令控制</span>"
         ],
@@ -3446,7 +4040,7 @@
             "text": "私有化部署"
           },
           "qwen3.8-2.4t-a95b",
-          "qwen3.6-35b-a3b",
+          "qwen4-35b-a3b",
           "<span class=\"tag t-teal\">开源权重</span>"
         ]
       ]

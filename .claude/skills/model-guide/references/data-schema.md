@@ -72,7 +72,7 @@ data/<厂商>.json 是页面的唯一事实源：`render_guide.py` 把它和 `as
 ```json
 {
   "kind": "table",
-  "table_class": "rules",              // 可省；rules=命名规律表（首列 accent mono），deprecated=弃用表
+  "table_class": "rules",              // 可省；rules=命名规律表（首列墨色 mono），deprecated=弃用表
   "columns": ["模型 ID", "价格", "定位", "模态", "推理", "速度", "上下文", "输入", "输出", "说明"],
   "row_types": ["model_id", "price", "tier", "mods", "reasoning", "speed", "ctx", "ctx", "ctx", "mdesc"],
   "rows": [
@@ -132,7 +132,7 @@ data/<厂商>.json 是页面的唯一事实源：`render_guide.py` 把它和 `as
 
 **逐格类型覆盖**：同一列混有两种类型时（如音频表"特性"列，多数行是 plain、realtime 行是 ctx），把该格写成 `{"t": "ctx", "v": "32K/4K"}` 即可逐格指定类型，无需拆表。
 
-**table_class**：`"rules"`（命名规律表，首列 accent mono 样式）与 `"deprecated"`（弃用表，ID 红色、行降不透明度）是当前仅有的两个修饰类，需要新修饰时在模板 CSS 里加并在渲染器/提取器同步。
+**table_class**：`"rules"`（命名规律表，首列墨色 mono 样式）与 `"deprecated"`（弃用表，ID 降为次级灰、隐藏重复的弃用徽章、只有生命周期列带红）是当前仅有的两个修饰类，需要新修饰时在 `assets/shared.css.part` 里加并在渲染器/提取器同步。聚合页还按区块角色区分展示：`table_class=deprecated` 进入检索时标 Retired、目录置灰，`id=matrix` 的推荐模型可点击直达（见 SKILL.md「接入 index.html 聚合页」）。
 
 **raw 逃生口**：任何渲染器不认识的结构（如能力矩阵的"关键能力"列混搭 tag+文本）直接用 `raw` 原样写 HTML。raw 用得越多，模板化收益越少——同一结构出现 3 次以上时，应该给它注册正式的单元格类型。
 

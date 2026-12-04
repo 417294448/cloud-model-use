@@ -191,6 +191,51 @@ TRANSLATE = {
     '<span class="mono-dim">Haiku 快速响应</span>': '<span class="mono-dim">Haiku fast response</span>',
     '<span class="mono-dim">Batch API 半价</span>': '<span class="mono-dim">Batch API at half price</span>',
 
+    # ---- 2026-12-04 更新 ----
+    'Claude Opus / Sonnet / Haiku 全系 · Fable 5.2 超旗舰 · Opus 5.5 新旗舰 · 5.5 全系 1M 上下文 · 中英双语 — 数据来源：Anthropic Claude Platform 官方文档 <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">价格</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer">模型弃用</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">模型总览</a>（2026-12-04 同步）':
+        'Claude Opus / Sonnet / Haiku family · Fable 5.2 super-flagship · Opus 5.5 new flagship · 1M context across the 5.5 family · bilingual — Sources: Anthropic Claude Platform official docs <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer">Model deprecations</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> (synced 2026-12-04)',
+    '数据来源：Anthropic Claude Platform 官方文档 <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">价格</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer">模型弃用</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">模型总览</a>（2026-12-04 同步）':
+        'Sources: Anthropic Claude Platform official docs <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer">Model deprecations</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> (synced 2026-12-04)',
+    '当前 API 在售模型全谱：Fable 5.2 为 2026 超旗舰（2026-11-09 发布，$8/$40），Opus 5.5 为现役旗舰（$4/$20），Sonnet 5.5 为均衡性价比（$2/$10），Haiku 5.5 为快速经济（≤100K 提示 $0.10/$0.50）。5.5 全系均支持 1M 上下文 / 128K 输出、文本/图像输入与 PDF/长文档；Batch 半价，缓存输入约 1 折。价格为 USD / 1M tokens':
+        'Full spectrum of models currently on the API: Fable 5.2 is the 2026 super-flagship (released 2026-11-09, $8/$40), Opus 5.5 the current flagship ($4/$20), Sonnet 5.5 balanced value ($2/$10), Haiku 5.5 fast & budget ($0.10/$0.50 for ≤100K prompts). The 5.5 family supports 1M context / 128K output, text/image input and PDF/long documents; Batch at half price, cached input ~1/10. Prices in USD / 1M tokens',
+    '已退役 / 弃用模型与迁移指引': 'Retired / Deprecated Models & Migration Guide',
+    '以下 Claude API 模型已退役或已弃用（退役后请求返回 404，无宽限期），请按官方推荐迁移。数据来源：Anthropic 官方模型弃用页（2026-12-04 同步）':
+        'These Claude API models are retired or deprecated (retired requests return 404, no grace period); migrate per official recommendation. Source: Anthropic official model deprecations page (synced 2026-12-04)',
+    'Claude 超旗舰 Fable 5.2（2026-11-09 发布）：最难深度推理 / 长程自主 Agentic 的终局选择；输出速度较 5.1 提升约 30%，深度思考常开 + effort（默认 high）；$8/$40，缓存读 $0.20/MTok':
+        'Claude super-flagship Fable 5.2 (released 2026-11-09): the endgame pick for hardest deep reasoning / long-horizon autonomous Agentic; output ~30% faster than 5.1, deep thinking always on + effort (default high); $8/$40, cache reads $0.20/MTok',
+    '上代超旗舰 Fable 5.1（2026-09-01 发布，仍可用）：价格/速度已被 5.2 取代（$10/$50），新项目迁移至 Fable 5.2':
+        'Previous super-flagship Fable 5.1 (released 2026-09-01, still available): price/speed superseded by 5.2 ($10/$50), migrate new projects to Fable 5.2',
+    '初代超旗舰 Fable 5（2026-06-09 发布，仍可用）：新项目迁移至 Fable 5.2；$10/$50':
+        'First super-flagship Fable 5 (released 2026-06-09, still available): migrate new projects to Fable 5.2; $10/$50',
+    'Opus 5.5（2026-09-22 发布）：长程 Agentic 编码 / 知识工作旗舰；较 Opus 5 降价约 20%、缓存读低至 $0.20/MTok；$4/$20':
+        'Opus 5.5 (released 2026-09-22): flagship for long-horizon Agentic coding / knowledge work; ~20% cheaper than Opus 5, cache reads as low as $0.20/MTok; $4/$20',
+    '上代 Opus 旗舰（2026-07-24 发布，仍可用）：被 Opus 5.5 以更低价格取代，新项目迁移；$5/$25':
+        'Previous Opus flagship (released 2026-07-24, still available): superseded by Opus 5.5 at a lower price, migrate new projects; $5/$25',
+    '4.8 代 Opus（2026-05-28 发布，仍可用，最早 2027-05 退役）：新项目建议升级 Opus 5.5；$5/$25':
+        'Opus of the 4.8 line (released 2026-05-28, still available, retires no sooner than 2027-05): upgrade new projects to Opus 5.5; $5/$25',
+    '4.7 代 Opus（仍可用，最早 2027-04 退役）：新项目建议升级 Opus 5.5；$5/$25':
+        'Opus of the 4.7 line (still available, retires no sooner than 2027-04): upgrade new projects to Opus 5.5; $5/$25',
+    '4.6 系 Opus（仍可用，最早 2027-02 退役）：自适应思考；$5/$25':
+        'Opus of the 4.6 line (still available, retires no sooner than 2027-02): adaptive thinking; $5/$25',
+    'Sonnet 5.5（2026-09-28 发布）：较 Sonnet 5 提速 30%+、单任务成本更低；编码与 Agentic 逼近 Opus；$2/$10':
+        'Sonnet 5.5 (released 2026-09-28): 30%+ faster than Sonnet 5 at lower per-task cost; coding & Agentic near Opus; $2/$10',
+    'Sonnet 5（2026-06-30 发布，仍可用）：$2/$10（原定 2026-09-01 涨至 $3/$15 已取消）；新项目建议 Sonnet 5.5':
+        'Sonnet 5 (released 2026-06-30, still available): $2/$10 (the scheduled 2026-09-01 increase to $3/$15 was cancelled); new projects should use Sonnet 5.5',
+    '上代 Sonnet（仍可用，最早 2027-02 退役）：$3/$15':
+        'Previous Sonnet (still available, retires no sooner than 2027-02): $3/$15',
+    'Claude 最快最省（2026-10-07 发布）：高频分类/抽取/摘要/客服；≤100K 提示 $0.10/$0.50，>100K 提示 $0.50/$2.50；输出上限 128K':
+        'Claude fastest & cheapest (released 2026-10-07): high-frequency classification/extraction/summarization/customer service; $0.10/$0.50 for ≤100K prompts, $0.50/$2.50 above 100K; 128K output cap',
+    '上代 Haiku（API 仍可用）：消费端已由 Haiku 5.5 取代；$1/$5':
+        'Previous Haiku (still available on the API): replaced by Haiku 5.5 in consumer surfaces; $1/$5',
+    '2026 超旗舰代号，强于 Opus，定价更高；5.2 为最新一代（2026-11-09）':
+        '2026 super-flagship codename, stronger than Opus, priced higher; 5.2 is the newest generation (2026-11-09)',
+    'Opus：4.5 → 4.6 → 4.7 → 4.8 → 5 → 5.5；Sonnet：4.5 → 4.6 → 5 → 5.5；Fable：5 → 5.1 → 5.2，越大越新':
+        'Opus: 4.5 → 4.6 → 4.7 → 4.8 → 5 → 5.5; Sonnet: 4.5 → 4.6 → 5 → 5.5; Fable: 5 → 5.1 → 5.2; higher = newer',
+    '<span class="mono-dim">长程 Agentic 编码 · 降本 20%</span>':
+        '<span class="mono-dim">Long-horizon Agentic coding · 20% cheaper</span>',
+    '<span class="plain">$0.10/$0.50 · 最快</span>': '<span class="plain">$0.10/$0.50 · fastest</span>',
+    '已弃用，请于退役前迁移': 'Deprecated; migrate before retirement',
+
     # ---- 徽章 ----
     '推荐': 'Rec',
     '弃用': 'Deprecated',

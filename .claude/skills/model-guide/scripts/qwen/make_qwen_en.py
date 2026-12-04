@@ -541,6 +541,122 @@ TRANSLATE = {
     'FC+联网+MCP': 'FC+web+MCP',
 }
 
+# ===== 2026-12 新增模型/下线信息（补充翻译表） =====
+TRANSLATE.update({
+    '<span class="ctx">¥10/¥30</span> <span class="plain">1M 上下文</span>':
+        '<span class="ctx">¥10/¥30</span> <span class="plain">1M context</span>',
+    '开源旗舰，仅思考模式，¥12/¥36': 'Open-source flagship, thinking-only, ¥12/¥36',
+    '有声 0.3-0.5、无声 0.15-0.25 元/秒；2027-03-01 下线':
+        'With audio ¥0.3-0.5, silent ¥0.15-0.25/sec; retires 2027-03-01',
+    'qwen4 = 新一代 · max = 旗舰 · plus = 均衡 · flash = 省钱 · omni = 全模态 · vl = 视觉 · asr/tts = 语音 · realtime = 实时':
+        'qwen4 = new generation · max = flagship · plus = balanced · flash = budget · omni = omni-modal · vl = vision · asr/tts = speech · realtime = realtime',
+    '0.15-0.5元/秒': '¥0.15-0.5/sec',
+    '3D 生成': '3D generation',
+    '8k 电话场景，仅中文': '8k telephony, Chinese only',
+    '<span class="mono-dim">0.00333元/秒</span>': '<span class="mono-dim">¥0.00333/sec</span>',
+    '<span class="mono-dim">0.2-0.3元/秒</span>': '<span class="mono-dim">¥0.2-0.3/sec</span>',
+    '<span class="mono-dim">0.2元/秒</span>': '<span class="mono-dim">¥0.2/sec</span>',
+    '<span class="mono-dim">0.35-0.55元/秒</span>': '<span class="mono-dim">¥0.35-0.55/sec</span>',
+    '<span class="mono-dim">按次计费</span>': '<span class="mono-dim">Per-call billing</span>',
+    '<span class="mono-dim">文本 ¥65/1M</span>': '<span class="mono-dim">Text ¥65/1M</span>',
+    'FC+任务委派': 'FC+task delegation',
+    'FC+联网+MCP': 'FC+web+MCP',
+    'FunASR 文件版快照，能力等同 fun-asr': 'FunASR file-mode snapshot, equivalent to fun-asr',
+    '上代 TTS 旗舰': 'Previous-gen TTS flagship',
+    '上代实时同传，¥40/1M': 'Previous-gen realtime interpreting, ¥40/1M',
+    '上代实时识别旗舰': 'Previous-gen realtime recognition flagship',
+    '上代实时语音旗舰': 'Previous-gen realtime voice flagship',
+    '上代成本敏感版': 'Previous-gen cost-sensitive edition',
+    '上代文件转写旗舰': 'Previous-gen file transcription flagship',
+    '上代旗舰，¥12/¥36': 'Previous-gen flagship, ¥12/¥36',
+    '上代旗舰，混合思考默认开启，¥12/¥36': 'Previous-gen flagship, hybrid thinking on by default, ¥12/¥36',
+    '上代短音频转写': 'Previous-gen short-audio transcription',
+    '世界探索，480P；创建 0.05元/次': 'World exploration, 480P; ¥0.05 per world creation',
+    '世界模型': 'World model',
+    '低延迟交互，支持情感与富语言标签，1.5元/12元 每百万 Token':
+        'Low-latency interaction, emotion and rich-language tags, ¥1.5/¥12 per 1M tokens',
+    '分类/判断/评分并返回概率与置信度；268K 上下文，0.3元/1M 输入':
+        'Classify/judge/score with probability and confidence; 268K context, ¥0.3/1M input',
+    '加速/专业档（视频等）': 'Accelerated/pro edition (video etc.)',
+    '单图/多图生 3D，可选高清贴图与高精度几何': 'Single/multi-image to 3D, optional HD textures and high-precision geometry',
+    '参考生视频（有声/无声）': 'Reference-to-video (with/without audio)',
+    '图生视频（有声/无声）': 'Image-to-video (with/without audio)',
+    '多模态翻译': 'Multimodal translation',
+    '多语言互译专用，支持术语注入，¥1.8/¥5.4': 'Multilingual translation with terminology injection, ¥1.8/¥5.4',
+    '官方文档与价格页已不再列出，建议迁移 qwen4-max': 'No longer listed in official docs/pricing; migrate to qwen4-max',
+    '官方文档与价格页已不再列出，迁移 qwen4-max': 'No longer listed in official docs/pricing; migrate to qwen4-max',
+    '实时双工语音 + 任务委派': 'Realtime full-duplex voice + task delegation',
+    '实时双工语音对话，可委派后台任务': 'Realtime full-duplex voice chat with background task delegation',
+    '实时合成，1元/万字符': 'Realtime synthesis, ¥1/10K chars',
+    '实时同传首选，2.3 秒延迟，29 种语音+31 种文本输出':
+        'Top choice for realtime interpreting; 2.3s latency, 29 speech + 31 text outputs',
+    '实时导演，仅新加坡/美国地域': 'Realtime directing; Singapore/US regions only',
+    '实时语音对话旗舰，3.0 升级版': 'Realtime voice chat flagship, upgraded from 3.0',
+    '实时音视频对话，支持声音复刻': 'Realtime audio/video chat with voice cloning',
+    '实时（WebSocket 流式）与非实时（HTTP 文件转写）两大路线；Qwen-Audio-3.1 系列支持热词与 Prompt 上下文注入':
+        'Two paths: realtime (WebSocket streaming) and non-realtime (HTTP file transcription); the Qwen-Audio-3.1 family supports hotwords and Prompt context injection',
+    '按 Token 计费，1.6元/10元 每百万 Token': 'Token-billed, ¥1.6/¥10 per 1M tokens',
+    '播客/广播剧等完整声音场景（语音+音效+环境音）': 'Full sound scenes for podcasts/radio dramas (speech + SFX + ambience)',
+    '文本/文档/图片/音频统一翻译，按模态计价': 'Unified text/document/image/audio translation, priced per modality',
+    '文生/图生 3D 资产': 'Text/image to 3D assets',
+    '新一代全模态，音频 3 小时 / 视频 2 小时，¥0.8/¥2.7': 'New-gen omni-modal, 3h audio / 2h video, ¥0.8/¥2.7',
+    '新一代旗舰（MoE），思考默认开启，¥10/¥30': 'New-gen flagship (MoE), thinking on by default, ¥10/¥30',
+    '最新 TTS 旗舰，全能力，1.4元/万字符': 'Latest TTS flagship, full capability, ¥1.4/10K chars',
+    '最新开源旗舰（MoE 35B-A3B），混合思考默认开启，¥0.4/¥2.4':
+        'Latest open-source flagship (MoE 35B-A3B), hybrid thinking on by default, ¥0.4/¥2.4',
+    '极致性价比，图生图最多 10 张参考、透明通道': 'Best value; image-to-image with up to 10 references and transparency',
+    '短音频': 'Short audio',
+    '短音频转写旗舰，支持说话人分离': 'Short-audio transcription flagship, speaker diarization',
+    '结构化决策': 'Structured decision',
+    '编程专用，Agentic 编程优化，¥1/¥4；2027-03-01 下线': 'Coding-specialized, agentic coding optimized, ¥1/¥4; retires 2027-03-01',
+    '翻译、文档解析、深度研究、决策与音频生成等垂直场景专用模型':
+        'Vertical-use models for translation, document parsing, deep research, decision and audio generation',
+    '视觉旗舰，¥1/¥10 起；2027-03-01 下线': 'Vision flagship, from ¥1/¥10; retires 2027-03-01',
+    '角色演绎（邀测），仅新加坡/美国地域': 'Role performance (invite-only); Singapore/US regions only',
+    '语义VAD+FC+联网': 'Semantic VAD+FC+web',
+    '语音/音效/背景声时间标注与声学场景描述': 'Speech/SFX/background time tagging and acoustic scene description',
+    '输入法/语音消息，支持文本润色': 'IME/voice messages, with text polishing',
+    '速度/效果/成本最均衡，图生图最多 10 张参考、透明通道':
+        'Balanced speed/quality/cost; image-to-image with up to 10 references and transparency',
+    '音视频文件翻译，¥40/1M': 'Audio/video file translation, ¥40/1M',
+    '音频打标': 'Audio tagging',
+    '音频生成': 'Audio generation',
+    '图像分析、视频理解、OCR 文档提取。注：文本生成章节中的 qwen4/qwen3.8/3.7/3.6/3.5 全系同样支持视觉输入（1M 上下文、最长 2 小时视频），VL 系列为视觉专用增强':
+        'Image analysis, video understanding, OCR document extraction. Note: all qwen4/qwen3.8/3.7/3.6/3.5 models in the Text Generation section also support vision input (1M context, up to 2h video); the VL series adds vision-specialized enhancements',
+    '输入+输出均计费': 'Input + output both billed',
+    '2027-03-01 下线': 'Retires 2027-03-01',
+    '2027-03-01 下线，改用 1M 上下文的 qwen3.7-plus': 'Retires 2027-03-01; switch to qwen3.7-plus with 1M context',
+    '2027-03-01 下线，视觉能力并入 qwen4-max': 'Retires 2027-03-01; vision capability merged into qwen4-max',
+    '2026-10-10 已下线，改用混合思考模式的 qwen3.8-max': 'Retired 2026-10-10; use hybrid-thinking qwen3.8-max',
+    '2026-10-10 已下线，迁移 qwen3.8-max（混合思考）': 'Retired 2026-10-10; migrate to qwen3.8-max (hybrid thinking)',
+    '2026-10-10 已下线，能力已迁移至 Qwen3.8-Omni': 'Retired 2026-10-10; capability migrated to Qwen3.8-Omni',
+    '2026-10-10 已下线，视觉推理并入 qwen4-max': 'Retired 2026-10-10; visual reasoning merged into qwen4-max',
+    '2026-10-10 已下线，迁移至新 TTS': 'Retired 2026-10-10; migrate to the new TTS models',
+    '2026-10-10 已下线，音色复刻/设计已内置到 qwen-audio-3.1-tts': 'Retired 2026-10-10; voice cloning/design is built into qwen-audio-3.1-tts',
+    '2026-10-10 已下线，音色复刻已内置到 Qwen-Audio-TTS': 'Retired 2026-10-10; voice cloning is built into Qwen-Audio-TTS',
+    '2026-10-10 已下线，音色设计已内置到 Qwen-Audio-TTS': 'Retired 2026-10-10; voice design is built into Qwen-Audio-TTS',
+    '2026-10-10 已下线，指令控制已内置到 Qwen-Audio-TTS': 'Retired 2026-10-10; instruct control is built into Qwen-Audio-TTS',
+    '通义千问（Qwen）全系列模型解析（qwen4 新一代） · 混合思考 · 全模态 · 视觉生成 · 语音全链路 · 开源部署 — 数据来源：阿里云百炼官方文档 <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">模型大全</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">模型价格</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">分类文档</a>（2026-12-04 同步）':
+        'Qwen (Tongyi Qianwen) full-family model guide (qwen4 new generation) · hybrid thinking · omni-modal · visual generation · full speech pipeline · open-source deployment — Sources: Alibaba Cloud Bailian official docs <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">Model list</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">Model pricing</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">Category docs</a> (synced 2026-12-04)',
+    '数据来源：阿里云百炼官方文档 <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">模型大全</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">模型价格</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">分类文档</a>（2026-12-04 同步）':
+        'Sources: Alibaba Cloud Bailian official docs <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">Model list</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">Model pricing</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">Category docs</a> (synced 2026-12-04)',
+    '以下为本页已收录模型中的旧版/下线信息，请按建议迁移，勿在新项目中使用。数据来源：<a href="https://help.aliyun.com/zh/model-studio/speech-recognition" target="_blank" rel="noopener noreferrer">阿里云百炼官方文档</a>（2026-12-04 同步）':
+        'The following are legacy/sunset models already covered on this page; migrate per the suggestions and do not use in new projects. Source: <a href="https://help.aliyun.com/zh/model-studio/speech-recognition" target="_blank" rel="noopener noreferrer">Alibaba Cloud Bailian official docs</a> (synced 2026-12-04)',
+})
+
+
+def tr_pattern(s):
+    """日期后缀 / 下线迁移类文案的模式翻译（避免逐条枚举）。"""
+    m = re.match(r'^(.*)；(\d{4}-\d{2}-\d{2}) 下线$', s)
+    if m and m.group(1) in TRANSLATE:
+        return TRANSLATE[m.group(1)] + f'; retires {m.group(2)}'
+    m = re.match(r'^(2026-10-10|2027-01-19|2027-03-01) (已下线|下线)，迁移 (.+)$', s)
+    if m:
+        verb = 'Retired' if m.group(2) == '已下线' else 'Retires'
+        return f'{verb} {m.group(1)}; migrate to {m.group(3)}'
+    return None
+
+
 MISSING = []
 
 
@@ -550,6 +666,9 @@ def tr(s):
     if isinstance(s, str):
         if s in TRANSLATE:
             return TRANSLATE[s]
+        pat = tr_pattern(s)
+        if pat is not None:
+            return pat
         if CJK.search(s):
             MISSING.append(s)
         return s

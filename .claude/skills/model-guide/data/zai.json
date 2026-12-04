@@ -2,19 +2,13 @@
   "meta": {
     "lang": "zh",
     "lang_switch": {
-      "zh": {
-        "href": "zai-model-userguide.html",
-        "label": "中"
-      },
-      "en": {
-        "href": "zai-model-userguide-en.html",
-        "label": "EN"
-      }
+      "zh": {"href": "zai-model-userguide.html", "label": "中"},
+      "en": {"href": "zai-model-userguide-en.html", "label": "EN"}
     },
     "title": "Z.ai 模型选择指南 2026",
     "eyebrow": "Z.AI MODEL SELECTION GUIDE · 2026",
     "h1": "Z.ai 模型选择指南",
-    "hero_desc": "智谱 Z.ai 全系列模型解析 · 文本生成 · 多模态理解 · 图像/视频/语音 · 向量检索 — 数据来源：<a href=\"https://docs.bigmodel.cn/cn/guide/start/model-overview\" target=\"_blank\" rel=\"noopener noreferrer\">BigModel 模型概览</a> · <a href=\"https://open.bigmodel.cn/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">产品价格</a>（2026-11-27 同步）",
+    "hero_desc": "智谱 Z.ai 全系列模型解析 · 文本生成 · 多模态理解 · 图像/视频/语音 · 向量检索 — 数据来源：<a href=\"https://docs.bigmodel.cn/cn/guide/start/model-overview\" target=\"_blank\" rel=\"noopener noreferrer\">BigModel 模型概览</a> · <a href=\"https://open.bigmodel.cn/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">产品价格</a>（2026-12-04 同步）",
     "stats": [
       {
         "num": "72+",
@@ -33,9 +27,9 @@
       }
     ],
     "footer_title": "Z.ai 模型选择指南",
-    "footer_updated": "2026-11-27",
-    "footer_rules": "GLM = 智谱大模型 · 数字越大越新 · 5.x = 最新一代 · Flash = 省钱快速 · Turbo = 速度优化 · Air = 轻量均衡 · V = 视觉 · Cog = 生成模型",
-    "footer_sources": "数据来源：<a href=\"https://docs.bigmodel.cn/cn/guide/start/model-overview\" target=\"_blank\" rel=\"noopener noreferrer\">BigModel 模型概览</a> · <a href=\"https://open.bigmodel.cn/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">产品价格</a>（2026-11-27 同步）"
+    "footer_updated": "2026-12-04",
+    "footer_rules": "GLM = 智谱大模型 · 数字越大越新 · 5.x = 最新一代 · Flash = 省钱快速 · FlashX = 高速增强 · Turbo = 速度优化 · Air = 轻量均衡 · V = 视觉 · Legal = 法律专业 · Cog = 生成模型",
+    "footer_sources": "数据来源：<a href=\"https://docs.bigmodel.cn/cn/guide/start/model-overview\" target=\"_blank\" rel=\"noopener noreferrer\">BigModel 模型概览</a> · <a href=\"https://open.bigmodel.cn/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">产品价格</a>（2026-12-04 同步）"
   },
   "legend_overrides": {
     "ranges": {
@@ -60,7 +54,7 @@
         {
           "icon": "i-chat",
           "task": "日常对话 / 写作",
-          "model": "GLM-5.3"
+          "model": "GLM-5.4"
         },
         {
           "icon": "i-brain",
@@ -70,12 +64,12 @@
         {
           "icon": "i-code",
           "task": "专业编程 / 软件工程",
-          "model": "GLM-5.3"
+          "model": "GLM-5.4"
         },
         {
           "icon": "i-eye",
           "task": "图像 / 视频理解",
-          "model": "GLM-5.3-Flash"
+          "model": "GLM-5.4"
         },
         {
           "icon": "i-coin",
@@ -141,7 +135,7 @@
         [
           "GLM 前缀",
           "智谱通用语言模型系列",
-          "GLM-5.4, GLM-5.3, GLM-4.7"
+          "GLM-5.4, GLM-4.7"
         ],
         [
           "版本号 (4→5→5.4)",
@@ -156,7 +150,12 @@
         [
           "-FlashX",
           "Flash 增强高速版",
-          "GLM-4.7-FlashX"
+          "GLM-5.3-FlashX, GLM-4.7-FlashX"
+        ],
+        [
+          "-Legal",
+          "法律专业场景优化",
+          "GLM-5.3-FlashX-Legal"
         ],
         [
           "-Turbo",
@@ -266,15 +265,16 @@
           {
             "id": "GLM-5.4",
             "badges": [
-              "NEW",
-              "推荐"
+              "NEW"
             ]
           },
           "flagship",
-          null,
+          "high",
           [
             "text",
-            "image"
+            "image",
+            "video",
+            "pdf"
           ],
           5,
           3,
@@ -287,15 +287,10 @@
             "hi": true
           },
           "128K",
-          "首款采用 Loop Transformer 架构的旗舰模型，新增视觉理解能力，智能水平达 2-3T 级；已向 GLM Coding Plan 全量开放，按量 API 待安全评估后开放"
+          "最新旗舰，首款采用 Loop Transformer 架构，新增视觉理解能力，智能水平达 2-3T 级，泛 Coding 提升显著"
         ],
         [
-          {
-            "id": "GLM-5.3",
-            "badges": [
-              "NEW"
-            ]
-          },
+          "GLM-5.3",
           "flagship",
           "high",
           [
@@ -312,15 +307,10 @@
             "hi": true
           },
           "128K",
-          "最新旗舰，面向复杂软件工程与长程 Agent 任务，编程体验较前代提升 50%"
+          "上一代旗舰，面向复杂软件工程与长程 Agent 任务，编程体验较前代提升 50%"
         ],
         [
-          {
-            "id": "GLM-5.3-Flash",
-            "badges": [
-              "NEW"
-            ]
-          },
+          "GLM-5.3-Flash",
           "balanced",
           "mid",
           [
@@ -343,12 +333,7 @@
           "原生多模态普惠模型，原生理解图片/视频/文件；原价 ¥0.8/¥2.8，限时 5 折（¥0.4/¥1.4）"
         ],
         [
-          {
-            "id": "GLM-5.3-FlashX",
-            "badges": [
-              "NEW"
-            ]
-          },
+          "GLM-5.3-FlashX",
           "balanced",
           "mid",
           [
@@ -368,32 +353,7 @@
             "hi": true
           },
           "128K",
-          "更快更流畅的 GLM-5.3-Flash，推理速度达 200 tokens/s；¥2/¥7"
-        ],
-        [
-          {
-            "id": "GLM-5.3-FlashX-Legal",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "flagship",
-          null,
-          [
-            "text"
-          ],
-          4,
-          5,
-          {
-            "v": "1M",
-            "hi": true
-          },
-          {
-            "v": "1M",
-            "hi": true
-          },
-          "128K",
-          "面向法律专业场景优化：法律检索、合同审查与文书起草；官方价格页暂未公布按量单价"
+          "更快更流畅的 GLM-5.3-Flash，推理速度达 200 tokens/s，原生理解图片、视频与文件"
         ],
         [
           "GLM-5.2",
@@ -508,6 +468,26 @@
         "mdesc"
       ],
       "rows": [
+        [
+          "GLM-5.3-FlashX-Legal",
+          "balanced",
+          "mid",
+          [
+            "text"
+          ],
+          4,
+          5,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "128K",
+          "面向法律专业工作流优化，覆盖法律检索、合同审查与文书起草，支持 Word/WPS 插件调用"
+        ],
         [
           "GLM-4.7",
           "balanced",
@@ -887,7 +867,7 @@
           "GLM-OCR",
           "balanced",
           {
-            "raw": "<span class=\"tag t-green\">¥0.2 / 1M tokens</span>"
+            "raw": "<span class=\"tag t-green\">输入 ¥0.2 · 输出 ¥0.2 / 1M tokens</span>"
           },
           [
             "text",
@@ -964,8 +944,8 @@
           ],
           1,
           5,
-          "16K",
-          "16K",
+          "4K",
+          "4K",
           "1K",
           "免费模型，支持图像理解"
         ]
@@ -1334,28 +1314,6 @@
           "128K",
           "32K",
           "代码补全模型"
-        ],
-        [
-          "CharGLM-4",
-          "balanced",
-          "mid",
-          [
-            "text"
-          ],
-          "8K",
-          "4K",
-          "拟人对话模型"
-        ],
-        [
-          "Emohaa",
-          "balanced",
-          "expensive",
-          [
-            "text"
-          ],
-          "8K",
-          "4K",
-          "心理情感支持模型"
         ]
       ]
     },
@@ -1488,7 +1446,7 @@
           3,
           "128K",
           "128K",
-          "128K",
+          "96K",
           "按量 API 已下架，仅提供微调与私有化部署"
         ],
         [
@@ -1542,6 +1500,34 @@
           "8K",
           "8K",
           "按量 API 已下架，仅提供微调与私有化部署"
+        ],
+        [
+          "CharGLM-4",
+          "balanced",
+          "mid",
+          [
+            "text"
+          ],
+          3,
+          3,
+          "8K",
+          "8K",
+          "4K",
+          "官方文档与价格页已不再收录，按量 API 已下架"
+        ],
+        [
+          "Emohaa",
+          "balanced",
+          "expensive",
+          [
+            "text"
+          ],
+          3,
+          3,
+          "8K",
+          "8K",
+          "4K",
+          "官方文档与价格页已不再收录，按量 API 已下架"
         ]
       ]
     },
@@ -1570,8 +1556,8 @@
             "icon": "i-code",
             "text": "复杂编程 / 软件工程"
           },
+          "GLM-5.4",
           "GLM-5.3",
-          "GLM-5.2",
           "<span class=\"tag t-teal\">推理</span> <span class=\"tag t-green\">长上下文</span> <span class=\"mono-dim\">Agent</span>"
         ],
         [
@@ -1579,8 +1565,8 @@
             "icon": "i-brain",
             "text": "深度推理 / 数学推导"
           },
+          "GLM-5.4",
           "GLM-5.3",
-          "GLM-5.1",
           "<span class=\"tag t-teal\">最强推理</span> <span class=\"tag t-green\">128K 输出</span>"
         ],
         [
@@ -1589,7 +1575,7 @@
             "text": "超长文档处理"
           },
           "GLM-4-Long",
-          "GLM-5.3",
+          "GLM-5.4",
           "<span class=\"tag t-green\">1M 上下文</span> <span class=\"mono-dim\">低成本</span>"
         ],
         [
@@ -1597,8 +1583,8 @@
             "icon": "i-eye",
             "text": "图像 / 视频理解"
           },
-          "GLM-5.3-Flash",
-          "GLM-4.6V",
+          "GLM-5.4",
+          "GLM-5.3-FlashX",
           "<span class=\"tag t-teal\">原生多模态</span> <span class=\"tag t-green\">视频理解</span>"
         ],
         [

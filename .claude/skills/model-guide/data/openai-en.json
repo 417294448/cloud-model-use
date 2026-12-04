@@ -14,13 +14,13 @@
     "title": "OpenAI Model Selection Guide 2026",
     "eyebrow": "OPENAI MODEL SELECTION GUIDE · 2026",
     "h1": "OpenAI Model Selection Guide",
-    "hero_desc": "99+ models · multimodal · reasoning · context window · price tiers — Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-11-30)",
+    "hero_desc": "98+ models · multimodal · reasoning · context window · price tiers — Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-12-04)",
     "home_href": "./index.html",
     "home_title": "Back to model comparison tool",
     "home_label": "Compare",
     "stats": [
       {
-        "num": "99",
+        "num": "98",
         "icon": "i-models",
         "label": "Models"
       },
@@ -36,9 +36,9 @@
       }
     ],
     "footer_title": "OpenAI Model Selection Guide",
-    "footer_updated": "2026-11-30",
+    "footer_updated": "2026-12-04",
     "footer_rules": "Higher version = newer · mini = budget · pro = enhanced · codex = coding · nano = fastest · o-series = reasoning · realtime = live audio",
-    "footer_sources": "Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-11-30)"
+    "footer_sources": "Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-12-04)"
   },
   "sections": [
     {
@@ -51,22 +51,17 @@
         {
           "icon": "i-chat",
           "task": "Chat / Writing",
-          "model": "chat-latest"
+          "model": "gpt-6.2-sol"
         },
         {
           "icon": "i-code",
           "task": "Coding",
-          "model": "gpt-5.3-codex"
+          "model": "gpt-6.2-sol"
         },
         {
           "icon": "i-image",
           "task": "Image generation",
-          "model": "gpt-image-2.5-sunburst"
-        },
-        {
-          "icon": "i-video",
-          "task": "Video generation",
-          "model": "sora-2"
+          "model": "gpt-image-2.6-sunburst"
         },
         {
           "icon": "i-mic",
@@ -76,37 +71,42 @@
         {
           "icon": "i-speaker",
           "task": "Text to speech",
-          "model": "tts-1-hd"
+          "model": "gpt-realtime-2.1-mini"
         },
         {
           "icon": "i-audio",
           "task": "Realtime voice chat",
-          "model": "gpt-realtime-2.1"
+          "model": "gpt-live-1.1"
         },
         {
           "icon": "i-search",
           "task": "Deep research / complex reasoning",
-          "model": "o3-pro"
+          "model": "gpt-6.2-astra"
         },
         {
           "icon": "i-brain",
           "task": "Top reasoning",
-          "model": "gpt-5.4-pro"
+          "model": "gpt-6.2-astra"
         },
         {
           "icon": "i-coin",
           "task": "Cheapest",
-          "model": "gpt-5.4-nano"
+          "model": "gpt-6-luna"
         },
         {
           "icon": "i-doc",
           "task": "Long-document processing",
-          "model": "gpt-5.6-sol"
+          "model": "gpt-6.2-astra"
         },
         {
           "icon": "i-home",
           "task": "Self-hosted deployment",
           "model": "gpt-oss-120b"
+        },
+        {
+          "icon": "i-eye",
+          "task": "Security research",
+          "model": "gpt-6-cyber"
         }
       ],
       "nav": "Quick Picks"
@@ -129,34 +129,39 @@
       ],
       "rows": [
         [
-          "Version (4→5→6.2)",
+          "Version (4→5→6→6.2)",
           "Higher number = newer and stronger",
           "gpt-4 → gpt-5 → gpt-6.2"
         ],
         [
           "Codename (-astra/-sol/-terra/-luna)",
-          "Variant codename within the same generation (e.g. GPT-6.2 / GPT-6 / GPT-5.6 family)",
-          "gpt-6.2-astra, gpt-6.1-sol, gpt-6-luna"
+          "Variant codenames within a generation (GPT-6.x series)",
+          "gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna"
+        ],
+        [
+          "-cyber",
+          "Cybersecurity (Daybreak)",
+          "gpt-6-cyber, gpt-5.6-cyber"
         ],
         [
           "-mini",
           "Mid-size, balanced performance and cost",
-          "gpt-5-mini, o4-mini"
+          "gpt-5.4-mini, gpt-5-mini"
         ],
         [
           "-nano",
           "Smallest, cheapest and fastest",
-          "gpt-5-nano, gpt-4.1-nano"
+          "gpt-5.4-nano, gpt-5-nano"
         ],
         [
           "-pro",
           "Enhanced, more compute and accuracy",
-          "gpt-5.2-pro, o3-pro"
+          "gpt-5.5-pro, gpt-5.4-pro, o3-pro"
         ],
         [
           "-codex",
           "Coding-specialized",
-          "gpt-5.2-codex"
+          "gpt-5.3-codex"
         ],
         [
           "-max",
@@ -167,6 +172,11 @@
           "-turbo",
           "Speed-optimized version",
           "gpt-4-turbo"
+        ],
+        [
+          "-sunburst / -flare",
+          "Image variants: precise editing / fast iteration",
+          "gpt-image-2.6-sunburst, gpt-image-2.6-flare"
         ],
         [
           "-hd",
@@ -180,7 +190,7 @@
         ],
         [
           "o1 / o3 / o4",
-          "Reasoning model family (deep thinking)",
+          "Reasoning series (all deprecated/retired)",
           "o3, o4-mini"
         ],
         [
@@ -191,7 +201,7 @@
         [
           "-preview / -latest",
           "Preview / latest (auto-updating)",
-          "computer-use-preview, chat-latest"
+          "chat-latest, gpt-4.5-preview"
         ],
         [
           "-transcribe / -tts",
@@ -200,8 +210,8 @@
         ],
         [
           "-realtime / -live",
-          "Realtime two-way audio / live transcription",
-          "gpt-realtime-2.1, gpt-live-transcribe"
+          "Realtime two-way audio / live voice",
+          "gpt-realtime-2.1, gpt-live-1.1"
         ]
       ],
       "table_class": "rules",
@@ -211,7 +221,7 @@
       "id": "frontier",
       "title": "Frontier Models",
       "icon": "i-spark",
-      "desc": "OpenAI's most advanced models, recommended for most tasks. The GPT-6 series (Astra / Sol / Luna) and the 6.1 refresh (gpt-6.1-sol / gpt-6.1-terra) are the newest flagships, supporting both Chat Completions and the Responses API; the GPT-5.6 series (released 2026-07) supports multi-agent orchestration (preview) and computer use, and its tool calls must go through the <span class=\"mono\">Responses API</span> (Chat Completions and function tools cannot be combined unless <span class=\"mono\">reasoning_effort=none</span>)",
+      "desc": "OpenAI's most advanced models, recommended for most tasks. The GPT-6.2 series (2026-12) is the newest flagship, supporting both Chat Completions and the Responses API; GPT-5.x and earlier models are being deprecated/retired, so plan migrations using the deprecation table below.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -242,11 +252,12 @@
           {
             "id": "gpt-6.2-astra",
             "badges": [
-              "NEW"
+              "NEW",
+              "Rec"
             ]
           },
           "flagship",
-          "expensive",
+          "high",
           [
             "text",
             "image"
@@ -259,13 +270,14 @@
           },
           "922K",
           "128K",
-          "GPT-6.2 series flagship (Astra refresh) for end-to-end delivery of the most complex projects: building and revising software, computer use and document work; 1.05M context, 128K output, $8/$40 ($16/$60 for >272K input)"
+          "GPT-6.2 flagship (2026-12) for the hardest projects; supports computer use and multi-agent, $8/$40"
         ],
         [
           {
             "id": "gpt-6.2-sol",
             "badges": [
-              "NEW"
+              "NEW",
+              "Rec"
             ]
           },
           "flagship",
@@ -282,53 +294,7 @@
           },
           "922K",
           "128K",
-          "GPT-6.2 family (Sol refresh), the workhorse for everyday work and agents: coding, computer use and tool calling; 1.05M context, 128K output, $2/$10 ($4/$15 for >272K input)"
-        ],
-        [
-          {
-            "id": "gpt-6-astra",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "flagship",
-          "expensive",
-          [
-            "text",
-            "image"
-          ],
-          5,
-          4,
-          {
-            "v": "1.05M",
-            "hi": true
-          },
-          "922K",
-          "128K",
-          "GPT-6 series flagship (codenamed Astra) for complex end-to-end tasks: deep reasoning, coding, computer use and research, $10/$50"
-        ],
-        [
-          {
-            "id": "gpt-6.1-sol",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "flagship",
-          "high",
-          [
-            "text",
-            "image"
-          ],
-          5,
-          4,
-          {
-            "v": "1.05M",
-            "hi": true
-          },
-          "922K",
-          "128K",
-          "GPT-6.1 family (Sol refresh) delivers near-Astra performance at a lower cost for complex coding, computer use and professional work; supports Ultrafast mode; $2/$10"
+          "GPT-6.2 workhorse, the go-to for everyday chat, coding and agents, $2/$10"
         ],
         [
           {
@@ -337,8 +303,52 @@
               "NEW"
             ]
           },
-          "flagship",
+          "balanced",
           "mid",
+          [
+            "text",
+            "image"
+          ],
+          4,
+          4,
+          {
+            "v": "1.05M",
+            "hi": true
+          },
+          "922K",
+          "128K",
+          "Fast, efficient GPT-6.1 model for visual reasoning and precise computer use, $1/$5"
+        ],
+        [
+          {
+            "id": "gpt-6-luna",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "low",
+          [
+            "text",
+            "image"
+          ],
+          3,
+          5,
+          {
+            "v": "1.05M",
+            "hi": true
+          },
+          "922K",
+          "128K",
+          "The most economical GPT-6 model for focused high-volume tasks, $0.1/$0.5"
+        ],
+        [
+          {
+            "id": "gpt-6-astra",
+            "badges": []
+          },
+          "flagship",
+          "expensive",
           [
             "text",
             "image"
@@ -351,10 +361,13 @@
           },
           "922K",
           "128K",
-          "GPT-6.1 family (Terra refresh) for visual reasoning, precise computer use and natural writing at a lower cost than Sol; supports Ultrafast mode; $1/$5"
+          "First-generation GPT-6 flagship (codenamed Astra), superseded by GPT-6.2; supports computer use and research tasks, $10/$50"
         ],
         [
-          "gpt-6-sol",
+          {
+            "id": "gpt-6.1-sol",
+            "badges": []
+          },
           "flagship",
           "high",
           [
@@ -369,22 +382,20 @@
           },
           "922K",
           "128K",
-          "GPT-6 family (codename Sol) for complex coding and agentic workflows; superseded by the newer gpt-6.1-sol, migration recommended; $2/$10"
+          "GPT-6.1 workhorse with near-Astra performance at lower cost, $2/$10"
         ],
         [
           {
-            "id": "gpt-6-luna",
-            "badges": [
-              "NEW"
-            ]
+            "id": "gpt-6-sol",
+            "badges": []
           },
           "flagship",
-          "low",
+          "high",
           [
             "text",
             "image"
           ],
-          3,
+          5,
           4,
           {
             "v": "1.05M",
@@ -392,7 +403,7 @@
           },
           "922K",
           "128K",
-          "GPT-6 family (codename Luna) for focused, high-volume tasks; the cheapest GPT-6; $0.1/$0.5"
+          "First-generation GPT-6 workhorse for complex coding and agentic workflows, $2/$10"
         ],
         [
           {
@@ -415,60 +426,12 @@
           },
           "922K",
           "128K",
-          "GPT-6 Cyber (Daybreak Red security research, access request required): vulnerability reproduction and fix verification; 1.05M context, 128K output, $20/$100 ($40/$150 for >272K input)"
-        ],
-        [
-          {
-            "id": "gpt-6-rosalind",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "flagship",
-          "expensive",
-          [
-            "text",
-            "image"
-          ],
-          5,
-          4,
-          {
-            "v": "1.05M",
-            "hi": true
-          },
-          "922K",
-          "128K",
-          "GPT-6 Rosalind (Life Sciences trusted access): specialized model for life sciences research; $15/$75"
-        ],
-        [
-          {
-            "id": "gpt-6-astra-law",
-            "badges": [
-              "NEW"
-            ]
-          },
-          "flagship",
-          "expensive",
-          [
-            "text",
-            "image"
-          ],
-          5,
-          4,
-          {
-            "v": "1.05M",
-            "hi": true
-          },
-          "922K",
-          "128K",
-          "GPT-6 Astra for Law: legal research, contract review and document drafting; $10/$50 (promotional pricing at least through 2026-12-31)"
+          "GPT-6 cybersecurity model (Daybreak Red); access requires approval, $20/$100"
         ],
         [
           {
             "id": "gpt-5.6-sol",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "flagship",
           "high",
@@ -484,14 +447,12 @@
           },
           "922K",
           "128K",
-          "GPT-5.6 family (codename Sol), multi-agent orchestration (preview)"
+          "GPT-5.6 flagship, supports multi-agent orchestration (preview)"
         ],
         [
           {
             "id": "gpt-5.6-terra",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "flagship",
           "high",
@@ -507,14 +468,12 @@
           },
           "922K",
           "128K",
-          "GPT-5.6 family (codename Terra), multi-agent orchestration (preview)"
+          "GPT-5.6 balanced tier, blending intelligence and cost"
         ],
         [
           {
             "id": "gpt-5.6-luna",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "flagship",
           "low",
@@ -530,14 +489,12 @@
           },
           "922K",
           "128K",
-          "GPT-5.6 family (codename Luna), multi-agent orchestration (preview)"
+          "GPT-5.6 budget tier for cost-sensitive workloads"
         ],
         [
           {
             "id": "gpt-5.6-cyber",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "flagship",
           "expensive",
@@ -550,13 +507,13 @@
           "400K",
           "272K",
           "128K",
-          "GPT-5.6 family (codename Cyber), $12.5/$75"
+          "GPT-5.6 cybersecurity model (Daybreak); access requires approval, $12.5/$75"
         ],
         [
           {
             "id": "gpt-daybreak-red-latest",
             "badges": [
-              "NEW"
+              "Deprecated"
             ]
           },
           "flagship",
@@ -570,13 +527,13 @@
           "400K",
           "272K",
           "128K",
-          "Alias of gpt-5.6-cyber for offensive security research (Daybreak program); separate approval required"
+          "Alias of gpt-5.6-cyber; officially marked Deprecated, migrate to gpt-6-cyber"
         ],
         [
           {
             "id": "gpt-daybreak-blue-latest",
             "badges": [
-              "NEW"
+              "Deprecated"
             ]
           },
           "flagship",
@@ -593,15 +550,12 @@
           },
           "922K",
           "128K",
-          "Alias of gpt-5.6-sol for defensive security work (Daybreak program); separate approval required"
+          "Alias of gpt-5.6-sol; officially marked Deprecated, migrate to gpt-6.2-sol"
         ],
         [
           {
             "id": "chat-latest",
-            "badges": [
-              "NEW",
-              "Preview"
-            ]
+            "badges": []
           },
           "flagship",
           "high",
@@ -614,7 +568,7 @@
           "400K",
           "272K",
           "128K",
-          "Continuously updated chat model (i.e. GPT-5.5 Instant); fixed reasoning effort"
+          "Latest Instant model used in ChatGPT (rolling alias); not recommended for production API use"
         ],
         [
           {
@@ -641,7 +595,7 @@
           {
             "id": "gpt-5.5-pro",
             "badges": [
-              "NEW"
+              "PRO"
             ]
           },
           "flagship",
@@ -679,7 +633,7 @@
           },
           "922K",
           "128K",
-          "Supports computer use; great for coding and agent tasks"
+          "Supports computer use; a strong choice for coding and agentic tasks"
         ],
         [
           {
@@ -725,7 +679,9 @@
         [
           {
             "id": "gpt-5.4-nano",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -738,7 +694,7 @@
           "400K",
           "272K",
           "128K",
-          "Fastest, cheapest GPT-5.4"
+          "Deprecated; shuts down 2027-04-01; official replacement gpt-6-luna"
         ],
         [
           {
@@ -758,7 +714,7 @@
           "128K",
           "111.6K",
           "16K",
-          "Snapshot retired (2026-06-29); use <span class=\"mono-dim\">gpt-chat-latest</span> instead"
+          "Old ChatGPT alias snapshot shut down on 2026-08-10; use gpt-6.2-sol"
         ],
         [
           {
@@ -796,7 +752,7 @@
           "128K",
           "111.6K",
           "16K",
-          "Snapshot retired; use <span class=\"mono-dim\">gpt-chat-latest</span> instead"
+          "Old ChatGPT alias snapshot shut down on 2026-08-10; use gpt-6.2-sol"
         ],
         [
           {
@@ -821,7 +777,9 @@
         [
           {
             "id": "gpt-5.1",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "mid",
@@ -834,7 +792,7 @@
           "400K",
           "272K",
           "128K",
-          "<span class=\"mono-dim\">reasoning_effort</span> defaults to <span class=\"mono-dim\">none</span>; reasoning must be enabled explicitly"
+          "Deprecated; shuts down 2027-04-01; official replacement gpt-6.2-sol"
         ],
         [
           {
@@ -854,12 +812,14 @@
           "128K",
           "111.6K",
           "16K",
-          "Snapshot retired; use <span class=\"mono-dim\">gpt-chat-latest</span> instead; built-in reasoning, no <span class=\"mono-dim\">temperature</span> support"
+          "Old ChatGPT alias snapshot shut down on 2026-07-23; use gpt-6.2-sol"
         ],
         [
           {
             "id": "gpt-5",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "mid",
@@ -872,13 +832,13 @@
           "400K",
           "272K",
           "128K",
-          "Supports reinforcement fine-tuning (RFT, limited rollout)"
+          "Deprecated; shuts down 2026-12-11; official replacement gpt-6.2-sol"
         ],
         [
           {
             "id": "gpt-5-pro",
             "badges": [
-              "PRO"
+              "Deprecated"
             ]
           },
           "flagship",
@@ -891,14 +851,14 @@
           1,
           "400K",
           "272K",
-          "128K",
-          "Enhanced reasoning, more accurate responses"
+          "272K",
+          "Deprecated; shuts down 2026-12-11; migrate to gpt-6.2-sol (reasoning.mode: pro)"
         ],
         [
           {
             "id": "gpt-5-mini",
             "badges": [
-              "Rec"
+              "Deprecated"
             ]
           },
           "balanced",
@@ -912,12 +872,14 @@
           "400K",
           "272K",
           "128K",
-          "Faster and cheaper, no registration needed"
+          "Deprecated; shuts down 2026-12-11; official replacement gpt-6.1-terra"
         ],
         [
           {
             "id": "gpt-5-nano",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "cheap",
@@ -930,7 +892,7 @@
           "400K",
           "272K",
           "128K",
-          "Fastest, cheapest GPT-5, no registration needed"
+          "Deprecated; shuts down 2026-12-11; official replacement gpt-6-luna"
         ],
         [
           {
@@ -950,12 +912,14 @@
           "128K",
           "111.6K",
           "16K",
-          "Snapshot retired; use the always-current <span class=\"mono-dim\">gpt-chat-latest</span> instead"
+          "Old ChatGPT alias snapshot shut down on 2026-07-23; use gpt-6.2-sol"
         ],
         [
           {
             "id": "gpt-4.1",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "high",
@@ -971,12 +935,14 @@
           },
           "1M",
           "32K",
-          "Smartest non-reasoning model, fine-tuning supported"
+          "Deprecated; shuts down 2027-01-14; official replacement gpt-6-luna"
         ],
         [
           {
             "id": "gpt-4.1-mini",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "low",
@@ -992,12 +958,14 @@
           },
           "1M",
           "32K",
-          "Small fast version, fine-tuning supported"
+          "Deprecated; shuts down 2027-01-14; official replacement gpt-6-luna"
         ],
         [
           {
             "id": "gpt-4.1-nano",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "low",
@@ -1012,7 +980,7 @@
           },
           "1M",
           "32K",
-          "Fastest, cheapest GPT-4.1"
+          "Shut down on 2026-10-23; official replacement gpt-5.6-luna"
         ]
       ],
       "nav": "Frontier"
@@ -1021,7 +989,7 @@
       "id": "codex",
       "title": "Codex (Coding)",
       "icon": "i-code",
-      "desc": "Optimized for code generation and coding tasks, ideal for agentic workflows, tuned for Codex CLI and the Codex VS Code extension",
+      "desc": "Optimized for code generation and coding tasks, tuned for Codex CLI and the Codex VS Code extension. OpenAI has marked all standalone GPT-5.x Codex models deprecated or shut down; new projects should use GPT-6.2 Sol / Astra.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -1052,7 +1020,7 @@
           {
             "id": "gpt-5.3-codex",
             "badges": [
-              "NEW"
+              "Deprecated"
             ]
           },
           "flagship",
@@ -1067,12 +1035,14 @@
           "400K",
           "272K",
           "128K",
-          "Latest Codex model (2026-02), Responses API only"
+          "Deprecated; shuts down 2027-04-01; official replacement gpt-6.2-sol"
         ],
         [
           {
             "id": "gpt-5.2-codex",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "mid",
@@ -1086,12 +1056,14 @@
           "400K",
           "272K",
           "128K",
-          "Most capable coding model, optimized for Codex CLI"
+          "Shut down on 2026-07-23; migrate to gpt-6.2-sol"
         ],
         [
           {
             "id": "gpt-5.1-codex",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "mid",
@@ -1105,12 +1077,14 @@
           "400K",
           "272K",
           "128K",
-          "Responses API only, optimized for Codex CLI"
+          "Shut down on 2026-07-23; migrate to gpt-6.2-sol"
         ],
         [
           {
             "id": "gpt-5.1-codex-max",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "mid",
@@ -1123,12 +1097,14 @@
           "400K",
           "272K",
           "128K",
-          "Supports <span class=\"mono-dim\">reasoning_effort=xhigh</span>"
+          "Shut down on 2026-07-23; migrate to gpt-6.2-sol"
         ],
         [
           {
             "id": "gpt-5.1-codex-mini",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "low",
@@ -1141,12 +1117,14 @@
           "400K",
           "272K",
           "128K",
-          "Lightweight Codex"
+          "Shut down on 2026-07-23; gpt-5.6-terra / gpt-6-luna recommended"
         ],
         [
           {
             "id": "gpt-5-codex",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "mid",
@@ -1159,12 +1137,14 @@
           "400K",
           "272K",
           "128K",
-          "Responses API only, optimized for Codex CLI"
+          "Shut down on 2026-07-23; migrate to gpt-6.2-sol"
         ],
         [
           {
             "id": "codex-mini-latest",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "mid",
@@ -1178,7 +1158,7 @@
           "200K",
           "200K",
           "100K",
-          "Codex CLI-specialized, fine-tuned from o4-mini"
+          "Shut down on 2026-02-12; gpt-5.6-terra recommended"
         ],
         [
           {
@@ -1199,7 +1179,7 @@
           "200K",
           "200K",
           "100K",
-          "Fine-tuned o4-mini; deprecated, retires 2026-11-15"
+          "Shut down on 2026-02-12; gpt-5.6-terra recommended"
         ]
       ],
       "nav": "Codex"
@@ -1208,7 +1188,7 @@
       "id": "reasoning",
       "title": "o-Series Reasoning",
       "icon": "i-brain",
-      "desc": "Focused on deep thinking and complex reasoning, with configurable reasoning effort <span class=\"mono\">reasoning_effort: low/medium/high</span>",
+      "desc": "All o-series reasoning models are now deprecated or retired; migrate deep reasoning workloads to the GPT-6.2 series (supports configurable reasoning_effort: low/medium/high).",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -1252,13 +1232,13 @@
           "200K",
           "200K",
           "100K",
-          "Deprecated, retires 2026-10-21; official recommendation <span class=\"mono-dim\">gpt-5.6-sol</span>"
+          "Shut down on 2026-10-23; official replacement gpt-5.6-sol"
         ],
         [
           {
             "id": "o3-deep-research",
             "badges": [
-              "Rec"
+              "Deprecated"
             ]
           },
           "flagship",
@@ -1271,13 +1251,13 @@
           "200K",
           "200K",
           "100K",
-          "Best deep research, extra-long reasoning chains (Azure: via Foundry proxy service only)"
+          "Shut down on 2026-07-23; official replacement gpt-5.6-sol"
         ],
         [
           {
             "id": "o3-pro",
             "badges": [
-              "PRO"
+              "Deprecated"
             ]
           },
           "flagship",
@@ -1291,7 +1271,7 @@
           "200K",
           "200K",
           "100K",
-          "More compute, more accurate"
+          "Deprecated; shuts down 2026-12-11; migrate to gpt-6.2-sol (reasoning.mode: pro)"
         ],
         [
           {
@@ -1311,7 +1291,7 @@
           "200K",
           "200K",
           "100K",
-          "Deprecated, retires 2026-10-21; official recommendation <span class=\"mono-dim\">gpt-5.6-sol</span>"
+          "Shut down on 2026-10-23; official replacement gpt-5.6-sol"
         ],
         [
           {
@@ -1331,12 +1311,14 @@
           "200K",
           "200K",
           "100K",
-          "Deprecated, retires 2026-10-21; official recommendation <span class=\"mono-dim\">gpt-5.6-sol</span>"
+          "Deprecated; shuts down 2026-12-11; official replacement gpt-6.2-sol"
         ],
         [
           {
             "id": "o4-mini-deep-research",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "high",
@@ -1348,7 +1330,7 @@
           "200K",
           "200K",
           "100K",
-          "Faster, cheaper deep research"
+          "Shut down on 2026-07-23; official replacement gpt-5.6-sol"
         ],
         [
           {
@@ -1368,7 +1350,7 @@
           "200K",
           "200K",
           "100K",
-          "Deprecated, retires 2026-10-16"
+          "Shut down on 2026-10-23; official replacement gpt-5.6-terra"
         ],
         [
           {
@@ -1387,12 +1369,14 @@
           "200K",
           "200K",
           "100K",
-          "Deprecated, retires 2026-10-01; replacement <span class=\"mono-dim\">o4-mini</span>"
+          "Shut down on 2026-10-23; official replacement gpt-5.6-sol"
         ],
         [
           {
             "id": "o1-mini",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "mid",
@@ -1404,7 +1388,7 @@
           "128K",
           "128K",
           "65K",
-          "Faster, cheaper reasoning alternative; o3-mini recommended"
+          "Shut down on 2025-10-27; evaluate gpt-5.6-terra"
         ],
         [
           {
@@ -1423,7 +1407,7 @@
           "128K",
           "128K",
           "32K",
-          "o1-series research preview, early reasoning model"
+          "Shut down on 2025-07-28; evaluate gpt-5.6-sol"
         ]
       ],
       "nav": "o-Series"
@@ -1432,7 +1416,7 @@
       "id": "media",
       "title": "Image & Video Generation",
       "icon": "i-image",
-      "desc": "High-quality visual content from text or images",
+      "desc": "Image and video generation. Sora 2 and the Videos API were shut down on 2026-09-24 with no one-to-one replacement; image generation now centers on the GPT-Image-2.6 / 2.5 series.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -1459,8 +1443,7 @@
           {
             "id": "gpt-image-2.6-sunburst",
             "badges": [
-              "NEW",
-              "Rec"
+              "NEW"
             ]
           },
           "flagship",
@@ -1476,8 +1459,8 @@
             "cls": "t-teal"
           },
           3,
-          "up to 4K",
-          "Image 2.6 flagship (Sunburst) with the highest editing precision; image input $8 / output $30, text input $5"
+          "—",
+          "Latest-generation flagship image generation/editing (2026-12) for detailed visual work; image output $30/1M tokens"
         ],
         [
           {
@@ -1486,7 +1469,7 @@
               "NEW"
             ]
           },
-          "flagship",
+          "balanced",
           "high",
           [
             "text",
@@ -1498,17 +1481,14 @@
             ],
             "cls": "t-teal"
           },
-          5,
-          "up to 4K",
-          "Image 2.6 fast variant (Flare) for everyday high-quality generation; image input $8 / output $30"
+          4,
+          "—",
+          "Latest-generation fast image model (2026-12) for rapid iteration; image output $30/1M tokens"
         ],
         [
           {
             "id": "gpt-image-2.5-sunburst",
-            "badges": [
-              "NEW",
-              "Rec"
-            ]
+            "badges": []
           },
           "flagship",
           "high",
@@ -1523,14 +1503,35 @@
             "cls": "t-teal"
           },
           3,
-          "up to 4K",
-          "Image 2.5 flagship with the best editing precision"
+          "—",
+          "Previous-generation flagship image generation/editing (2026-09) for precise edits"
         ],
         [
           {
             "id": "gpt-image-2.5-flare",
+            "badges": []
+          },
+          "balanced",
+          "high",
+          [
+            "text",
+            "image"
+          ],
+          {
+            "items": [
+              "image"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          "—",
+          "Previous-generation fast image model (2026-09) for everyday high-quality output"
+        ],
+        [
+          {
+            "id": "gpt-image-2",
             "badges": [
-              "NEW"
+              "Deprecated"
             ]
           },
           "flagship",
@@ -1545,35 +1546,16 @@
             ],
             "cls": "t-teal"
           },
-          5,
-          "up to 4K",
-          "Image 2.5 fast variant for everyday high-quality generation"
-        ],
-        [
-          {
-            "id": "gpt-image-2",
-            "badges": []
-          },
-          "flagship",
-          "high",
-          [
-            "text",
-            "image"
-          ],
-          {
-            "items": [
-              "image"
-            ],
-            "cls": "t-teal"
-          },
           3,
           "up to 4K",
-          "Latest-generation image model"
+          "Deprecated; shuts down 2027-02-10; gpt-image-2.6-sunburst / flare recommended"
         ],
         [
           {
             "id": "gpt-image-1.5",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "high",
@@ -1589,12 +1571,14 @@
           },
           3,
           "up to 4K",
-          "Most advanced image model"
+          "Shut down on 2026-12-01; the GPT-Image-2.6 series is recommended"
         ],
         [
           {
             "id": "gpt-image-1",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "high",
@@ -1610,12 +1594,14 @@
           },
           1,
           "up to 2K",
-          "Previous-generation image model"
+          "Shut down on 2026-10-23; the GPT-Image-2.5 series is recommended"
         ],
         [
           {
             "id": "gpt-image-1-mini",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "high",
@@ -1630,12 +1616,14 @@
           },
           1,
           "up to 1K",
-          "Budget image model"
+          "Shut down on 2026-12-01; the GPT-Image-2.6 series is recommended"
         ],
         [
           {
             "id": "sora-2-pro",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "low",
@@ -1652,12 +1640,14 @@
           },
           1,
           "up to 4K 60fps",
-          "Legacy video model (officially marked Legacy); still usable"
+          "Shut down on 2026-09-24 (Videos API retired at the same time); no one-to-one replacement"
         ],
         [
           {
             "id": "sora-2",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "flagship",
           "mid",
@@ -1674,7 +1664,7 @@
           },
           2,
           "up to 1080p",
-          "Legacy video model (officially marked Legacy); still usable"
+          "Shut down on 2026-09-24 (Videos API retired at the same time); no one-to-one replacement"
         ]
       ],
       "nav": "Image·Video"
@@ -1683,7 +1673,7 @@
       "id": "audio",
       "title": "Voice & Audio",
       "icon": "i-audio",
-      "desc": "Speech-to-text, text-to-speech, realtime chat and audio understanding. <span class=\"mono\">gpt-realtime-translate</span>, <span class=\"mono\">gpt-realtime-whisper</span> and <span class=\"mono\">gpt-live-transcribe</span> are billed by duration; other realtime models by token",
+      "desc": "Speech-to-text, text-to-speech, realtime conversation and audio understanding. <span class=\"mono\">gpt-live-1.1</span> is the latest full-duplex voice model; older TTS and transcription models are being deprecated on schedule. Models billed by duration are priced per minute.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -1730,46 +1720,17 @@
             ],
             "cls": "t-teal"
           },
-          4,
+          5,
           {
             "t": "plain",
-            "v": "$0.05/min"
+            "v": "Active $0.05/min"
           },
-          "GPT-Live 1.1 (API released 2026-11-19): upgraded full-duplex voice conversation with more consistent accents and voices across languages and more accurate transcription; $0.05/min active, $0.02/min standby"
-        ],
-        [
-          {
-            "id": "gpt-live-1",
-            "badges": []
-          },
-          "high",
-          {
-            "label": "Realtime chat",
-            "icon": "i-audio"
-          },
-          [
-            "text",
-            "audio"
-          ],
-          {
-            "items": [
-              "text",
-              "audio"
-            ],
-            "cls": "t-teal"
-          },
-          4,
-          {
-            "t": "plain",
-            "v": "$0.05/min"
-          },
-          "Full-duplex voice conversation (Live API): listens and speaks at once, delegating reasoning and tool use to a backend model; standby (WebRTC with inference paused) is $0.02/min"
+          "Latest full-duplex voice model (2026-12) for natural multilingual conversation; billed per minute"
         ],
         [
           {
             "id": "gpt-live-transcribe",
             "badges": [
-              "NEW",
               "Rec"
             ]
           },
@@ -1798,9 +1759,7 @@
         [
           {
             "id": "gpt-realtime-whisper",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "low",
           {
@@ -1827,9 +1786,7 @@
         [
           {
             "id": "gpt-realtime-translate",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "mid",
           {
@@ -1857,9 +1814,7 @@
         [
           {
             "id": "gpt-transcribe",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "low",
           {
@@ -1886,7 +1841,9 @@
         [
           {
             "id": "whisper-1",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "low",
           {
@@ -1908,12 +1865,14 @@
             "t": "plain",
             "v": "99 languages"
           },
-          "General speech recognition, supports translation"
+          "Deprecated; shuts down 2027-02-26; gpt-live-transcribe or gpt-transcribe recommended"
         ],
         [
           {
             "id": "gpt-4o-transcribe",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "high",
           {
@@ -1935,12 +1894,14 @@
             "t": "plain",
             "v": "high accuracy"
           },
-          "GPT-4o-powered transcription"
+          "Deprecated; shuts down 2027-02-26; gpt-live-transcribe or gpt-transcribe recommended"
         ],
         [
           {
             "id": "gpt-4o-transcribe-diarize",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "high",
           {
@@ -1962,12 +1923,14 @@
             "t": "plain",
             "v": "speaker diarization"
           },
-          "Can distinguish multiple speakers"
+          "Deprecated; shuts down 2027-02-26; gpt-live-transcribe or gpt-transcribe recommended"
         ],
         [
           {
             "id": "gpt-4o-mini-transcribe",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "mid",
           {
@@ -1989,13 +1952,12 @@
             "t": "plain",
             "v": "high accuracy"
           },
-          "GPT-4o Mini-powered transcription"
+          "Deprecated; shuts down 2027-02-26; gpt-live-transcribe or gpt-transcribe recommended"
         ],
         [
           {
             "id": "gpt-realtime-2.1",
             "badges": [
-              "NEW",
               "Rec"
             ]
           },
@@ -2018,17 +1980,14 @@
           4,
           {
             "t": "ctx",
-            "v": "32K/4K"
+            "v": "128K/32K"
           },
-          "Latest realtime chat (2026-07), improved silence and noise handling"
+          "Latest realtime conversation model (2026-07) with configurable reasoning effort and tool use"
         ],
         [
           {
             "id": "gpt-realtime-2.1-mini",
-            "badges": [
-              "NEW",
-              "Preview"
-            ]
+            "badges": []
           },
           "mid",
           {
@@ -2049,14 +2008,16 @@
           5,
           {
             "t": "ctx",
-            "v": "32K/4K"
+            "v": "128K/32K"
           },
           "Lightweight realtime chat"
         ],
         [
           {
             "id": "gpt-realtime-2",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "high",
           {
@@ -2077,9 +2038,9 @@
           4,
           {
             "t": "ctx",
-            "v": "32K/4K"
+            "v": "128K/32K"
           },
-          "Second-generation realtime audio (2026-05)"
+          "Deprecated; shuts down 2027-06-01; official replacement gpt-realtime-2.1"
         ],
         [
           {
@@ -2111,9 +2072,39 @@
         ],
         [
           {
+            "id": "gpt-live-1",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "high",
+          {
+            "label": "Realtime chat",
+            "icon": "i-audio"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          5,
+          {
+            "t": "plain",
+            "v": "Billed per minute"
+          },
+          "Deprecated; shuts down 2027-06-01; official replacement gpt-live-1.1"
+        ],
+        [
+          {
             "id": "gpt-realtime",
             "badges": [
-              "GA"
+              "Deprecated"
             ]
           },
           "high",
@@ -2137,7 +2128,7 @@
             "t": "ctx",
             "v": "32K/4K"
           },
-          "First GA realtime two-way audio (2025-08)"
+          "Deprecated; shuts down 2027-01-20; official replacement gpt-realtime-2.1"
         ],
         [
           {
@@ -2167,14 +2158,12 @@
             "t": "ctx",
             "v": "32K/4K"
           },
-          "Deprecated, retires 2026-12-15"
+          "Deprecated; shuts down 2027-01-20; official replacement gpt-realtime-2.1-mini"
         ],
         [
           {
             "id": "gpt-audio-1.5",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "high",
           {
@@ -2201,7 +2190,9 @@
         [
           {
             "id": "gpt-audio",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "high",
           {
@@ -2223,12 +2214,14 @@
             "t": "ctx",
             "v": "128K/16K"
           },
-          "Audio support via Chat Completions"
+          "Deprecated; shuts down 2027-01-20; official replacement gpt-audio-1.5"
         ],
         [
           {
             "id": "gpt-audio-mini",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "mid",
           {
@@ -2250,13 +2243,13 @@
             "t": "ctx",
             "v": "128K/16K"
           },
-          "Lightweight audio processing"
+          "Deprecated; shuts down 2027-01-20; official replacement gpt-audio-1.5"
         ],
         [
           {
             "id": "tts-1-hd",
             "badges": [
-              "Rec"
+              "Deprecated"
             ]
           },
           "mid",
@@ -2279,12 +2272,14 @@
             "t": "plain",
             "v": "high quality"
           },
-          "High-fidelity text to speech"
+          "Deprecated; shuts down 2027-01-06; official replacement gpt-realtime-2.1-mini"
         ],
         [
           {
             "id": "tts-1",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "low",
           {
@@ -2306,12 +2301,14 @@
             "t": "plain",
             "v": "low latency"
           },
-          "Speed-first TTS"
+          "Deprecated; shuts down 2027-01-06; official replacement gpt-realtime-2.1-mini"
         ],
         [
           {
             "id": "gpt-4o-mini-tts",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "mid",
           {
@@ -2333,7 +2330,7 @@
             "t": "plain",
             "v": "controllable style"
           },
-          "Can guide the voice with a specific style or tone"
+          "Deprecated; shuts down 2027-01-06; official replacement gpt-realtime-2.1-mini"
         ]
       ],
       "nav": "Voice·Audio"
@@ -2416,9 +2413,9 @@
     },
     {
       "id": "embed",
-      "title": "Embedding & Tool Models",
+      "title": "Embedding & Moderation",
       "icon": "i-grid",
-      "desc": "Text embedding for semantic search, RAG and recommendation systems",
+      "desc": "Text embedding and content moderation for semantic search, RAG, recommendation systems and safety moderation.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -2499,6 +2496,36 @@
           "1,536",
           "MIRACL 31.4 / MTEB 61.0",
           "Legacy embedding model"
+        ],
+        [
+          {
+            "id": "omni-moderation-latest",
+            "badges": [
+              "Rec"
+            ]
+          },
+          {
+            "t": "raw",
+            "v": "<span class=\"tag t-green\">Free</span>"
+          },
+          {
+            "t": "plain",
+            "v": "Moderation"
+          },
+          [
+            "text",
+            "image"
+          ],
+          4,
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "Detects harmful content in text and images; free model, supports <span class=\"mono-dim\">/v1/moderations</span>"
         ]
       ],
       "nav": "Embedding"
@@ -2507,7 +2534,7 @@
       "id": "computer",
       "title": "Computer-Use Models",
       "icon": "i-monitor",
-      "desc": "Automates computer operation (mouse & keyboard); access requires registration",
+      "desc": "computer-use-preview was shut down on 2026-07-23; computer use is now available via the GPT-6.x computer_use tool.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -2534,7 +2561,7 @@
           {
             "id": "computer-use-preview",
             "badges": [
-              "Preview"
+              "Deprecated"
             ]
           },
           "high",
@@ -2546,7 +2573,7 @@
           "8K",
           "8K",
           "1K",
-          "<span class=\"mono-dim\">Mouse · keyboard · screenshot analysis</span>"
+          "<span class=\"mono-dim\">Shut down on 2026-07-23; computer use is now available via the GPT-6.x computer_use tool</span>"
         ]
       ],
       "nav": "Computer Use"
@@ -2555,7 +2582,7 @@
       "id": "legacy",
       "title": "GPT-4o Series (Legacy)",
       "icon": "i-doc",
-      "desc": "Still usable, but GPT-4.1 or GPT-5 is recommended for new projects",
+      "desc": "Usable in the short term, but officially deprecated/retired; new projects should migrate to the GPT-6 series.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -2597,7 +2624,7 @@
           "128K",
           "128K",
           "16K",
-          "2024-05/08 versions deprecated (retiring from 2026-10); migrate to <span class=\"mono-dim\">gpt-5.1</span>"
+          "Deprecated; shuts down 2027-01-14; official replacement gpt-6-luna"
         ],
         [
           {
@@ -2616,12 +2643,14 @@
           "128K",
           "128K",
           "16K",
-          "Deprecated, retires 2027-04-14; migrate to <span class=\"mono-dim\">gpt-5-mini</span>"
+          "Deprecated; shuts down 2027-01-14; official replacement gpt-6-luna"
         ],
         [
           {
             "id": "gpt-4-turbo",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "expensive",
@@ -2633,12 +2662,14 @@
           "128K",
           "128K",
           "4K",
-          "Older highly capable model"
+          "Shut down on 2026-10-23; gpt-5.6-sol recommended"
         ],
         [
           {
             "id": "gpt-4",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "expensive",
@@ -2649,12 +2680,14 @@
           "8K",
           "8K",
           "4K",
-          "Classic highly capable model"
+          "Shut down on 2026-10-23; gpt-5.6-sol recommended"
         ],
         [
           {
             "id": "gpt-3.5-turbo",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "budget",
           "mid",
@@ -2665,7 +2698,7 @@
           "16K",
           "16K",
           "4K",
-          "Older GPT with limited capability"
+          "Shut down on 2026-10-23; gpt-5.6-terra recommended"
         ],
         [
           {
@@ -2684,7 +2717,7 @@
           "128K",
           "128K",
           "16K",
-          "Deprecated research preview; use gpt-4.1 or o3"
+          "Shut down on 2025-07-14; gpt-6-luna recommended"
         ]
       ],
       "nav": "GPT-4o"
@@ -2694,7 +2727,7 @@
       "title": "Deprecated & Retirement",
       "icon": "i-circle-off",
       "nav": "Deprecated",
-      "desc": "Retirement info for the models covered on this page. Plan migrations by retirement date and avoid new projects. Lifecycle: Deprecated = announced retirement (still usable, retires on schedule); Retired = no longer available; Legacy = older version (usable, migration advised).",
+      "desc": "Deprecation/retirement information for models listed on this page. Plan migrations by shutdown date and avoid these models in new projects. Lifecycle: Deprecated = announced for retirement (still usable until the shutdown date); Retired = shut down (unavailable); Legacy = older version (usable, migration recommended). Dates follow the official OpenAI Deprecations page (2026-12-04).",
       "kind": "table",
       "table_class": "deprecated",
       "columns": [
@@ -2716,16 +2749,16 @@
       "rows": [
         [
           {
-            "id": "gpt-5-chat",
+            "id": "gpt-5.3-chat",
             "badges": [
               "Deprecated"
             ]
           },
-          "2025-10-03",
+          "Rolling alias",
           "retired",
-          "2026-05-13",
-          "chat-latest",
-          "Snapshot retired; switch to the always-current alias"
+          "2026-08-10",
+          "gpt-5.6-sol",
+          "Old ChatGPT alias snapshot retired; migrate to the new generation"
         ],
         [
           {
@@ -2734,24 +2767,11 @@
               "Deprecated"
             ]
           },
-          "2025-12-11",
+          "Rolling alias",
           "retired",
-          "2026-05-13",
-          "chat-latest",
-          "Snapshot retired; switch to the always-current alias"
-        ],
-        [
-          {
-            "id": "gpt-5-chat",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2025-08-07",
-          "retired",
-          "2026-06-29",
-          "chat-latest",
-          "Snapshot retired; switch to the always-current alias"
+          "2026-08-10",
+          "gpt-5.6-sol",
+          "Old ChatGPT alias snapshot retired; migrate to the new generation"
         ],
         [
           {
@@ -2760,222 +2780,102 @@
               "Deprecated"
             ]
           },
-          "2025-11-13",
+          "Rolling alias",
           "retired",
-          "2026-06-29",
-          "chat-latest",
-          "Snapshot retired; switch to the always-current alias"
-        ],
-        [
-          {
-            "id": "gpt-5.2-chat",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2026-02-10",
-          "retired",
-          "2026-06-29",
-          "chat-latest",
-          "Snapshot retired; switch to the always-current alias"
-        ],
-        [
-          {
-            "id": "gpt-5.3-chat",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2026-03-03",
-          "retired",
-          "2026-06-29",
-          "chat-latest",
-          "Snapshot retired; switch to the always-current alias"
-        ],
-        [
-          {
-            "id": "o3-mini",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2025-01-31",
-          "deprecated",
-          "2026-11-19",
-          "gpt-5.6-terra",
-          "Official recommendation, stronger reasoning"
-        ],
-        [
-          {
-            "id": "gpt-4o",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2024-05-13",
-          "deprecated",
-          "2026-12-09",
+          "2026-07-23",
           "gpt-5.6-sol",
-          "Earliest 4o version; migrate early"
+          "Old ChatGPT alias snapshot retired; migrate to the new generation"
         ],
         [
           {
-            "id": "o4-mini",
+            "id": "gpt-5-chat",
             "badges": [
               "Deprecated"
             ]
           },
-          "2025-04-16",
+          "Rolling alias",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-sol",
+          "Old ChatGPT alias snapshot retired; migrate to the new generation"
+        ],
+        [
+          {
+            "id": "gpt-5",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-08-07",
           "deprecated",
-          "2026-11-19",
-          "gpt-5.6-terra",
-          "Official recommendation, stronger reasoning"
+          "2026-12-11",
+          "gpt-6.2-sol",
+          "Shutting down soon; migrate as soon as possible"
         ],
         [
           {
-            "id": "sora-2",
+            "id": "gpt-5-mini",
             "badges": [
               "Deprecated"
             ]
           },
-          "2025-12-08",
-          "legacy",
-          "2026-10-15",
-          {
-            "t": "mono",
-            "v": "—"
-          },
-          "Still usable; officially marked Legacy, plan migration"
+          "2025-08-07",
+          "deprecated",
+          "2026-12-11",
+          "gpt-6.1-terra",
+          "Shutting down soon; migrate as soon as possible"
         ],
         [
           {
-            "id": "sora-2-pro",
+            "id": "gpt-5-nano",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-08-07",
+          "deprecated",
+          "2026-12-11",
+          "gpt-6-luna",
+          "Shutting down soon; migrate as soon as possible"
+        ],
+        [
+          {
+            "id": "gpt-5-pro",
             "badges": [
               "Deprecated"
             ]
           },
           "2025-10-06",
-          "legacy",
-          {
-            "t": "mono",
-            "v": "—"
-          },
-          {
-            "t": "mono",
-            "v": "—"
-          },
-          "Still usable; officially marked Legacy, plan migration"
+          "deprecated",
+          "2026-12-11",
+          "gpt-6.2-sol",
+          "Migrate with reasoning.mode: pro"
         ],
         [
           {
-            "id": "o1",
+            "id": "gpt-5.1",
             "badges": [
               "Deprecated"
             ]
           },
-          "2024-12-17",
+          "2025-11-13",
           "deprecated",
-          "2026-11-19",
-          "gpt-5.6-sol",
-          "Official recommendation, stronger reasoning"
+          "2027-04-01",
+          "gpt-6.2-sol",
+          "Official recommended replacement"
         ],
         [
           {
-            "id": "o1-pro",
+            "id": "gpt-5.4-nano",
             "badges": [
               "Deprecated"
             ]
           },
-          "2025-03-19",
+          "2026-03-17",
           "deprecated",
-          "2026-11-19",
-          "gpt-5.6-sol",
-          "Official recommendation, stronger reasoning"
-        ],
-        [
-          {
-            "id": "o3",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2025-04-16",
-          "deprecated",
-          "2026-11-19",
-          "gpt-5.6-sol",
-          "Official recommendation, stronger reasoning"
-        ],
-        [
-          {
-            "id": "codex-mini",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2025-05-16",
-          "deprecated",
-          "2026-11-15",
-          {
-            "t": "mono",
-            "v": "—"
-          },
-          "Migrate to gpt-5.1-codex-mini"
-        ],
-        [
-          {
-            "id": "gpt-realtime-mini",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2025-12-15",
-          "deprecated",
-          "2026-12-15",
-          {
-            "t": "mono",
-            "v": "—"
-          },
-          "No official replacement listed; consider gpt-realtime-2.1-mini"
-        ],
-        [
-          {
-            "id": "gpt-4o",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2024-08-06",
-          "deprecated",
-          "2027-04-14",
-          "gpt-5.1",
-          "Planned migration"
-        ],
-        [
-          {
-            "id": "gpt-4o-mini",
-            "badges": [
-              "Deprecated"
-            ]
-          },
-          "2024-07-18",
-          "deprecated",
-          "2027-04-14",
-          {
-            "t": "mono",
-            "v": "—"
-          },
-          "Migrate to gpt-5-mini or gpt-5.4-mini"
-        ],
-        [
-          {
-            "id": "gpt-4o",
-            "badges": []
-          },
-          "2024-11-20",
-          "legacy",
-          "2027-04-14",
-          "gpt-5.1",
-          "Still usable; GPT-5.1 recommended for new projects"
+          "2027-04-01",
+          "gpt-6-luna",
+          "Official recommended replacement"
         ],
         [
           {
@@ -2986,12 +2886,9 @@
           },
           "2025-04-14",
           "deprecated",
-          "2027-04-14",
-          {
-            "t": "mono",
-            "v": "—"
-          },
-          "Officially marked Deprecated (retiring 2027-04-14); new projects should use the GPT-5.4 series"
+          "2027-01-14",
+          "gpt-6-luna",
+          "Official recommended replacement; good for non-reasoning tasks"
         ],
         [
           {
@@ -3002,12 +2899,9 @@
           },
           "2025-04-14",
           "deprecated",
-          "2027-04-14",
-          {
-            "t": "mono",
-            "v": "—"
-          },
-          "Officially marked Deprecated (retiring 2027-04-14); new projects should use the GPT-5.4 series"
+          "2027-01-14",
+          "gpt-6-luna",
+          "Official recommended replacement"
         ],
         [
           {
@@ -3017,13 +2911,634 @@
             ]
           },
           "2025-04-14",
-          "deprecated",
-          "2027-04-14",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-luna",
+          "Shut down"
+        ],
+        [
           {
-            "t": "mono",
-            "v": "—"
+            "id": "gpt-daybreak-red-latest",
+            "badges": [
+              "Deprecated"
+            ]
           },
-          "Officially marked Deprecated (retiring 2027-04-14); new projects should use the GPT-5.4 series"
+          "gpt-5.6-cyber alias",
+          "deprecated",
+          "—",
+          "gpt-6-cyber",
+          "Officially marked Deprecated; retirement date not announced"
+        ],
+        [
+          {
+            "id": "gpt-daybreak-blue-latest",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "gpt-5.6-sol alias",
+          "deprecated",
+          "—",
+          "gpt-6.2-sol",
+          "Officially marked Deprecated; retirement date not announced"
+        ],
+        [
+          {
+            "id": "gpt-5.3-codex",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "deprecated",
+          "2027-04-01",
+          "gpt-6.2-sol",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-5.2-codex",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-5.1-codex",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-5.1-codex-max",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-5.1-codex-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-terra",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-5-codex",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "codex-mini-latest",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-02-12",
+          "gpt-5.6-terra",
+          "Shut down (official replacement listed: gpt-5-codex-mini)"
+        ],
+        [
+          {
+            "id": "codex-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-02-12",
+          "gpt-5.6-terra",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "o3-pro",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-06-10",
+          "deprecated",
+          "2026-12-11",
+          "gpt-6.2-sol",
+          "Migrate with reasoning.mode: pro"
+        ],
+        [
+          {
+            "id": "o3",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-04-16",
+          "deprecated",
+          "2026-12-11",
+          "gpt-6.2-sol",
+          "Shutting down soon; migrate as soon as possible"
+        ],
+        [
+          {
+            "id": "o1-pro",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-03-19",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "o3-deep-research",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-06-26",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "o4-mini-deep-research",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-06-26",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "o4-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-04-16",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-terra",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "o3-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-01-31",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "o1",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-12-17",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "o1-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-09-12",
+          "retired",
+          "2025-10-27",
+          "gpt-5.6-terra",
+          "Shut down (official replacement listed: o4-mini)"
+        ],
+        [
+          {
+            "id": "o1-preview",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-09-12",
+          "retired",
+          "2025-07-28",
+          "gpt-5.6-sol",
+          "Shut down (official replacement listed: o3)"
+        ],
+        [
+          {
+            "id": "gpt-image-2",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2026-04-21",
+          "deprecated",
+          "2027-02-10",
+          "gpt-image-2.6-sunburst / gpt-image-2.6-flare",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-image-1.5",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-12-16",
+          "retired",
+          "2026-12-01",
+          "gpt-image-2.6-sunburst / gpt-image-2.6-flare",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-image-1",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-10-23",
+          "gpt-image-2.5-sunburst / gpt-image-2.5-flare",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-image-1-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "retired",
+          "2026-12-01",
+          "gpt-image-2.6-sunburst / gpt-image-2.6-flare",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "sora-2",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-12-08",
+          "retired",
+          "2026-09-24",
+          "—",
+          "The Videos API was retired at the same time; no one-to-one replacement"
+        ],
+        [
+          {
+            "id": "sora-2-pro",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-10-06",
+          "retired",
+          "2026-09-24",
+          "—",
+          "The Videos API was retired at the same time; no one-to-one replacement"
+        ],
+        [
+          {
+            "id": "whisper-1",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "deprecated",
+          "2027-02-26",
+          "gpt-live-transcribe / gpt-transcribe",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-4o-transcribe",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "deprecated",
+          "2027-02-26",
+          "gpt-live-transcribe / gpt-transcribe",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-4o-transcribe-diarize",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "deprecated",
+          "2027-02-26",
+          "gpt-live-transcribe / gpt-transcribe",
+          "Official recommended replacement (evaluate speaker diarization)"
+        ],
+        [
+          {
+            "id": "gpt-4o-mini-transcribe",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-12-15",
+          "deprecated",
+          "2027-02-26",
+          "gpt-live-transcribe / gpt-transcribe",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "tts-1",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "deprecated",
+          "2027-01-06",
+          "gpt-realtime-2.1-mini",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "tts-1-hd",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "deprecated",
+          "2027-01-06",
+          "gpt-realtime-2.1-mini",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-4o-mini-tts",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-12-15",
+          "deprecated",
+          "2027-01-06",
+          "gpt-realtime-2.1-mini",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-realtime",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-08-28",
+          "deprecated",
+          "2027-01-20",
+          "gpt-realtime-2.1",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-realtime-2",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "deprecated",
+          "2027-06-01",
+          "gpt-realtime-2.1",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-realtime-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-12-15",
+          "deprecated",
+          "2027-01-20",
+          "gpt-realtime-2.1-mini",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-audio",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-08-28",
+          "deprecated",
+          "2027-01-20",
+          "gpt-audio-1.5",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-audio-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-12-15",
+          "deprecated",
+          "2027-01-20",
+          "gpt-audio-1.5",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-live-1",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "—",
+          "deprecated",
+          "2027-06-01",
+          "gpt-live-1.1",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "computer-use-preview",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-03-11",
+          "retired",
+          "2026-07-23",
+          "gpt-5.6-terra",
+          "Shut down; capability folded into the GPT-6.x computer_use tool"
+        ],
+        [
+          {
+            "id": "gpt-4o",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-05-13",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-sol",
+          "This snapshot has been shut down"
+        ],
+        [
+          {
+            "id": "gpt-4o",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-08-06",
+          "deprecated",
+          "2027-01-14",
+          "gpt-6-luna",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-4o",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-11-20",
+          "deprecated",
+          "2027-01-14",
+          "gpt-6-luna",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-4o-mini",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-07-18",
+          "deprecated",
+          "2027-01-14",
+          "gpt-6-luna",
+          "Official recommended replacement"
+        ],
+        [
+          {
+            "id": "gpt-4-turbo",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-04-09",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-4",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2023-06-13",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-sol",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-3.5-turbo",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2024-01-25",
+          "retired",
+          "2026-10-23",
+          "gpt-5.6-terra",
+          "Shut down"
+        ],
+        [
+          {
+            "id": "gpt-4.5-preview",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "2025-02-27",
+          "retired",
+          "2025-07-14",
+          "gpt-6-luna",
+          "Shut down (official replacement listed: gpt-4.1)"
         ]
       ]
     },
@@ -3053,10 +3568,10 @@
             "note": "~1M tokens"
           },
           {
-            "id": "gpt-5.6-sol",
+            "id": "gpt-6.2-astra",
             "badges": []
           },
-          "gpt-5.5, gpt-4.1",
+          "gpt-6.2-sol, gpt-5.6-sol",
           {
             "t": "ctx",
             "v": {
@@ -3071,10 +3586,10 @@
             "text": "Complex math / logic reasoning"
           },
           {
-            "id": "o3-deep-research",
+            "id": "gpt-6.2-astra",
             "badges": []
           },
-          "o3-pro, gpt-5.4-pro",
+          "gpt-6.1-sol, gpt-5.5-pro",
           {
             "t": "reasoning",
             "v": 5
@@ -3086,10 +3601,10 @@
             "text": "Agentic coding workflows"
           },
           {
-            "id": "gpt-5.3-codex",
+            "id": "gpt-6.2-sol",
             "badges": []
           },
-          "gpt-5.2-codex",
+          "gpt-6.2-astra, gpt-6.1-sol",
           {
             "t": "raw",
             "v": "<span class=\"tag mod-ico\" title=\"Code\"><svg class=\"ic\"><use href=\"#i-code\"/></svg></span> <span class=\"plain\">+ long tasks</span>"
@@ -3101,10 +3616,10 @@
             "text": "Multimodal understanding (image + audio)"
           },
           {
-            "id": "gpt-5.6-sol",
+            "id": "gpt-6.2-astra",
             "badges": []
           },
-          "gpt-4o",
+          "gpt-audio-1.5",
           {
             "t": "mods",
             "v": [
@@ -3120,10 +3635,10 @@
             "text": "Realtime voice chat"
           },
           {
-            "id": "gpt-realtime-2.1",
+            "id": "gpt-live-1.1",
             "badges": []
           },
-          "gpt-realtime-2.1-mini",
+          "gpt-realtime-2.1",
           {
             "t": "mono",
             "v": "WebSocket bidirectional"
@@ -3141,7 +3656,7 @@
           "gpt-realtime-whisper",
           {
             "t": "mono",
-            "v": "billed by duration"
+            "v": "Billed per minute"
           }
         ],
         [
@@ -3150,28 +3665,28 @@
             "text": "High-quality image generation"
           },
           {
-            "id": "gpt-image-2.5-sunburst",
+            "id": "gpt-image-2.6-sunburst",
             "badges": []
           },
-          "gpt-image-2.5-flare, gpt-image-2",
+          "gpt-image-2.6-flare",
           {
             "t": "ctx",
-            "v": "up to 4K resolution"
+            "v": "Precise editing / fast iteration"
           }
         ],
         [
           {
-            "icon": "i-video",
-            "text": "Video generation"
+            "icon": "i-eye",
+            "text": "Content safety moderation"
           },
           {
-            "id": "sora-2",
+            "id": "omni-moderation-latest",
             "badges": []
           },
-          "sora-2-pro",
+          "—",
           {
             "t": "raw",
-            "v": "<span class=\"tag mod-ico\" title=\"Video\"><svg class=\"ic\"><use href=\"#i-video\"/></svg></span> <span class=\"plain\">+ synced audio</span>"
+            "v": "<span class=\"tag t-green\">Free</span>"
           }
         ],
         [
@@ -3180,10 +3695,10 @@
             "text": "Ultra-low cost"
           },
           {
-            "id": "gpt-5.4-nano",
+            "id": "gpt-6-luna",
             "badges": []
           },
-          "gpt-5-nano, gpt-4.1-nano",
+          "gpt-5.6-luna, gpt-5.4-nano",
           {
             "t": "tier",
             "v": "budget"
@@ -3225,13 +3740,28 @@
             "text": "Fastest responses"
           },
           {
-            "id": "gpt-5.4-nano",
+            "id": "gpt-6-luna",
             "badges": []
           },
-          "gpt-4.1-nano",
+          "gpt-6.1-terra",
           {
             "t": "speed",
-            "v": 4
+            "v": 5
+          }
+        ],
+        [
+          {
+            "icon": "i-eye",
+            "text": "Cybersecurity research"
+          },
+          {
+            "id": "gpt-6-cyber",
+            "badges": []
+          },
+          "gpt-5.6-cyber",
+          {
+            "t": "mono",
+            "v": "Requires Daybreak Red authorization"
           }
         ]
       ],

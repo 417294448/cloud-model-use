@@ -17,28 +17,18 @@ CJK = re.compile(r'[\u4e00-\u9fff]')
 
 # ===== 翻译表（完整枚举 zai.json 中的可译编辑字段）=====
 TRANSLATE = {
-    '数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-11-27 同步）': 'Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-11-27)',
-    '智谱 Z.ai 全系列模型解析 · 文本生成 · 多模态理解 · 图像/视频/语音 · 向量检索 — 数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-11-27 同步）': 'Zhipu Z.ai full model family · text generation · multimodal understanding · image/video/voice · vector retrieval — Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-11-27)',
-    '版本号 (4→5→5.4)': 'Version (4→5→5.4)',
-    '首款采用 Loop Transformer 架构的旗舰模型，新增视觉理解能力，智能水平达 2-3T 级；已向 GLM Coding Plan 全量开放，按量 API 待安全评估后开放': 'First flagship built on the Loop Transformer architecture, adding visual understanding with 2-3T-class intelligence; fully available to GLM Coding Plan users, with the pay-as-you-go API opening after safety evaluation',
-    '数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-11-17 同步）': 'Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-11-17)',
-    '智谱 Z.ai 全系列模型解析 · 文本生成 · 多模态理解 · 图像/视频/语音 · 向量检索 — 数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-11-17 同步）': 'Zhipu Z.ai full model family · text generation · multimodal understanding · image/video/voice · vector retrieval — Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-11-17)',
-    '更快更流畅的 GLM-5.3-Flash，推理速度达 200 tokens/s；¥2/¥7': 'Faster, smoother GLM-5.3-Flash with up to 200 tokens/s; ¥2/¥7',
-    '数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-10-27 同步）': 'Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-10-27)',
-    '智谱 Z.ai 全系列模型解析 · 文本生成 · 多模态理解 · 图像/视频/语音 · 向量检索 — 数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-10-27 同步）': 'Zhipu Z.ai full model family · text generation · multimodal understanding · image/video/voice · vector retrieval — Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-10-27)',
-    '面向法律专业场景优化：法律检索、合同审查与文书起草；官方价格页暂未公布按量单价': 'Optimized for legal scenarios: legal research, contract review and document drafting; pay-as-you-go pricing not yet published on the official pricing page',
     # ---- meta ----
     'Z.ai 模型选择指南 2026': 'Z.ai Model Selection Guide 2026',
     'Z.ai 模型选择指南': 'Z.ai Model Selection Guide',
-    '智谱 Z.ai 全系列模型解析 · 文本生成 · 多模态理解 · 图像/视频/语音 · 向量检索 — 数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-09-20 同步）':
-        'Zhipu Z.ai full lineup · text generation · multimodal understanding · image/video/voice · vector retrieval — Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-09-20)',
-    '数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-09-20 同步）':
-        'Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-09-20)',
+    '智谱 Z.ai 全系列模型解析 · 文本生成 · 多模态理解 · 图像/视频/语音 · 向量检索 — 数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-12-04 同步）':
+        'Zhipu Z.ai full lineup · text generation · multimodal understanding · image/video/voice · vector retrieval — Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-12-04)',
+    '数据来源：<a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel 模型概览</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">产品价格</a>（2026-12-04 同步）':
+        'Sources: <a href="https://docs.bigmodel.cn/cn/guide/start/model-overview" target="_blank" rel="noopener noreferrer">BigModel model overview</a> · <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> (synced 2026-12-04)',
     '收录模型': 'Models',
     '模型分类': 'Categories',
     '最大上下文': 'Max context',
-    'GLM = 智谱大模型 · 数字越大越新 · 5.x = 最新一代 · Flash = 省钱快速 · Turbo = 速度优化 · Air = 轻量均衡 · V = 视觉 · Cog = 生成模型':
-        'GLM = Zhipu LLM · higher number = newer · 5.x = latest gen · Flash = budget & fast · Turbo = speed-optimized · Air = lightweight & balanced · V = vision · Cog = generative models',
+    'GLM = 智谱大模型 · 数字越大越新 · 5.x = 最新一代 · Flash = 省钱快速 · FlashX = 高速增强 · Turbo = 速度优化 · Air = 轻量均衡 · V = 视觉 · Legal = 法律专业 · Cog = 生成模型':
+        'GLM = Zhipu LLM · higher number = newer · 5.x = latest gen · Flash = budget & fast · FlashX = enhanced high-speed · Turbo = speed-optimized · Air = lightweight & balanced · V = vision · Legal = legal domain · Cog = generative models',
 
     # ---- legend_overrides ----
     '单位：元 CNY / 1M tokens（输入 / 输出），按官方原价':
@@ -91,9 +81,11 @@ TRANSLATE = {
     'GLM 前缀': 'GLM prefix',
     '智谱通用语言模型系列': 'Zhipu general-purpose LLM family',
     '版本号 (4→5→5.3)': 'Version number (4→5→5.3)',
+    '版本号 (4→5→5.4)': 'Version number (4→5→5.4)',
     '数字越大，模型越新越强': 'Higher number = newer and stronger',
     '轻量快速，普惠省钱': 'Lightweight and fast, budget-friendly',
     'Flash 增强高速版': 'Enhanced high-speed Flash',
+    '法律专业场景优化': 'Legal-domain optimization',
     '速度优化版': 'Speed-optimized version',
     '轻量均衡版': 'Lightweight, balanced',
     '极速低延迟版': 'Ultra-fast, low-latency',
@@ -111,6 +103,16 @@ TRANSLATE = {
         "Zhipu's latest flagship generation, recommended for complex reasoning, coding, agents and multimodal tasks",
     '最新旗舰，面向复杂软件工程与长程 Agent 任务，编程体验较前代提升 50%':
         'Latest flagship for complex software engineering and long-horizon agent tasks; coding experience 50% better than the previous generation',
+    '最新旗舰，首款采用 Loop Transformer 架构，新增视觉理解能力，智能水平达 2-3T 级，泛 Coding 提升显著':
+        'Latest flagship, the first built on the Loop Transformer architecture; adds vision understanding, reaches 2-3T-level intelligence, with markedly improved general coding',
+    '上一代旗舰，面向复杂软件工程与长程 Agent 任务，编程体验较前代提升 50%':
+        'Previous-generation flagship for complex software engineering and long-horizon agent tasks; coding experience 50% better than the generation before it',
+    '更快更流畅的 GLM-5.3-Flash，推理速度达 200 tokens/s，原生理解图片、视频与文件':
+        'Faster, smoother GLM-5.3-Flash with 200 tokens/s inference; natively understands images, videos and files',
+    '面向法律专业工作流优化，覆盖法律检索、合同审查与文书起草，支持 Word/WPS 插件调用':
+        'Optimized for legal workflows, covering legal research, contract review and document drafting, with Word/WPS plugin support',
+    '官方文档与价格页已不再收录，按量 API 已下架':
+        'No longer listed in official docs or pricing; pay-as-you-go API retired',
     '原生多模态普惠模型，原生理解图片/视频/文件，限时 5 折':
         'Native multimodal budget model; natively understands images/videos/files; limited-time 50% off',
     '支撑复杂长程任务稳定执行，Coding 能力大幅提升':
@@ -139,8 +141,6 @@ TRANSLATE = {
         'Lightweight high-speed Flash; fast reasoning; ideal for high-concurrency calls; ¥0.5 in / ¥3 out',
     '原生多模态普惠模型，原生理解图片/视频/文件；原价 ¥0.8/¥2.8，限时 5 折（¥0.4/¥1.4）':
         'Native multimodal budget model; natively understands images/videos/files; list price ¥0.8/¥2.8, limited-time 50% off (¥0.4/¥1.4)',
-    'GLM-5.3-Flash 高速版，推理速度达 200 tokens/s；官方价格页暂未公布按量单价':
-        'High-speed edition of GLM-5.3-Flash; reasoning speed up to 200 tokens/s; pay-as-you-go price not yet published on the official pricing page',
     '极速版本，适合低延迟、高响应要求的业务场景':
         'Ultra-fast version for low-latency, high-response business scenarios',
     '专为超长文本和记忆型任务设计': 'Designed for ultra-long text and memory-intensive tasks',
@@ -190,6 +190,7 @@ TRANSLATE = {
         'Pay-as-you-go API retired; private deployment only; historical price ¥0.06/request',
 
     # ---- image / video 价格 raw HTML 与 mdesc ----
+    '<span class="tag t-green">输入 ¥0.2 · 输出 ¥0.2 / 1M tokens</span>': '<span class="tag t-green">Input ¥0.2 · Output ¥0.2 / 1M tokens</span>',
     '<span class="tag t-green">¥0.1 / 次</span>': '<span class="tag t-green">¥0.1 / request</span>',
     '<span class="tag t-green">¥0.06 / 次</span>': '<span class="tag t-green">¥0.06 / request</span>',
     '<span class="tag t-teal">免费</span>': '<span class="tag t-teal">Free</span>',

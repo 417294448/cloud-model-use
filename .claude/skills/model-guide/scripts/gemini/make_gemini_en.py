@@ -382,6 +382,135 @@ TRANSLATE = {
 
     # ---- 徽章 ----
     '推荐': 'Rec', '弃用': 'Deprecated', '预览': 'Preview', '开源': 'OSS',
+
+    # ===== 2026-12-04 同步新增（Gemini 4 / Omni / Genie / 3.8 TTS / Nano Banana 2.1）=====
+    '$0.5/$6（2027 起 $1/$12）': '$0.5/$6 ($1/$12 from 2027)',
+    '$0.5/$9（2027 起 $1/$18）': '$0.5/$9 ($1/$18 from 2027)',
+    '$0.75/$4.5 + 音频 $12': '$0.75/$4.5 + audio $12',
+    '$1.5/$9 + 视频 $12': '$1.5/$9 + video $12',
+    '$1.5/$9 + 视频 $17.5': '$1.5/$9 + video $17.5',
+    '15s 视频+原生音频，全面替代 Veo': '15s video + native audio; full Veo replacement',
+    '2.5 代已进入退役周期：2.5 Pro / 2.5 Flash 于 2026-12-01 关停并分别路由至 3.8 Flash / 3.5 Flash-Lite；2.5 Flash-Lite 仍可用（限既有用户）':
+        'The 2.5 generation is retiring: 2.5 Pro / 2.5 Flash shut down 2026-12-01 and route to 3.8 Flash / 3.5 Flash-Lite respectively; 2.5 Flash-Lite remains available (existing users only)',
+    '2.5 代最强，已于 2026-12-01 关停并路由 gemini-3.8-flash，$1.25/$10':
+        'Strongest of the 2.5 generation; shut down 2026-12-01 and routed to gemini-3.8-flash, $1.25/$10',
+    '2.5 代最省，仍可用（限既有用户），$0.1/$0.4':
+        'Cheapest of the 2.5 generation, still available (existing users only), $0.1/$0.4',
+    '2026-10-22 关停，迁移 gemini-omni-1.2-flash': 'Shut down 2026-10-22; migrate to gemini-omni-1.2-flash',
+    '2026-11 起发布的最新一代：统一 1M 上下文（输入输出合计），默认输出 64K、长解码模式最高 1M；全系支持思考、PDF 输入与 Agentic 工作流':
+        'Latest generation, released from 2026-11: unified 1M context (input + output), 64K default output and up to 1M in long-decode mode; all support thinking, PDF input and agentic workflows',
+    '2026-12-03 关停并路由 1.2 Flash': 'Shut down 2026-12-03; routed to 1.2 Flash',
+    '2026-12-15 起退出 AI Studio 并路由 Carbon': 'Leaves AI Studio 2026-12-15; routed to Carbon',
+    '3.x 最强推理，Agentic 与复杂编程，$2/$12；未宣布关停日期':
+        'Top 3.x reasoning for agentic & complex coding, $2/$12; no shutdown date announced',
+    '<span class="ctx">24fps · 48kHz 立体声</span>': '<span class="ctx">24fps · 48kHz stereo</span>',
+    '<span class="mono-dim">工作室级音质 / 130 语言</span>':
+        '<span class="mono-dim">Studio-grade audio / 130 languages</span>',
+    'Gemini 2.5 旧版模型': 'Gemini 2.5 Legacy Models',
+    'Gemini 3 模型': 'Gemini 3 Models',
+    'Gemini 4 / 3 / 2.5 全系 · Nano Banana 图像 · Omni / Genie 视频 · Lyria 音乐 · 智能体与机器人模型 — 数据来源：Google AI for Developers 官方文档 <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener noreferrer">模型清单</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">价格</a> · <a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer">关停计划</a>（2026-12-04 同步）':
+        'Gemini 4 / 3 / 2.5 family · Nano Banana image · Omni / Genie video · Lyria music · agents & robotics models — Sources: Google AI for Developers official docs <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener noreferrer">Model list</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer">Deprecations</a> (synced 2026-12-04)',
+    'Gemini 4 代号': 'Gemini 4 codename',
+    'Gemini 4 前沿模型': 'Gemini 4 Frontier Models',
+    'Live API / 低延迟语音': 'Live API / low-latency voice',
+    'Live API 上代，$0.5/$2；2027-03-31 关停': 'Previous Live API model, $0.5/$2; shuts down 2027-03-31',
+    'Nano Banana 2 升级版：更强排版与多轮一致性，$1.5/$7.5 + 图像 $30/1M':
+        'Nano Banana 2 update: better typography & multi-turn consistency, $1.5/$7.5 + images $30/1M',
+    'Nano Banana 上代（🍌），$0.3 输入；2027-03-15 关停':
+        'Previous Nano Banana (🍌), $0.3 input; shuts down 2027-03-15',
+    'Nano Banana 系列为当前图像生成主力（2.1 / 2 / 2 Lite / Pro）；Imagen 4 已于 2026-08-17 关停':
+        'Nano Banana is the current image-generation lineup (2.1 / 2 / 2 Lite / Pro); Imagen 4 shut down 2026-08-17',
+    'Nano Banana（🍌）上代图像生成，$0.3 输入；2027-03-15 关停':
+        'Previous Nano Banana (🍌) image generation, $0.3 input; shuts down 2027-03-15',
+    'Omni 支持最长 15 秒视频生成/编辑、首尾帧与延展（含原生音频）；Genie 4 实时交互世界生成；Veo 3.1 已于 2026-10-22 关停':
+        'Omni generates/edits up to 15s of video with first/last-frame and extension (native audio); Genie 4 streams interactive worlds; Veo 3.1 shut down 2026-10-22',
+    'Proactive Video / 2000+ 音色': 'Proactive Video / 2000+ voices',
+    'gemini-3.8-flash-tts 或 gemini-3.8-flash-lite-tts': 'gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts',
+    'pro = 旗舰 · flash = 快速均衡 · lite = 省钱 · nano-banana = 图像 · omni = 视频 · genie = 实时世界 · live = 实时 · preview = 预览':
+        'pro = flagship · flash = fast & balanced · lite = budget · nano-banana = image · omni = video · genie = realtime worlds · live = realtime · preview = preview',
+    '上一代主力：3.8 Flash 为最智能 Flash，3.5 / 3.1 Flash-Lite 主打低成本；全系支持思考、1M 上下文与 PDF 输入；标注价格为 2026 促销价（2027-01-01 起恢复原价）':
+        'Previous generation: 3.8 Flash is the smartest Flash, 3.5 / 3.1 Flash-Lite focus on low cost; all support thinking, 1M context and PDF input; listed prices are 2026 promotional rates (original prices resume 2027-01-01)',
+    '上代 ER，已关停（2026-04-30），迁移 gemini-robotics-er-2-preview':
+        'Previous ER, shut down (2026-04-30); migrate to gemini-robotics-er-2-preview',
+    '上代 ER，已关停（2026-08-31），迁移 ER 2': 'Previous ER, shut down (2026-08-31); migrate to ER 2',
+    '上代 Flash（Stable），搜索与 Grounding 增强，$0.75/$3.75（促销至 2026-12-31）':
+        'Previous Flash (Stable), enhanced search & grounding, $0.75/$3.75 (promo through 2026-12-31)',
+    '上代 TTS，2026-12-18 关停，$0.5/$10': 'Previous TTS; shuts down 2026-12-18, $0.5/$10',
+    '上代实时对话，$0.75/$4.5': 'Previous realtime voice chat, $0.75/$4.5',
+    '上代实时翻译，$3.5/$21': 'Previous realtime translation, $3.5/$21',
+    '上代默认实时对话，$0.75/$4.5 + 音频 $12':
+        'Previous default realtime voice chat, $0.75/$4.5 + audio $12',
+    '以下为本页已收录模型中的弃用/关停信息（关停日期为官方公布的最早可能日期）。数据来源：Gemini 官方弃用计划（2026-12-04 同步）':
+        'Retirement info for the models covered on this page (shutdown dates are the earliest official dates). Source: Gemini official deprecation schedule (synced 2026-12-04)',
+    '具身推理（Embodied Reasoning）：理解物理空间、规划多步任务、多机协作；ER 2 促销价 $1/$5（至 2026-12-31）':
+        'Embodied reasoning: understand physical space, plan multi-step tasks, multi-robot collaboration; ER 2 promo price $1/$5 (through 2026-12-31)',
+    '前沿级廉价（Stable），$0.25/$1.5；已宣布 2027-05-07 关停':
+        'Frontier-grade at budget price (Stable), $0.25/$1.5; announced shutdown 2027-05-07',
+    '前沿级快速完成复杂工程与科学工作流，$3/$15':
+        'Frontier-level fast completion of complex engineering and science workflows, $3/$15',
+    '后台推理': 'Background reasoning',
+    '实时交互世界': 'Realtime interactive world',
+    '实时交互世界生成': 'Realtime interactive world generation',
+    '实时交互世界生成（Interactions API）': 'Realtime interactive world generation (Interactions API)',
+    '实时可操控世界，48kHz 立体声，WebRTC/WebSocket':
+        'Steerable realtime worlds with 48kHz stereo over WebRTC/WebSocket',
+    '实时对话 + 后台推理，$0.75/$4.5 + 音频 $12':
+        'Realtime voice chat + background reasoning, $0.75/$4.5 + audio $12',
+    '工作室级音质 / 130 语言': 'Studio-grade audio / 130 languages',
+    '已于 2026-06-30 关停，迁移 Omni': 'Shut down 2026-06-30; migrate to Omni',
+    '已于 2026-08-17 关停，迁移 Nano Banana 2.1': 'Shut down 2026-08-17; migrate to Nano Banana 2.1',
+    '已于 2026-10-22 关停，迁移 gemini-omni-1.2-flash':
+        'Shut down 2026-10-22; migrate to gemini-omni-1.2-flash',
+    '已关停并自动路由 3.5 Flash-Lite': 'Shut down; auto-routes to 3.5 Flash-Lite',
+    '已关停并自动路由 3.8 Flash': 'Shut down; auto-routes to 3.8 Flash',
+    '已关停并自动路由 Omni 1.2': 'Shut down; auto-routes to Omni 1.2',
+    '已关停，改用 Flash 的 computer use': 'Shut down; use computer use on Flash',
+    '已关停，迁移 2026-09 版': 'Shut down; migrate to the 2026-09 version',
+    '已关停，迁移 ER 2': 'Shut down; migrate to ER 2',
+    '已关停，迁移 Nano Banana 2.1': 'Shut down; migrate to Nano Banana 2.1',
+    '已关停，迁移 Omni': 'Shut down; migrate to Omni',
+    '已关停，迁移 Omni 1.2': 'Shut down; migrate to Omni 1.2',
+    '已退出 AI Studio，端点自动路由': 'Removed from AI Studio; endpoint auto-routes',
+    '已退出 AI Studio，端点自动路由 gemini-3.6-flash（无单独关停日期），原 $1.5/$9':
+        'Removed from AI Studio; endpoint auto-routes to gemini-3.6-flash (no separate shutdown date), previously $1.5/$9',
+    '已退出 AI Studio，端点自动路由 gemini-3.8-flash（无单独关停日期），原 $0.75/$3.75':
+        'Removed from AI Studio; endpoint auto-routes to gemini-3.8-flash (no separate shutdown date), previously $0.75/$3.75',
+    '播客/有声书级，2026-12-18 关停，$1/$20': 'Podcast/audiobook grade; shuts down 2026-12-18, $1/$20',
+    '数据来源：Google AI for Developers 官方文档 <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener noreferrer">模型清单</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">价格</a> · <a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer">关停计划</a>（2026-12-04 同步）':
+        'Sources: Google AI for Developers official docs <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener noreferrer">Model list</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer">Deprecations</a> (synced 2026-12-04)',
+    '早期预览，已于 2026-10-05 关停，迁移 antigravity-preview-09-2026':
+        'Early preview; shut down 2026-10-05; migrate to antigravity-preview-09-2026',
+    '最佳性价比，已于 2026-12-01 关停并路由 gemini-3.5-flash-lite，$0.3/$2.5':
+        'Best value; shut down 2026-12-01 and routed to gemini-3.5-flash-lite, $0.3/$2.5',
+    '最强推理：复杂软件工程、数学科学与自主多步 Agent，$4/$20':
+        'Strongest reasoning: complex software engineering, math/science and autonomous multi-step agents, $4/$20',
+    '最新具身推理：视频理解/空间推理/多步工具编排/多机协作，$1/$5（促销至 2026-12-31）':
+        'Latest embodied reasoning: video understanding/spatial reasoning/multi-step tool orchestration/multi-robot collaboration, $1/$5 (promo through 2026-12-31)',
+    '最智能 Flash（Stable），长程软件工程与自主 Agent，$0.75/$3.75（促销至 2026-12-31）':
+        'Smartest Flash (Stable), long-horizon software engineering & autonomous agents, $0.75/$3.75 (promo through 2026-12-31)',
+    '流式具身推理版本，实时视频与空间推理，$1/$5（促销至 2026-12-31）':
+        'Streaming embodied reasoning with realtime video and spatial reasoning, $1/$5 (promo through 2026-12-31)',
+    '第四代早期预览，已弃用（2026-12-15 起自动路由 Carbon），$4/$20':
+        'Fourth-gen early preview, deprecated (auto-routes to Carbon from 2026-12-15), $4/$20',
+    '第四代用代号命名：Carbon 最强推理 · Neon 前沿快速 · Hydrogen 高性价比 · Argon 已弃用':
+        'Fourth generation uses codenames: Carbon = top reasoning · Neon = frontier fast · Hydrogen = best value · Argon = deprecated',
+    '视频生成系列（Gemini API 已关停，迁移 Omni）':
+        'Video generation family (shut down on Gemini API; migrate to Omni)',
+    '视频生成（Omni / Genie）': 'Video Generation (Omni / Genie)',
+    '计算机操控专用，已于 2026-07-28 关停，迁移 gemini-3.8-flash，$1.25/$10':
+        'Dedicated computer use; shut down 2026-07-28; migrate to gemini-3.8-flash, $1.25/$10',
+    '计算机操控（模型已关停，改用 Flash 的 computer use）':
+        'Computer use (model shut down; use computer use on Flash)',
+    '语音转文字、文字转语音、实时对话与实时翻译；Live 系列经 WebSocket / WebRTC 双向流式交互；Gemini 4 Live 为最新实时多模态音频模型':
+        'Speech-to-text, text-to-speech, realtime chat & translation; Live models stream bidirectionally over WebSocket / WebRTC; Gemini 4 Live is the latest realtime multimodal audio model',
+    '迁移 3.8 Flash TTS': 'Migrate to 3.8 Flash TTS',
+    '隔离 Linux 沙箱内自主规划/推理/执行代码/管理文件/浏览网页（2026-09 版）':
+        'Autonomous planning/reasoning/code execution/file management/web browsing in an isolated Linux sandbox (2026-09 version)',
+    '面向日常编码与 Agentic 的高性价比前沿智能，$1.5/$7.5':
+        'Frontier intelligence at great value for everyday coding and agentic workflows, $1.5/$7.5',
+    '预览版，2026-12-18 关停，迁移 3.8 Flash TTS':
+        'Preview; shuts down 2026-12-18; migrate to 3.8 Flash TTS',
+    '高吞吐 / 101 语言': 'High throughput / 101 languages',
 }
 
 MISSING = []
