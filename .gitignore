@@ -1,6 +1,9 @@
 # Local IDE settings
 .claude/settings.local.json
 
+# Trae 计划文档
+.trae/
+
 # Python cache
 __pycache__/
 *.pyc

@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "lang": "zh",
+    "lang_switch": {
+      "zh": {"href": "kimi-model-userguide.html", "label": "中"},
+      "en": {"href": "kimi-model-userguide-en.html", "label": "EN"}
+    },
+    "title": "Moonshot Kimi 模型选择指南 2026",
+    "eyebrow": "MOONSHOT KIMI MODEL SELECTION GUIDE · 2026",
+    "h1": "Moonshot Kimi 模型选择指南",
+    "hero_desc": "Kimi K3.1 Pro / K3 全系解析 · 1M 上下文 · 原生视觉理解 · 思考常开 + reasoning_effort · K2 系列退役迁移 — 数据来源：<a href=\"https://platform.kimi.ai/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">官方模型清单</a> · <a href=\"https://platform.kimi.ai/docs/pricing/chat\" target=\"_blank\" rel=\"noopener noreferrer\">推理价格</a> · <a href=\"https://platform.kimi.ai/docs/api/models-overview\" target=\"_blank\" rel=\"noopener noreferrer\">参数对照</a>（2026-12-07 同步）· 推理 / 速度档位为编辑性估计（官方无分级格数）",
+    "stats": [
+      {
+        "num": "6",
+        "icon": "i-models",
+        "label": "收录模型"
+      },
+      {
+        "num": "2",
+        "icon": "i-modes",
+        "label": "模型系列"
+      },
+      {
+        "num": "1M",
+        "icon": "i-ruler",
+        "label": "最大上下文"
+      }
+    ],
+    "footer_title": "Moonshot Kimi 模型选择指南",
+    "footer_updated": "2026-12-07",
+    "footer_rules": "kimi-k3.1-pro = 当前最强旗舰 · -highspeed = 同智能 2-3× 速度 · kimi-k3 = 上一代开源旗舰 · K3 全系 1M 上下文 + 思考常开（reasoning_effort 调深度）· K2 系列 2026 年 12 月底退役 · 价格为 USD / 1M tokens",
+    "footer_sources": "数据来源：<a href=\"https://platform.kimi.ai/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Kimi 官方模型清单</a> · <a href=\"https://platform.kimi.ai/docs/pricing/chat\" target=\"_blank\" rel=\"noopener noreferrer\">推理价格</a> · <a href=\"https://platform.kimi.ai/docs/api/models-overview\" target=\"_blank\" rel=\"noopener noreferrer\">模型参数对照</a> · <a href=\"https://platform.kimi.ai/docs/pricing/batch\" target=\"_blank\" rel=\"noopener noreferrer\">Batch 价格</a>（2026-12-07 同步）"
+  },
+  "legend": "default",
+  "legend_overrides": {
+    "modalities": ["text", "image", "video"]
+  },
+  "sections": [
+    {
+      "id": "quick",
+      "kind": "quick",
+      "title": "快速选型",
+      "icon": "i-bolt",
+      "nav": "快速选型",
+      "desc": "按任务类型直达推荐模型（价格均为 USD / 1M tokens，输入/输出）",
+      "cards": [
+        {"icon": "i-chat", "task": "日常对话 / 写作", "model": "kimi-k3.1-pro"},
+        {"icon": "i-brain", "task": "最难推理 / 长程 Agent", "model": "kimi-k3.1-pro"},
+        {"icon": "i-code", "task": "专业编程 / 软件工程", "model": "kimi-k3.1-pro"},
+        {"icon": "i-eye", "task": "图像 / 视频理解", "model": "kimi-k3.1-pro"},
+        {"icon": "i-doc", "task": "超长文档处理", "model": "kimi-k3.1-pro"},
+        {"icon": "i-bolt", "task": "低延迟实时交互", "model": "kimi-k3.1-pro-highspeed"},
+        {"icon": "i-share", "task": "批量离线任务", "model": "kimi-k3"},
+        {"icon": "i-coin", "task": "成本敏感（存量用户）", "model": "kimi-k2.6"}
+      ]
+    },
+    {
+      "id": "naming",
+      "kind": "table",
+      "title": "命名规律速查",
+      "icon": "i-ruler",
+      "nav": "命名规律",
+      "desc": "掌握这些规律，看到任何 Kimi 模型名都能秒懂其定位",
+      "table_class": "rules",
+      "columns": ["命名元素", "含义", "示例"],
+      "row_types": ["raw", "plain", "mono_td"],
+      "rows": [
+        ["kimi-k3.1-pro", "K3.1 系列首款模型，当前最强旗舰（3T 级开放权重）", "kimi-k3.1-pro"],
+        ["-highspeed", "同智能水平的高速版，官方称 2-3× 速度", "kimi-k3.1-pro-highspeed, kimi-k2.7-code-highspeed"],
+        ["kimi-k3", "上一代旗舰，2.8T 参数、全球首个 3T 级开源模型", "kimi-k3"],
+        ["kimi-k2.7-code", "K2 代编程模型，thinking 与 Preserved Thinking 常开", "kimi-k2.7-code"],
+        ["kimi-k2.6", "K2 代通用模型，thinking 默认开、可关闭", "kimi-k2.6"],
+        ["moonshot-v1-{8k,32k,128k,auto}", "初代 Moonshot 系列，按上下文长度分档（已弃用）", "moonshot-v1-8k, moonshot-v1-128k"],
+        ["-vision-preview", "初代视觉理解预览版（已弃用）", "moonshot-v1-32k-vision-preview"],
+        ["-thinking / -turbo", "K2 代思考版 / 加速版（已弃用）", "kimi-k2-thinking, kimi-k2-turbo-preview"],
+        ["-preview / -latest", "预览快照 / 旧版浮动别名（已弃用）", "kimi-k2-0905-preview, kimi-latest"]
+      ]
+    },
+    {
+      "id": "k3",
+      "kind": "table",
+      "title": "K3 系列现役模型",
+      "icon": "i-spark",
+      "nav": "K3 系列",
+      "desc": "当前 API 在售的 K3 系列：全系 1,048,576 tokens 上下文、原生视觉理解（文本 / 图像 / 视频输入）、思考常开不可关，推理深度由 reasoning_effort（low / high / max，默认 max）调节；上下文缓存自动开启（默认 TTL 5m），命中按缓存输入价计费、写入按 5m / 1h 分档；kimi-k3.1-pro 与 kimi-k3 支持 Batch（标准价 60%）",
+      "columns": ["模型 ID", "定位", "价格", "模态", "推理", "速度", "上下文", "输入", "输出", "说明"],
+      "row_types": ["model_id", "tier", "price", "mods", "reasoning", "speed", "ctx", "ctx", "ctx", "mdesc"],
+      "rows": [
+        [
+          {"id": "kimi-k3.1-pro", "badges": ["NEW", "推荐"]},
+          "flagship",
+          "high",
+          ["text", "image", "video"],
+          5,
+          3,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          "128K",
+          "K3.1 系列首款、当前最强旗舰（3T 级开放权重，K3 后训练版）：输入 $2.00 / 输出 $10.00，缓存输入 $0.20，缓存写入 5m $2.00 / 1h $4.00；思考常开不可关，<span class=\"mono-dim\">reasoning_effort</span> 支持 low / high / max（默认 max）；<span class=\"mono-dim\">max_completion_tokens</span> 默认 128K、最高 1M；支持 Batch（标准价 60%）；旗舰需最低 $1 充值解锁"
+        ],
+        [
+          {"id": "kimi-k3.1-pro-highspeed", "badges": []},
+          "flagship",
+          "high",
+          ["text", "image", "video"],
+          5,
+          5,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          "128K",
+          "K3.1 Pro 高速版：同智能水平，官方称 2-3× 速度；输入 $4.00 / 输出 $20.00，缓存输入 $0.20，缓存写入 5m $4.00 / 1h $8.00；思考常开 + <span class=\"mono-dim\">reasoning_effort</span>；适合低延迟交互与实时 Agent"
+        ],
+        [
+          {"id": "kimi-k3", "badges": []},
+          "flagship",
+          "high",
+          ["text", "image", "video"],
+          4,
+          3,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          "128K",
+          "上一代旗舰，2.8T 参数、全球首个 3T 级开源模型（Kimi Delta Attention 混合线性注意力 + Attention Residuals）：输入 $3.00 / 输出 $15.00，缓存输入 $0.30，缓存写入 5m $3.00 / 1h $6.00；思考常开 + <span class=\"mono-dim\">reasoning_effort</span>；支持 Batch（标准价 60%）"
+        ]
+      ]
+    },
+    {
+      "id": "k2",
+      "kind": "table",
+      "title": "K2 系列（过渡期，2026 年 12 月底退役）",
+      "icon": "i-circle-off",
+      "nav": "K2 过渡期",
+      "desc": "K2 系列仍出现在官方价格页（存量用户可继续调用），但自 2026-10-31 起对新注册用户不可用，官方计划 2026 年 12 月底全部退役；全系 262,144 tokens 上下文、纯文本输入，迁移目标 kimi-k3.1-pro；官方 Batch 价格表另收录 kimi-k2.7-code 与 kimi-k2.6（标准价 60%，无缓存写入分档），kimi-k2.7-code-highspeed 未列入（pricing/chat 正文仍只写 K3 两款支持 Batch）",
+      "columns": ["模型 ID", "定位", "价格", "模态", "推理", "速度", "上下文", "输入", "输出", "说明"],
+      "row_types": ["model_id", "tier", "price", "mods", "reasoning", "speed", "ctx", "ctx", "ctx", "mdesc"],
+      "rows": [
+        [
+          {"id": "kimi-k2.7-code", "badges": ["弃用"]},
+          "balanced",
+          "mid",
+          ["text"],
+          4,
+          3,
+          "256K",
+          "256K",
+          {"t": "plain", "v": "—"},
+          "K2 代编程模型，thinking 与 Preserved Thinking 常开；输入 $0.95 / 输出 $4.00，缓存输入 $0.19；Batch 价 $0.57 / $2.40、缓存输入 $0.114（标准价 60%）；<span class=\"mono-dim\">tool_choice=\"required\"</span> 会报错；2026-10-31 起新用户不可用，预计 2026 年 12 月底退役"
+        ],
+        [
+          {"id": "kimi-k2.7-code-highspeed", "badges": ["弃用"]},
+          "balanced",
+          "mid",
+          ["text"],
+          4,
+          4,
+          "256K",
+          "256K",
+          {"t": "plain", "v": "—"},
+          "kimi-k2.7-code 高速版，参数约束与标准版一致；输入 $1.90 / 输出 $8.00，缓存输入 $0.38；官方 Batch 价格表未收录；2026-10-31 起新用户不可用，预计 2026 年 12 月底退役"
+        ],
+        [
+          {"id": "kimi-k2.6", "badges": ["弃用"]},
+          "balanced",
+          "mid",
+          ["text"],
+          3,
+          3,
+          "256K",
+          "256K",
+          {"t": "plain", "v": "—"},
+          "K2 代通用模型，thinking 默认开启、可通过 <span class=\"mono-dim\">thinking.type=\"disabled\"</span> 关闭；输入 $0.95 / 输出 $4.00，缓存输入 $0.16；Batch 价 $0.57 / $2.40、缓存输入 $0.10（标准价 60%）；2026-10-31 起新用户不可用，预计 2026 年 12 月底退役"
+        ]
+      ]
+    },
+    {
+      "id": "historical",
+      "kind": "table",
+      "title": "已弃用模型",
+      "icon": "i-circle-off",
+      "nav": "已弃用",
+      "desc": "官方模型清单「Deprecated Models」区已标 Deprecated 的模型；官方未公布具体退役日期与一对一替代方案，替代列统一指向当前旗舰",
+      "columns": ["模型 ID", "生命周期", "替代方案", "说明"],
+      "row_types": ["model_id", "lifecycle", "replacement", "mdesc"],
+      "rows": [
+        [
+          {"id": "kimi-k2.5", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "官方仅标 Deprecated，未公布退役日期与一对一替代方案"
+        ],
+        [
+          {"id": "moonshot-v1-8k", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "初代 Moonshot 8K 上下文版本；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "moonshot-v1-32k", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "初代 Moonshot 32K 上下文版本；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "moonshot-v1-128k", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "初代 Moonshot 128K 上下文版本；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "moonshot-v1-auto", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "初代 Moonshot 自动上下文版本；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "moonshot-v1-8k-vision-preview", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "初代视觉理解预览版（8K）；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "moonshot-v1-32k-vision-preview", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "初代视觉理解预览版（32K）；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "moonshot-v1-128k-vision-preview", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "初代视觉理解预览版（128K）；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "kimi-k2-0905-preview", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 日期快照预览版；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "kimi-k2-0711-preview", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 日期快照预览版；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "kimi-k2-turbo-preview", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 加速预览版；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "kimi-k2-thinking", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 思考版；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "kimi-k2-thinking-turbo", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 思考加速版；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "kimi-latest", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "旧版浮动别名；官方仅标 Deprecated"
+        ],
+        [
+          {"id": "kimi-thinking-preview", "badges": []},
+          "deprecated",
+          "kimi-k3.1-pro",
+          "早期思考预览版；官方仅标 Deprecated"
+        ]
+      ]
+    },
+    {
+      "id": "matrix",
+      "kind": "table",
+      "title": "场景能力矩阵",
+      "icon": "i-target",
+      "nav": "能力矩阵",
+      "desc": "按典型场景快速找到首选与备选模型",
+      "columns": ["场景", "推荐模型", "备选模型", "关键能力"],
+      "row_types": ["scene", "mono", "mono", "raw"],
+      "rows": [
+        [
+          {"icon": "i-brain", "text": "最难推理 / 长程 Agent"},
+          "kimi-k3.1-pro",
+          "kimi-k3",
+          "<span class=\"tag t-teal\">思考常开</span> <span class=\"tag t-green\">reasoning_effort</span> <span class=\"mono-dim\">默认 max</span>"
+        ],
+        [
+          {"icon": "i-code", "text": "专业编程 / 软件工程"},
+          "kimi-k3.1-pro",
+          "kimi-k3",
+          "<span class=\"tag t-teal\">长程编码</span> <span class=\"tag t-green\">1M 上下文</span> <span class=\"mono-dim\">Terminal-Bench 4.0 65.7%</span>"
+        ],
+        [
+          {"icon": "i-doc", "text": "超长文档处理", "note": "~100万 token"},
+          "kimi-k3.1-pro",
+          "kimi-k3",
+          "<span class=\"tag t-green\">1M 上下文</span> <span class=\"tag t-teal\">自动缓存</span> <span class=\"mono-dim\">缓存输入 $0.20</span>"
+        ],
+        [
+          {"icon": "i-eye", "text": "图像 / 视频理解"},
+          "kimi-k3.1-pro",
+          "kimi-k3",
+          "<span class=\"tag t-teal\">原生视觉</span> <span class=\"tag t-green\">图片 + 视频</span> <span class=\"mono-dim\">base64 / ms://</span>"
+        ],
+        [
+          {"icon": "i-bolt", "text": "低延迟实时交互"},
+          "kimi-k3.1-pro-highspeed",
+          "kimi-k3.1-pro",
+          "<span class=\"tag t-green\">2-3× 速度</span> <span class=\"mono-dim\">同智能水平</span>"
+        ],
+        [
+          {"icon": "i-share", "text": "批量离线任务"},
+          "kimi-k3",
+          "kimi-k3.1-pro",
+          "<span class=\"tag t-teal\">Batch 60%</span> <span class=\"mono-dim\">异步并发</span>"
+        ],
+        [
+          {"icon": "i-coin", "text": "成本敏感（存量用户）"},
+          "kimi-k2.6",
+          "kimi-k2.7-code",
+          "<span class=\"tag t-amber\">2026-12 退役</span> <span class=\"mono-dim\">$0.95 / $4.00</span>"
+        ]
+      ]
+    }
+  ]
+}

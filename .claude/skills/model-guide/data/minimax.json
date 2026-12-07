@@ -1,0 +1,523 @@
+{
+  "meta": {
+    "lang": "zh",
+    "lang_switch": {
+      "zh": {"href": "minimax-model-userguide.html", "label": "中"},
+      "en": {"href": "minimax-model-userguide-en.html", "label": "EN"}
+    },
+    "title": "MiniMax 模型选择指南 2026",
+    "eyebrow": "MINIMAX MODEL SELECTION GUIDE · 2026",
+    "h1": "MiniMax 模型选择指南",
+    "hero_desc": "语言 / 视频 / 图片 / 语音全模态 · M4 旗舰 1M 上下文 · H3 视频最高 2K · Speech-2.8 语音 — 数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-07 同步）· 价格列直显官方人民币单价（不套 USD 阶梯档），推理 / 速度档位为编辑性估计（官方无分级格数）",
+    "stats": [
+      {"num": "19", "icon": "i-models", "label": "收录模型"},
+      {"num": "4", "icon": "i-modes", "label": "模型系列"},
+      {"num": "1M", "icon": "i-ruler", "label": "最大上下文"}
+    ],
+    "footer_title": "MiniMax 模型选择指南",
+    "footer_updated": "2026-12-07",
+    "footer_rules": "MiniMax-M4 = 2.74T 原生多模态开源旗舰（1M 上下文）· -M3.1-Flash = 上一代 Frontier Coding（思考深度可调）· MiniMax-H3 = 2K 视频旗舰 · -Lite = 低成本批量 · speech-2.8-hd / -turbo = 语音合成 · 价格为人民币（元）官方单价 · M2.5 / M2.7 系列 2026-11-18 下线、音乐模型 2026-08-20 下线",
+    "footer_sources": "数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax 定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-07 同步）"
+  },
+  "legend": "default",
+  "legend_overrides": {
+    "modalities": ["text", "image", "audio", "video"]
+  },
+  "sections": [
+    {
+      "id": "quick",
+      "kind": "quick",
+      "title": "快速选型",
+      "icon": "i-bolt",
+      "nav": "快速选型",
+      "desc": "按任务类型直达推荐模型（价格均为人民币官方单价，单位见各表说明）",
+      "cards": [
+        {"icon": "i-chat", "task": "日常对话 / 写作", "model": "MiniMax-M3.1-Flash"},
+        {"icon": "i-brain", "task": "最难推理 / 长程编码", "model": "MiniMax-M4"},
+        {"icon": "i-code", "task": "Agent / 工具调用", "model": "MiniMax-M4"},
+        {"icon": "i-video", "task": "高品质视频生成", "model": "MiniMax-H3"},
+        {"icon": "i-coin", "task": "低成本批量视频", "model": "MiniMax-H3-Lite"},
+        {"icon": "i-image", "task": "图片生成 / 编辑", "model": "MiniMax-H3-Image"},
+        {"icon": "i-speaker", "task": "高音质语音合成", "model": "speech-2.8-hd"},
+        {"icon": "i-bolt", "task": "低成本快速语音", "model": "speech-2.8-turbo"},
+        {"icon": "i-mic", "task": "语音识别 / 字幕", "model": "Speech-to-Text"}
+      ]
+    },
+    {
+      "id": "naming",
+      "kind": "table",
+      "title": "命名规律速查",
+      "icon": "i-ruler",
+      "nav": "命名规律",
+      "desc": "MiniMax 模型 ID 混用大小写（MiniMax-M4 / speech-2.8-hd），后缀决定定位",
+      "table_class": "rules",
+      "columns": ["命名元素", "含义", "示例"],
+      "row_types": ["raw", "plain", "mono_td"],
+      "rows": [
+        ["MiniMax-M4", "2.74T 总参数原生多模态开源旗舰，1M 上下文", "MiniMax-M4"],
+        ["-M3.1-Flash", "上一代 Frontier Coding 模型，思考深度可调", "MiniMax-M3.1-Flash"],
+        ["-M3", "更早一代 Frontier Coding 模型，不支持调节思考深度", "MiniMax-M3"],
+        ["MiniMax-H3", "新一代开放通用多模态视频模型（最高 2K）", "MiniMax-H3"],
+        ["-Highspeed / -Lite / -Max", "视频模型的速度 / 成本 / 多素材参考变体", "MiniMax-H3-Highspeed, MiniMax-H3-Lite, MiniMax-H3-Max"],
+        ["-Regeneration / -Context-IR", "768P→2K 视频再生成 / 视频提示词增强", "MiniMax-H3-Regeneration, MiniMax-H3-Context-IR"],
+        ["-H3-Image / -Highspeed", "图片生成标准版 / 极速版", "MiniMax-H3-Image, MiniMax-H3-Image-Highspeed"],
+        ["speech-2.8-hd / -turbo", "语音合成 HD（音质优先）/ Turbo（速度与成本）", "speech-2.8-hd, speech-2.8-turbo"],
+        ["image-01 / -live", "上一代图片生成模型 / 画风增强版", "image-01, image-01-live"],
+        ["MiniMax-Hailuo-2.3 / -Fast / -02", "上一代视频模型（海螺系列）", "MiniMax-Hailuo-2.3, MiniMax-Hailuo-2.3-Fast, MiniMax-Hailuo-02"],
+        ["MiniMax-M2.x / music-*", "已下线的语言模型 / 已下线的音乐模型", "MiniMax-M2.7, music-3.0"]
+      ]
+    },
+    {
+      "id": "text",
+      "kind": "table",
+      "title": "语言模型",
+      "icon": "i-brain",
+      "nav": "语言模型",
+      "desc": "三款均为原生多模态、1,000,000 tokens 上下文；深度思考默认开启且不可关闭（传 thinking.type=disabled 或 effort=none 返回 400），只能通过 effort 档位调节深度；价格单位为元 / 百万 tokens（依次为输入 / 输出 / 缓存读取）",
+      "columns": ["模型 ID", "定位", "价格", "模态", "推理", "速度", "上下文", "输入", "输出", "说明"],
+      "row_types": ["model_id", "tier", "price", "mods", "reasoning", "speed", "ctx", "ctx", "ctx", "mdesc"],
+      "rows": [
+        [
+          {"id": "MiniMax-M4", "badges": ["NEW", "推荐"]},
+          "flagship",
+          {"raw": "<span class=\"mono-dim\">¥5.00 / ¥20.00 / ¥0.30</span>"},
+          ["text", "image"],
+          5,
+          3,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          {"t": "plain", "v": "—"},
+          "2.74T 总参数 / 单 Token 激活 66B 的原生多模态开源旗舰，官方称迄今最智能；<span class=\"mono-dim\">effort</span> 可取 low / medium / high / xhigh / max（默认 max）；支持 thinking 块与 interleaved thinking，OpenAI 兼容协议下思考内容走 <span class=\"mono-dim\">reasoning_content</span>；输出上限官方未公布（文档示例 max_tokens 4096）"
+        ],
+        [
+          {"id": "MiniMax-M3.1-Flash", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥1.00 / ¥4.00 / ¥0.10</span>"},
+          ["text", "image"],
+          4,
+          4,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          {"t": "plain", "v": "—"},
+          "原生多模态、1M 上下文的 Frontier Coding 模型，思考深度可调（<span class=\"mono-dim\">effort</span> 五档，默认 max）；M2.5 / M2.7 系列下线后，M Plan 与 Token Plan 请求自 2026-10-19 起统一路由至本模型（原模型名保留为兼容入口）；输出上限官方未公布"
+        ],
+        [
+          {"id": "MiniMax-M3", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥2.10 / ¥8.40 / ¥0.42</span>"},
+          ["text", "image"],
+          3,
+          3,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          {"t": "plain", "v": "—"},
+          "上一代 Frontier Coding 模型，永久五折：≤512k 输入 2.10 / 8.40 / 0.42，>512k 输入 4.20 / 16.80 / 0.84；优先服务（<span class=\"mono-dim\">service_tier=priority</span>）按标准价 1.5×（3.15 / 12.60 / 0.63 与 6.30 / 25.20 / 1.26）；不支持调节思考深度；官方 models-intro 归入历史模型折叠区，faq/models 仍列为可用"
+        ]
+      ]
+    },
+    {
+      "id": "video",
+      "kind": "table",
+      "title": "视频模型",
+      "icon": "i-video",
+      "nav": "视频模型",
+      "desc": "H3 系列按秒计费：输出视频与输入视频分别计价（同一模型同分辨率下各任务类型同价），输入图片超出免费额度后按张计费，音频输入免费；四款生成模型均支持文生 t2v / 图生 i2v / 首尾帧 fl2v / 多模态参考 ref（参考生支持图片、视频、音频）",
+      "columns": ["模型 ID", "定位", "价格", "模态", "规格", "说明"],
+      "row_types": ["model_id", "tier", "price", "mods", "plain", "mdesc"],
+      "rows": [
+        [
+          {"id": "MiniMax-H3", "badges": ["推荐"]},
+          "flagship",
+          {"raw": "<span class=\"mono-dim\">¥0.80 / ¥0.50</span>"},
+          ["text", "image", "video", "audio"],
+          "2K / 768P · 4–15s",
+          "画质优先，适合高品质视频创作；价格依次为 2K / 768P 输出视频每秒（输入视频同价）；输入图片 ¥0.20/张，每次任务前 5 张免费"
+        ],
+        [
+          {"id": "MiniMax-H3-Highspeed", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥0.40 / ¥0.26</span>"},
+          ["text", "image", "video", "audio"],
+          "768P / 480P",
+          "兼顾质量与速度，适合日常内容创作；价格依次为 768P / 480P 输出视频每秒（输入视频同价）；输入图片 ¥0.20/张（前 5 张免费）"
+        ],
+        [
+          {"id": "MiniMax-H3-Lite", "badges": []},
+          "budget",
+          {"raw": "<span class=\"mono-dim\">¥0.26 / ¥0.16</span>"},
+          ["text", "image", "video", "audio"],
+          "768P / 480P",
+          "更低的成本，适合创意尝试与批量生成；价格依次为 768P / 480P 输出视频每秒（输入视频同价）；输入图片 ¥0.13/张（前 5 张免费）"
+        ],
+        [
+          {"id": "MiniMax-H3-Max", "badges": []},
+          "flagship",
+          {"raw": "<span class=\"mono-dim\">¥0.50 / ¥0.33</span>"},
+          ["text", "image", "video", "audio"],
+          "768P / 480P · 多素材参考",
+          "H3 系列扩展模型，支持图片、视频和音频参考；价格依次为 768P / 480P 输出视频每秒；输入视频 ¥0.97 / ¥0.37 每秒；输入图片 ¥0.50/张，每次任务前 2 张免费"
+        ],
+        [
+          {"id": "MiniMax-H3-Regeneration", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥0.30 / ¥0.30 / ¥0.15</span>"},
+          ["video", "image"],
+          "768P → 2K",
+          "把 MiniMax-H3 生成的 768P 视频再生成为 2K；价格依次为输出视频每秒 / 输入视频每秒 / 输入图片每张；原任务的输入素材重新计费（图片前 5 张免费），费用在原任务之外单独收取"
+        ],
+        [
+          {"id": "MiniMax-H3-Context-IR", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥5.80 / ¥23.00</span>"},
+          ["text", "image", "video", "audio"],
+          "提示词增强 · 元/百万 tokens",
+          "深度理解多模态上下文，生成结构化、语义更丰富的视频提示词；价格依次为输入 / 输出（元/百万 tokens）"
+        ]
+      ]
+    },
+    {
+      "id": "image",
+      "kind": "table",
+      "title": "图片模型",
+      "icon": "i-image",
+      "nav": "图片模型",
+      "desc": "H3-Image 系列按 token 计费（文本输入 / 图片输入 / 图片输出三项单价不同），支持文生图与图片编辑（1–16 张参考图）、流式输出；最终交付图片宽 × 高 ≥ 1660 万像素（4K）时整次请求限时 5 折",
+      "columns": ["模型 ID", "定位", "价格", "模态", "规格", "说明"],
+      "row_types": ["model_id", "tier", "price", "mods", "plain", "mdesc"],
+      "rows": [
+        [
+          {"id": "MiniMax-H3-Image", "badges": ["推荐"]},
+          "flagship",
+          {"raw": "<span class=\"mono-dim\">¥15 / ¥10 / ¥25</span>"},
+          ["text", "image"],
+          "1K / 2K / 4K · 文生图 + 编辑",
+          "标准版；价格依次为文本输入 / 图片输入 / 图片输出（元/百万 tokens）；输出尺寸可按宽高或面积档 + 长宽比指定；单张参考：1K 文生图 ¥0.1430、2K ¥0.1531、4K ¥0.2261（5 折后）"
+        ],
+        [
+          {"id": "MiniMax-H3-Image-Highspeed", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥15 / ¥20 / ¥50</span>"},
+          ["text", "image"],
+          "1K / 2K / 4K · 高速版",
+          "极速版，参数与限制与标准版相同；价格依次为文本输入 / 图片输入 / 图片输出（元/百万 tokens）；单张参考：1K ¥0.2319、2K ¥0.2380、4K ¥0.4275（5 折后）"
+        ],
+        [
+          {"id": "H3-Image-Context-IR", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥15</span>"},
+          ["text", "image"],
+          "Prompt 增强 · 元/百万 tokens",
+          "单独调用 MiniMax-H3-Image 的 Prompt 增强，同步返回增强后的 prompt，不生成图片；输入价格 ¥15 / 百万 tokens"
+        ]
+      ]
+    },
+    {
+      "id": "speech",
+      "kind": "table",
+      "title": "语音模型",
+      "icon": "i-speaker",
+      "nav": "语音模型",
+      "desc": "语音合成按字符计费（1 汉字 = 2 字符，英文字母 / 标点 / 空格各算 1 字符），同步 T2A 与异步长文本 T2A Async 同价，异步单次最大支持 100 万字符；语音识别按小时计费",
+      "columns": ["模型 ID", "定位", "价格", "模态", "规格", "说明"],
+      "row_types": ["model_id", "tier", "price", "mods", "plain", "mdesc"],
+      "rows": [
+        [
+          {"id": "speech-2.8-hd", "badges": ["推荐"]},
+          "flagship",
+          {"raw": "<span class=\"mono-dim\">¥3.50</span>"},
+          ["text", "audio"],
+          "元/万字符 · 同步 + 异步",
+          "新一代语音 HD 模型，情绪渲染融合语气词；支持音量、语调、语速调整与混音，支持比特率、采样率与音频时长 / 大小返回参数；适用于短文本快速合成"
+        ],
+        [
+          {"id": "speech-2.8-turbo", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥2.00</span>"},
+          ["text", "audio"],
+          "元/万字符 · 同步 + 异步",
+          "新一代语音 Turbo 模型，速度更快、成本更低；接口能力与 HD 版一致"
+        ],
+        [
+          {"id": "speech-2.6-hd", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥3.50</span>"},
+          ["text", "audio"],
+          "元/万字符 · 同步 + 异步",
+          "上一代 HD，极致音质与韵律表现；官方 models-intro 归入历史模型折叠区，faq/models 仍列为可用"
+        ],
+        [
+          {"id": "speech-2.6-turbo", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥2.00</span>"},
+          ["text", "audio"],
+          "元/万字符 · 同步 + 异步",
+          "上一代 Turbo，音质优异、超低时延；官方 models-intro 归入历史模型折叠区，faq/models 仍列为可用"
+        ],
+        [
+          {"id": "speech-02-hd", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥3.50</span>"},
+          ["text", "audio"],
+          "元/万字符 · 同步 + 异步",
+          "更早一代 HD，韵律与稳定性出色，复刻相似度与音质表现突出"
+        ],
+        [
+          {"id": "speech-02-turbo", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥2.00</span>"},
+          ["text", "audio"],
+          "元/万字符 · 同步 + 异步",
+          "更早一代 Turbo，小语种能力增强"
+        ],
+        [
+          {"id": "Speech-to-Text", "badges": []},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">¥2.50</span>"},
+          ["audio", "text"],
+          "元/小时 · 流式",
+          "语音识别 ASR：音频转文本，支持流式返回、说话人分离与字幕（srt / vtt）导出，可用于会议纪要、播客 / 视频转写、内容审核、通话质检"
+        ]
+      ]
+    },
+    {
+      "id": "tools",
+      "kind": "table",
+      "title": "工具与资源包",
+      "icon": "i-grid",
+      "nav": "工具与资源包",
+      "desc": "服务端工具按次计费；音色管理按音色计费（生成 / 复刻时不收费，首次用于合成时计入）；语音资源包为预付额度，HD 与 Turbo 系列分别适用对应资源包，余量到期清零",
+      "columns": ["项目", "价格", "说明"],
+      "row_types": ["model_id", "price", "mdesc"],
+      "rows": [
+        [
+          {"id": "web_search", "badges": []},
+          {"raw": "<span class=\"mono-dim\">¥0.03</span>"},
+          "服务端工具：联网搜索，模型在服务端自动执行搜索并基于结果作答；¥0.03 / 次"
+        ],
+        [
+          {"id": "API-vlm", "badges": []},
+          {"raw": "<span class=\"mono-dim\">¥0.025</span>"},
+          "通过 M Plan MCP 插件或工具自带的视觉接口调用；¥0.025 / 次；M Plan 调用按按量价格扣减套餐额度，额度耗尽后由已购积分补充"
+        ],
+        [
+          {"id": "voice-design", "badges": []},
+          {"raw": "<span class=\"mono-dim\">¥9.90</span>"},
+          "音色设计：基于声音描述 prompt 生成音色（voice_id），可用于同步 / 异步语音合成；生成时不收费，首次合成时计入；接口内试听按 ¥2.00 / 万字符计费"
+        ],
+        [
+          {"id": "voice-cloning", "badges": []},
+          {"raw": "<span class=\"mono-dim\">¥9.90</span>"},
+          "快速复刻：基于大语言模型的音色克隆，无需超长时长高质量原音频；复刻时不收费，首次合成时计入；试听字符按所选试听模型单价计费"
+        ],
+        [
+          {"id": "speech-pack-hd", "badges": []},
+          {"raw": "<span class=\"mono-dim\">¥630 / ¥5,950 / ¥56,000</span>"},
+          "语音资源包 HD 系列三档（节省 10% / 15% / 20%），原价 ¥700 / ¥7,000 / ¥70,000；总字符数 200 万 / 2,000 万 / 2 亿；有效期 1 个月 / 3 个月 / 1 年；RPM 60 / 200 / 500，分别赠送 10 / 30 / 300 个快速克隆音色"
+        ],
+        [
+          {"id": "speech-pack-turbo", "badges": []},
+          {"raw": "<span class=\"mono-dim\">¥360 / ¥3,400 / ¥32,000</span>"},
+          "语音资源包 Turbo 系列三档（节省 10% / 15% / 20%），原价 ¥400 / ¥4,000 / ¥40,000；总字符数 200 万 / 2,000 万 / 2 亿；有效期 1 个月 / 3 个月 / 1 年；余量不继承、到期清零"
+        ]
+      ]
+    },
+    {
+      "id": "historical",
+      "kind": "table",
+      "title": "存量与已下线模型",
+      "icon": "i-circle-off",
+      "nav": "存量 / 已下线",
+      "desc": "「存量」为上一代但仍在售的模型（faq/models 列为可用、定价页给出在售价，models-intro 归入历史模型折叠区）；「已下线」为官方模型列表标注已下线的模型",
+      "columns": ["模型 ID", "生命周期", "替代方案", "说明"],
+      "row_types": ["model_id", "lifecycle", "replacement", "mdesc"],
+      "rows": [
+        [
+          {"id": "MiniMax-Hailuo-2.3", "badges": []},
+          "legacy",
+          "MiniMax-H3",
+          "上一代视频模型；文生 / 图生视频：768P 6s ¥2.00、768P 10s ¥4.00、1080P 6s ¥3.50（元/视频）"
+        ],
+        [
+          {"id": "MiniMax-Hailuo-2.3-Fast", "badges": []},
+          "legacy",
+          "MiniMax-H3-Highspeed",
+          "上一代图生视频模型；768P 6s ¥1.35、768P 10s ¥2.25、1080P 6s ¥2.31（元/视频）"
+        ],
+        [
+          {"id": "MiniMax-Hailuo-02", "badges": []},
+          "legacy",
+          "MiniMax-H3",
+          "上一代视频模型；768P 6s ¥2.00、768P 10s ¥4.00、1080P 6s ¥3.50、512P 6s ¥0.60、512P 10s ¥1.00（元/视频）"
+        ],
+        [
+          {"id": "image-01", "badges": []},
+          "legacy",
+          "MiniMax-H3-Image",
+          "上一代图片生成模型，画面表现细腻，支持文生图与图生图；¥0.025 / 张"
+        ],
+        [
+          {"id": "image-01-live", "badges": []},
+          "legacy",
+          "MiniMax-H3-Image",
+          "上一代图片生成模型，手绘、卡通等画风增强；¥0.025 / 张"
+        ],
+        [
+          {"id": "MiniMax-M2.7", "badges": []},
+          "retired",
+          "MiniMax-M3.1-Flash",
+          "M2.5 / M2.7 系列：2026-10-19 停止向新用户开放调用、2026-11-18 正式下线；M Plan 与 Token Plan 请求自 2026-10-19 起统一路由至 MiniMax-M3.1-Flash，原模型名保留为兼容入口"
+        ],
+        [
+          {"id": "MiniMax-M2.7-highspeed", "badges": []},
+          "retired",
+          "MiniMax-M3.1-Flash",
+          "同上，M2.7 高速版；2026-11-18 正式下线"
+        ],
+        [
+          {"id": "MiniMax-M2.5", "badges": []},
+          "retired",
+          "MiniMax-M3.1-Flash",
+          "同上，M2.5 系列；2026-10-19 停止向新用户开放、2026-11-18 正式下线"
+        ],
+        [
+          {"id": "MiniMax-M2.5-highspeed", "badges": []},
+          "retired",
+          "MiniMax-M3.1-Flash",
+          "同上，M2.5 高速版；2026-11-18 正式下线"
+        ],
+        [
+          {"id": "MiniMax-M2.1", "badges": []},
+          "retired",
+          "MiniMax-M4",
+          "已下线；官方未公布具体下线日期，建议迁移至 MiniMax-M4"
+        ],
+        [
+          {"id": "MiniMax-M2.1-highspeed", "badges": []},
+          "retired",
+          "MiniMax-M4",
+          "已下线；官方未公布具体下线日期，建议迁移至 MiniMax-M4"
+        ],
+        [
+          {"id": "MiniMax-M2", "badges": []},
+          "retired",
+          "MiniMax-M4",
+          "已下线；官方未公布具体下线日期，建议迁移至 MiniMax-M4"
+        ],
+        [
+          {"id": "M2-her", "badges": []},
+          "retired",
+          "MiniMax-M4",
+          "已下线；官方未公布具体下线日期，建议迁移至 MiniMax-M4"
+        ],
+        [
+          {"id": "music-3.0", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "音乐模型已于 2026-08-20 下线，不再面向新用户提供服务，历史付费用户可继续调用现有 API；下线前单价 ¥1.0 / 首"
+        ],
+        [
+          {"id": "music-2.6", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "同上，2026-08-20 下线；下线前单价 ¥1.0 / 首"
+        ],
+        [
+          {"id": "music-cover", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "同上，翻唱模型，2026-08-20 下线"
+        ],
+        [
+          {"id": "music-3.0-free", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "同上，免费版，2026-08-20 下线"
+        ],
+        [
+          {"id": "music-2.6-free", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "同上，免费版，2026-08-20 下线"
+        ],
+        [
+          {"id": "music-cover-free", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "同上，翻唱免费版，2026-08-20 下线"
+        ],
+        [
+          {"id": "Music-2.5+", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "同上，2026-08-20 下线；下线前单价 ¥1.0 / 首"
+        ],
+        [
+          {"id": "Music-2.5", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "同上，2026-08-20 下线；下线前单价 ¥1.0 / 首"
+        ],
+        [
+          {"id": "Music-2.0", "badges": []},
+          "retired",
+          "MiniMax Audio / Music 3 开源模型",
+          "同上，2026-08-20 下线；下线前单价 ¥0.25 / 首"
+        ]
+      ]
+    },
+    {
+      "id": "matrix",
+      "kind": "table",
+      "title": "场景能力矩阵",
+      "icon": "i-target",
+      "nav": "能力矩阵",
+      "desc": "按典型场景快速找到首选与备选模型",
+      "columns": ["场景", "推荐模型", "备选模型", "关键能力"],
+      "row_types": ["scene", "mono", "mono", "raw"],
+      "rows": [
+        [
+          {"icon": "i-brain", "text": "最难推理 / 长程编码"},
+          "MiniMax-M4",
+          "MiniMax-M3.1-Flash",
+          "<span class=\"tag t-teal\">思考不可关闭</span> <span class=\"tag t-green\">effort 五档</span> <span class=\"mono-dim\">1M 上下文</span>"
+        ],
+        [
+          {"icon": "i-code", "text": "Agent / 工具调用"},
+          "MiniMax-M4",
+          "MiniMax-M3.1-Flash",
+          "<span class=\"tag t-teal\">interleaved thinking</span> <span class=\"tag t-green\">工具使用</span> <span class=\"mono-dim\">Anthropic / OpenAI 兼容</span>"
+        ],
+        [
+          {"icon": "i-chat", "text": "日常对话 / 写作"},
+          "MiniMax-M3.1-Flash",
+          "MiniMax-M3",
+          "<span class=\"tag t-green\">¥1.00 / ¥4.00</span> <span class=\"mono-dim\">思考深度可调</span>"
+        ],
+        [
+          {"icon": "i-video", "text": "高品质视频生成"},
+          "MiniMax-H3",
+          "MiniMax-H3-Max",
+          "<span class=\"tag t-teal\">最高 2K</span> <span class=\"tag t-green\">4–15s</span> <span class=\"mono-dim\">t2v / i2v / fl2v / ref</span>"
+        ],
+        [
+          {"icon": "i-coin", "text": "低成本批量视频"},
+          "MiniMax-H3-Lite",
+          "MiniMax-H3-Highspeed",
+          "<span class=\"tag t-green\">¥0.16 / 秒起</span> <span class=\"mono-dim\">480P / 768P</span>"
+        ],
+        [
+          {"icon": "i-image", "text": "图片生成 / 编辑"},
+          "MiniMax-H3-Image",
+          "MiniMax-H3-Image-Highspeed",
+          "<span class=\"tag t-teal\">1–16 张参考图</span> <span class=\"tag t-green\">4K 限时 5 折</span> <span class=\"mono-dim\">流式输出</span>"
+        ],
+        [
+          {"icon": "i-speaker", "text": "语音合成"},
+          "speech-2.8-hd",
+          "speech-2.8-turbo",
+          "<span class=\"tag t-teal\">情绪渲染</span> <span class=\"tag t-green\">异步 100 万字符</span> <span class=\"mono-dim\">¥3.50 / ¥2.00 每万字符</span>"
+        ]
+      ]
+    }
+  ]
+}

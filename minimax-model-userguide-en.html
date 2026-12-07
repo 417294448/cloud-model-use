@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniMax Model Selection Guide 2026</title>
+<meta name="theme-color" content="#f5f4ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<!-- 主题在首帧前确定（与聚合页共用 localStorage 键，两边切换互通） -->
+<script>(function(){var t;try{t=localStorage.getItem('model-guide-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<style>
+  /* 本文件由 index.template.html 与 guide.template.html 共用（渲染时内联到模板的 SHARED_CSS 占位符），
+     含配色 token、基础排版、刊头、区块、表格、标签色系与图例。改这里两类页面同时生效。 */
+  /* ===================================================================
+     设计基调：纸本「模型图鉴」—— 暖白纸面 + 墨色正文 + 编辑部衬线标题。
+     色彩分层：外壳只用「墨色灰阶 + 一支强调色（--accent）」；语义色只放在标签上
+     （徽章 / 定位 / 速度 / 生命周期 / 特性），用一组同明度低彩度的矿物色区分；
+     强调色只出现在交互反馈（焦点、链接、跳转高亮）上。
+     核心诉求：首屏只保留 60px 顶栏，其余视口全部交给模型数据。
+     =================================================================== */
+  :root {
+    --topbar-h: 60px;
+    --side-w: 276px;
+    --paper: #f5f4ef;
+    --surface: #ffffff;
+    --surface-2: #faf9f5;
+    --sunken: #efede6;
+    --line: #e6e3da;
+    --line-2: #d6d2c6;
+    --ink: #15181b;
+    --ink-2: #4a5259;
+    --ink-3: #8a9097;
+    --accent: #1c6b78;
+    --accent-ink: #165863;
+    --accent-soft: rgba(28,107,120,.08);
+    --accent-soft-2: rgba(28,107,120,.14);
+    --accent-line: rgba(28,107,120,.34);
+    --red: #b4483c;
+    --red-line: rgba(180,72,60,.38);
+    /* 标签矿物色（文字 / 浅底 / 描边），彩度一致、仅色相不同 */
+    --moss-fg: #3f6b2e;   --moss-bg: #e9f0e0;   --moss-bd: #cbdcb9;
+    --teal-fg: #17656f;   --teal-bg: #e2eff0;   --teal-bd: #bcdadc;
+    --ochre-fg: #8a5b10;  --ochre-bg: #f5ebd6;  --ochre-bd: #e5cf9f;
+    --clay-fg: #9a4b23;   --clay-bg: #f6e6dc;   --clay-bd: #e9c7b2;
+    --rust-fg: #a3362c;   --rust-bg: #f7e1dd;   --rust-bd: #eab9b2;
+    --indigo-fg: #4a4891; --indigo-bg: #e8e7f5; --indigo-bd: #cac8e8;
+    --slate-fg: #4d5964;  --slate-bg: #eaedf0;  --slate-bd: #d0d6dc;
+    --shadow-sm: 0 1px 0 rgba(40,32,10,.03), 0 1px 2px rgba(40,32,10,.04);
+    --shadow: 0 1px 0 rgba(40,32,10,.03), 0 10px 30px -14px rgba(40,32,10,.22);
+    --shadow-lg: 0 24px 60px -18px rgba(25,20,5,.35), 0 2px 6px rgba(25,20,5,.06);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --font-serif: 'Instrument Serif', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+    --font-sans: 'Instrument Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    --ease: cubic-bezier(.2,.7,.2,1);
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --paper: #0f1214;
+    --surface: #161a1d;
+    --surface-2: #1a1f22;
+    --sunken: #121618;
+    --line: #252b30;
+    --line-2: #323a40;
+    --ink: #e9ebec;
+    --ink-2: #a9b0b6;
+    --ink-3: #6f777e;
+    --accent: #79bcc7;
+    --accent-ink: #9bd0d8;
+    --accent-soft: rgba(121,188,199,.10);
+    --accent-soft-2: rgba(121,188,199,.18);
+    --accent-line: rgba(121,188,199,.36);
+    --red: #e0796d;
+    --red-line: rgba(224,121,109,.4);
+    --moss-fg: #a9cf8f;   --moss-bg: rgba(169,207,143,.10); --moss-bd: rgba(169,207,143,.26);
+    --teal-fg: #8ccdd3;   --teal-bg: rgba(140,205,211,.10); --teal-bd: rgba(140,205,211,.26);
+    --ochre-fg: #e2bd76;  --ochre-bg: rgba(226,189,118,.10); --ochre-bd: rgba(226,189,118,.28);
+    --clay-fg: #e6a17c;   --clay-bg: rgba(230,161,124,.10); --clay-bd: rgba(230,161,124,.28);
+    --rust-fg: #ee8f84;   --rust-bg: rgba(238,143,132,.11); --rust-bd: rgba(238,143,132,.30);
+    --indigo-fg: #b2b0ef; --indigo-bg: rgba(178,176,239,.11); --indigo-bd: rgba(178,176,239,.28);
+    --slate-fg: #b3bcc5;  --slate-bg: rgba(179,188,197,.09); --slate-bd: rgba(179,188,197,.24);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+    --shadow: 0 12px 32px -16px rgba(0,0,0,.7);
+    --shadow-lg: 0 30px 70px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.04);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-padding-top: calc(var(--topbar-h) + 20px); -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .3s, color .3s;
+  }
+  body::before {           /* 纸面颗粒：极淡噪点，给大面积底色一点材质 */
+    content: '';
+    position: fixed; inset: 0;
+    background-image: var(--grain);
+    pointer-events: none;
+    z-index: 0;
+    opacity: .9;
+  }
+  [data-theme="dark"] body::before { opacity: .35; }
+  ::selection { background: var(--accent-soft-2); color: var(--ink); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 8px; border: 2px solid var(--paper); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .ic { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex-shrink: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; flex-shrink: 0; }
+  .brand-mark { width: 30px; height: 30px; flex-shrink: 0; color: var(--ink); }
+  .brand-mark .fill { fill: var(--ink); }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+  .brand h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 21px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  html[lang="zh-CN"] .brand h1 { font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: inline-grid; place-items: center;
+    color: var(--ink-2); font-size: 17px;
+    transition: background .15s, color .15s;
+    text-decoration: none;
+  }
+  .icon-btn:hover { background: var(--sunken); color: var(--ink); }
+  .theme-btn .i-sun { display: none; }
+  [data-theme="dark"] .theme-btn .i-sun { display: inline-block; }
+  [data-theme="dark"] .theme-btn .i-moon { display: none; }
+
+  .mast {
+    position: relative;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center;
+    padding: 22px 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    isolation: isolate;
+    animation: rise .55s var(--ease) both;
+  }
+  .mast::before {           /* 点阵网格，右侧淡出 */
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+    background-size: 16px 16px;
+    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 100%);
+    mask-image: linear-gradient(100deg, transparent 35%, #000 100%);
+    opacity: .6;
+  }
+  .mast-water {             /* 巨型品牌水印 */
+    position: absolute; z-index: -1;
+    right: -40px; top: 50%; width: 260px; height: 260px;
+    transform: translateY(-50%) rotate(-8deg);
+    color: var(--ink); opacity: .045;
+  }
+  .mast-mark {
+    width: 64px; height: 64px; border-radius: 18px;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--paper);
+    font-size: 30px;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,.45);
+  }
+  .mast-eyebrow {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 4px;
+  }
+  .mast-title {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: 36px; line-height: 1.05; letter-spacing: -0.02em;
+  }
+  html[lang="zh-CN"] .mast-title { font-size: 28px; font-weight: 600; letter-spacing: .01em; }
+  .mast-desc { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; max-width: 860px; }
+  .mast-desc a { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+  .mast-desc a:hover { text-decoration-color: currentColor; }
+  .mast-stats { display: flex; gap: 0; align-self: stretch; }
+  .mast-stat { display: flex; flex-direction: column; justify-content: center; padding: 0 20px; border-left: 1px solid var(--line); min-width: 96px; }
+  .mast-stat b { font-family: var(--font-mono); font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .mast-stat span { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-3); margin-top: 4px; white-space: nowrap; }
+  .mast-stat span .ic { font-size: 12px; }
+
+  .mast-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 2px 0; }
+  .sync { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); margin-right: auto; }
+  .sync::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft-2); }
+  .sync b { font-family: var(--font-mono); font-weight: 500; color: var(--ink-2); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 32px; padding: 0 13px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface);
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+    text-decoration: none;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .chip:hover { border-color: var(--line-2); color: var(--ink); }
+  .chip[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip .ic { font-size: 14px; }
+  .chip .chev { font-size: 11px; transition: transform .25s var(--ease); }
+  .chip[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  .legend-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+  .legend-wrap.open { grid-template-rows: 1fr; }
+  .legend-wrap > div { overflow: hidden; }
+  .legend {
+    margin-top: 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 20px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 30px;
+  }
+  .legend-group { display: flex; align-items: flex-start; gap: 14px; }
+  .legend-group.wide { grid-column: 1 / -1; }
+  .legend-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); min-width: 74px; padding-top: 4px; flex-shrink: 0; }
+  html[lang="zh-CN"] .legend-title { letter-spacing: .04em; font-family: var(--font-sans); font-size: 11px; }
+  .legend-items { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .legend-note { font-size: 11px; color: var(--ink-3); margin-left: 4px; }
+  .legend-range { font-family: var(--font-mono); font-size: 10.5px; opacity: .75; margin-left: 2px; }
+
+  /* ================= 区块 ================= */
+  .sec { padding-top: 40px; animation: rise .55s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms + 60ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .sec-ic {
+    width: 32px; height: 32px; border-radius: 10px;
+    display: grid; place-items: center;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: 16px; flex-shrink: 0;
+  }
+  .sec-title { font-family: var(--font-serif); font-weight: 400; font-size: 27px; line-height: 1.15; letter-spacing: -0.01em; }
+  html[lang="zh-CN"] .sec-title { font-size: 21px; font-weight: 600; letter-spacing: .01em; }
+  .sec-n {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    color: var(--ink-3); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px;
+    background: var(--surface);
+  }
+  .sec-head::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .sec-desc { color: var(--ink-2); font-size: 13px; line-height: 1.7; margin: 0 0 16px 44px; max-width: 980px; }
+  .sec-desc .mono { font-family: var(--font-mono); font-size: .94em; color: var(--ink); }
+  .sec-desc a { color: var(--accent-ink); }
+  .sec-retired .sec-ic { color: var(--red); border-color: var(--red-line); }
+
+  /* ================= 表格 ================= */
+  /* 横向可滚动时右缘出现柔和阴影（背景 local/scroll 叠加技巧，滚到底自动消失） */
+  .table-panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    background:
+      linear-gradient(270deg, var(--surface) 40%, transparent) 100% 0 / 48px 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, rgba(30,24,8,.16), transparent) 100% 0 / 16px 100% no-repeat scroll,
+      var(--surface);
+  }
+  [data-theme="dark"] .table-panel {
+    background:
+      linear-gradient(270deg, var(--surface) 40%, transparent) 100% 0 / 48px 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.6), transparent) 100% 0 / 16px 100% no-repeat scroll,
+      var(--surface);
+  }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { padding-left: 16px; }
+  th {
+    position: relative;
+    background: var(--surface-2);
+    font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--line-2);
+  }
+  html[lang="zh-CN"] th { font-size: 11.5px; letter-spacing: .04em; }
+  tbody tr:last-child td { border-bottom: 0; }
+  /* 首列（模型 ID）横向滚动时吸附在左侧 */
+  td:first-child, th:first-child { position: sticky; left: 0; z-index: 1; }
+  td:first-child { background: var(--surface); }
+  th:first-child { background: var(--surface-2); }
+  td { transition: background .12s; }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 var(--ink); }
+  tbody tr.hit td { animation: hit 2.6s var(--ease); }
+  tbody tr.hit td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  @keyframes hit { 0%, 35% { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); } 100% { background: var(--surface); } }
+
+  .model-id { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .model-id.link { cursor: pointer; color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+  .model-id.link:hover { text-decoration-color: currentColor; }
+  .ctx { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .ctx.hi { color: var(--ink); font-weight: 700; }
+  .num { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .mono, .mono-dim, td.mono-dim { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+  .mods { display: flex; gap: 4px; }
+  td.mdesc { white-space: normal; min-width: 240px; color: var(--ink-2); font-size: 12.5px; line-height: 1.6; }
+  td.plain { color: var(--ink-2); font-size: 12.5px; }
+  .rules td:first-child { font-family: var(--font-mono); font-size: 12px; color: var(--ink); font-weight: 600; }
+  /* 弃用表只让「生命周期」一列带红，ID 与重复的 DEPRECATED 徽章收敛 */
+  .deprecated .model-id { color: var(--ink-2); }
+  .deprecated .b-dep { display: none; }
+  .deprecated tbody tr td { opacity: .86; }
+  .arrow-sep { color: var(--ink-3); margin-right: 5px; }
+
+  /* ================= 标签色系 =================
+     外壳保持墨色灰阶；标签是唯一承载语义色的地方。7 个低饱和「矿物色」同明度、同彩度，
+     色相拉开便于一眼区分，又不会互相抢眼：
+       苔绿 moss = 推荐 / 快速 / 经济    青 teal = NEW / 均衡     赭 ochre = 旗舰 / PRO
+       陶土 clay = 较慢 / 旧版           红 rust = 弃用 / 退役     靛 indigo = 开源
+       石板 slate = 预览 / 中性
+     有序档位（价格格数、推理点数）本身已有长度编码，保持墨色，避免整列同色的无效着色。 */
+  .tag {
+    --fg: var(--ink-2); --bg: var(--surface-2); --bd: var(--line);
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 22px; padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 11.5px; font-weight: 500;
+    white-space: nowrap;
+  }
+  .tag .ic { font-size: 12px; }
+  .t-green  { --fg: var(--moss-fg);  --bg: var(--moss-bg);  --bd: var(--moss-bd); }
+  .t-teal   { --fg: var(--teal-fg);  --bg: var(--teal-bg);  --bd: var(--teal-bd); }
+  .t-amber  { --fg: var(--ochre-fg); --bg: var(--ochre-bg); --bd: var(--ochre-bd); }
+  .t-orange { --fg: var(--clay-fg);  --bg: var(--clay-bg);  --bd: var(--clay-bd); }
+  .t-red    { --fg: var(--rust-fg);  --bg: var(--rust-bg);  --bd: var(--rust-bd); }
+  /* 速度：两端着色（快=苔绿、慢=陶土/红），「标准」保持中性 */
+  .tag:has(> .ic):not(:has(.dots)).t-teal { --fg: var(--moss-fg); --bg: var(--moss-bg); --bd: var(--moss-bd); }
+  .tag:has(> .ic):not(:has(.dots)).t-amber { --fg: var(--clay-fg); --bg: var(--clay-bg); --bd: var(--clay-bd); }
+  .tag:has(> .ic):not(:has(.dots)).t-green { font-weight: 600; }
+  /* 推理（点阵）与价格（格数）：去框保持墨色，等级看长度 */
+  .tag:has(.dots), .tag:has(> .bars) { --bg: transparent; --bd: transparent; --fg: var(--ink-2); }
+  .tag:has(> .bars) { --fg: var(--ink); }
+  td .tag:has(.dots), td .tag:has(> .bars) { padding: 0; height: auto; }
+  .legend .tag:has(.dots), .legend .tag:has(> .bars) { --bd: var(--line); }
+  /* 模态：纯图标，弱化 */
+  .tag.mod-ico { --bg: transparent; --bd: transparent; --fg: var(--ink-3); }
+  td .tag.mod-ico { padding: 0; height: auto; }
+  td .mods { gap: 9px; }
+  .legend .tag.mod-ico { --bd: var(--line); --fg: var(--ink-2); padding: 0 9px; }
+  .tag .ps { font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.06em; }
+  .tag.mod-ico, .tag.price-ico { padding: 0 7px; cursor: help; }
+  .tag.mod-ico .ic { font-size: 13px; vertical-align: -0.18em; }
+
+  /* 定位：色 + 形双重编码（旗舰 赭·实心 ● / 均衡 青·半实心 ◐ / 经济 苔绿·空心 ○），做成浅底小胶囊 */
+  .tier-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 22px; padding: 0 9px 0 8px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 600; white-space: nowrap;
+    color: var(--fg); background: var(--bg);
+  }
+  .tier-tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid currentColor; }
+  .tier-tag.t-flag { --fg: var(--ochre-fg); --bg: var(--ochre-bg); }
+  .tier-tag.t-flag::before { background: currentColor; }
+  .tier-tag.t-bal { --fg: var(--teal-fg); --bg: var(--teal-bg); }
+  .tier-tag.t-bal::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+  .tier-tag.t-bud { --fg: var(--moss-fg); --bg: var(--moss-bg); }
+  .tier-tag.t-bud::before { background: transparent; }
+
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .bars i { width: 3px; border-radius: 1px; background: var(--line-2); }
+  .bars i.on { background: currentColor; }
+  .bars i:nth-child(1) { height: 4px; } .bars i:nth-child(2) { height: 6px; } .bars i:nth-child(3) { height: 8px; }
+  .bars i:nth-child(4) { height: 10px; } .bars i:nth-child(5) { height: 12px; } .bars i:nth-child(6) { height: 14px; }
+  .dots { display: inline-flex; gap: 3px; align-items: center; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--line-2); }
+  .dots i.on { background: currentColor; }
+
+  /* 徽章：浅底 + 同色描边 + 深色字，6 种语义各占一个色相 */
+  .badge {
+    --fg: var(--slate-fg); --bg: var(--slate-bg); --bd: var(--slate-bd);
+    display: inline-block;
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 1px;
+    color: var(--fg); background: var(--bg); border: 1px solid var(--bd);
+  }
+  .b-new  { --fg: var(--teal-fg);   --bg: var(--teal-bg);   --bd: var(--teal-bd); }
+  .b-rec  { --fg: var(--moss-fg);   --bg: var(--moss-bg);   --bd: var(--moss-bd); }
+  .b-pro  { --fg: var(--ochre-fg);  --bg: var(--ochre-bg);  --bd: var(--ochre-bd); }
+  .b-prev { --fg: var(--slate-fg);  --bg: var(--slate-bg);  --bd: var(--slate-bd); }
+  .b-oss  { --fg: var(--indigo-fg); --bg: var(--indigo-bg); --bd: var(--indigo-bd); }
+  .b-dep  { --fg: var(--rust-fg);   --bg: var(--rust-bg);   --bd: var(--rust-bd); }
+  .flow { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); font-size: 12.5px; }
+  .flow .ic { font-size: 13px; color: var(--ink-3); }
+  .flow .arr { font-size: 10px; color: var(--ink-3); }
+  .flow .fl { margin-left: 4px; }
+  .scene { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+  .scene .ic { color: var(--ink-2); font-size: 15px; }
+  .scene-note { color: var(--ink-3); font-size: 11px; font-weight: 400; }
+
+  /* ================= 页脚 ================= */
+  .foot { margin-top: 56px; padding: 22px 0 0; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12px; line-height: 1.9; display: grid; gap: 6px; }
+  .foot .rules-line { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); }
+  .foot a { color: var(--accent-ink); text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  .to-top {
+    position: fixed; right: 22px; bottom: 22px; z-index: 40;
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--paper);
+    box-shadow: var(--shadow);
+    font-size: 16px;
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .25s, transform .25s var(--ease);
+  }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  /* 独立页的区块标题图标是裸 svg（无 .sec-ic 包裹），给同样的描边方框 */
+  .sec-head > svg.ic { box-sizing: content-box; width: 16px; height: 16px; padding: 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink-2); }
+  /* 独立页刊头沿用 hero-* 类名（extract_guide_data.py 依赖），与聚合页 mast-* 同款 */
+  .mast .hero-eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+  .mast h1 { font-family: var(--font-serif); font-weight: 400; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; }
+  html[lang="zh-CN"] .mast h1 { font-size: 28px; font-weight: 600; letter-spacing: .01em; }
+  .hero-desc { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; max-width: 860px; }
+  .hero-desc a { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+
+  /* ================= 独立页专用：顶栏 + 单列版面 ================= */
+  :root { --topbar-h: 58px; }
+  .gbar {
+    position: sticky; top: 0; z-index: 60;
+    height: var(--topbar-h);
+    display: flex; align-items: center; gap: 18px;
+    padding: 0 20px;
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand-name { font-family: var(--font-serif); font-size: 19px; letter-spacing: -0.01em; white-space: nowrap; }
+  html[lang="zh-CN"] .brand-name { font-size: 15.5px; font-weight: 600; letter-spacing: .02em; }
+  /* 锚点导航：胶囊式，当前区块墨色描边（JS 滚动跟随 .active；无 JS 时 :has(:target) 兜底） */
+  .nav { flex: 1; min-width: 0; }
+  .nav-inner { position: relative; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent); padding: 0 24px 0 8px; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav a {
+    padding: 6px 11px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 600; color: var(--ink-3);
+    text-decoration: none; white-space: nowrap;
+    transition: color .15s, background .15s;
+  }
+  .nav a:hover { color: var(--ink); background: var(--sunken); }
+  .nav a.active { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+  body:has(#quick:target) .nav a[href="#quick"],
+  body:has(#naming:target) .nav a[href="#naming"],
+  body:has(#text:target) .nav a[href="#text"],
+  body:has(#video:target) .nav a[href="#video"],
+  body:has(#image:target) .nav a[href="#image"],
+  body:has(#speech:target) .nav a[href="#speech"],
+  body:has(#tools:target) .nav a[href="#tools"],
+  body:has(#historical:target) .nav a[href="#historical"],
+  body:has(#matrix:target) .nav a[href="#matrix"] {
+    color: var(--ink);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+  }
+  .tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .full-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 34px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: none;
+    transition: border-color .15s, color .15s;
+  }
+  .full-link:hover { border-color: var(--line-2); color: var(--ink); }
+  .full-link .ic { font-size: 14px; }
+  .lang-switch { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .lang-opt {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; line-height: 1;
+    padding: 6px 9px; border-radius: 7px; color: var(--ink-3); text-decoration: none;
+    transition: background .15s, color .15s;
+  }
+  a.lang-opt:hover { color: var(--ink); }
+  .lang-opt.on { background: var(--ink); color: var(--paper); pointer-events: none; }
+
+  .page { position: relative; max-width: 1440px; margin: 0 auto; padding: 26px 40px 60px; }
+  /* 刊头统计：render_guide 输出 .stat-strip/.stat 结构，样式对齐聚合页 .mast-stats */
+  .stat-strip { display: flex; align-self: stretch; }
+  .stat { display: flex; flex-direction: column; justify-content: center; padding: 0 20px; border-left: 1px solid var(--line); min-width: 96px; }
+  .stat-num { font-family: var(--font-mono); font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat-label { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-3); margin-top: 4px; white-space: nowrap; }
+  .stat-label .ic { font-size: 12px; }
+  .stat-divider { display: none; }
+  #legend { padding-top: 14px; }
+
+  /* 快速选型（独立页为静态卡片：图标 + 任务 + 推荐模型） */
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .quick-card {
+    display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; row-gap: 3px; align-items: center;
+    padding: 13px 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color .2s, box-shadow .25s, transform .25s var(--ease);
+  }
+  .quick-card:hover { border-color: var(--line-2); box-shadow: var(--shadow); transform: translateY(-2px); }
+  /* .quick-task 拆成网格项：图标跨两行居左，任务名与推荐模型上下排列（标题换行也不重叠） */
+  .quick-task { display: contents; font-weight: 600; font-size: 13px; line-height: 1.35; }
+  .quick-task .ic { grid-row: 1 / 3; box-sizing: content-box; width: 16px; height: 16px; padding: 9px; border-radius: 10px; background: var(--sunken); color: var(--ink-2); transition: background .2s, color .2s; }
+  .quick-card:hover .quick-task .ic { background: var(--ink); color: var(--paper); }
+  .quick-model { grid-column: 2; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12px; line-height: 1.9; display: grid; gap: 4px; }
+  .footer b { color: var(--ink-2); }
+  .footer .rules { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); }
+  .footer a { color: var(--accent-ink); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 1240px) {
+    .mast { grid-template-columns: auto 1fr; }
+    .stat-strip { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 14px; }
+    .stat:first-child { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 900px) {
+    :root { --topbar-h: 102px; }
+    .gbar { flex-wrap: wrap; height: auto; min-height: var(--topbar-h); padding: 10px 14px 6px; row-gap: 6px; gap: 10px; }
+    .brand { flex: 1; }
+    .nav { order: 3; flex-basis: 100%; }
+    .full-link span { display: none; }
+    .page { padding: 18px 18px 50px; }
+  }
+  @media (max-width: 640px) {
+    .mast { grid-template-columns: 1fr; padding: 18px; gap: 14px; }
+    .mast-mark { width: 48px; height: 48px; border-radius: 14px; font-size: 22px; }
+    .mast h1 { font-size: 28px; }
+    .stat { padding: 0 14px; min-width: 0; flex: 1; }
+    .stat-num { font-size: 20px; }
+    .sec-desc { margin-left: 0; }
+    .legend { grid-template-columns: 1fr; }
+    th, td { padding: 8px 10px; }
+    .brand-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG 图标库（与 index.html 同一套线性图标语言；render_index.py 从这里抽取供聚合页复用） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-models" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 20 7.4v9.2l-8 4.2-8-4.2V7.4z"/><path d="M12 12.2 20 7.4M12 12.2 4 7.4M12 12.2v8.6"/></g></symbol>
+    <symbol id="i-modes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12S6.1 5.8 12 5.8 21.4 12 21.4 12 17.9 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5a2.5 2.5 0 0 0-2.5 2.5v.4A3 3 0 0 0 4.5 10v.3a3 3 0 0 0-1 2.2c0 1 .5 1.9 1.3 2.4A3 3 0 0 0 7 19.5a2.5 2.5 0 0 0 5 0V6a2.5 2.5 0 0 0-2.5-1.5z"/><path d="M14.5 4.5A2.5 2.5 0 0 1 17 7v.4a3 3 0 0 1 2.5 2.6v.3a3 3 0 0 1 1 2.2c0 1-.5 1.9-1.3 2.4a3 3 0 0 1-2.2 4.6 2.5 2.5 0 0 1-5 0"/><path d="M12 5v14"/></g></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5V4.8h15v1.7"/><path d="M12 4.8v14.4"/><path d="M9 19.2h6"/></g></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4.8 17.5 4.2-4.2a1.5 1.5 0 0 1 2.1 0l5.4 5.4"/><path d="m14.5 15 1.7-1.7a1.5 1.5 0 0 1 2.1 0l2.2 2.2"/></g></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 10v4M9 7.5v9M13 4.5v15M17 8.5v7M21 11v2"/></g></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12.5" height="12" rx="2"/><path d="m15.5 10.5 5-3v9l-5-3z"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4"/></g></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M9 21h6"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8L18.5 8v12.5h-12.5z"/><path d="M13.5 3.5V8.5h5"/><path d="M9 13h6M9 16.5h6"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5 13.8 10.2 20.5 12 13.8 13.8 12 20.5 10.2 13.8 3.5 12 10.2 10.2z"/></g></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4.5v-14l-5 4.5z"/><path d="M15.5 9a4.3 4.3 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 4.5 5 5L10 19l-5-5z"/><path d="M5 14c-1.5 2.5-1.5 4.5-1.5 5.5.8 0 2.8 0 5-1"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 3 5 13.5h5L10.5 21l8-10.5h-5z"/></g></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12.5" rx="1.5"/><path d="M9 20.5h6M12 17v3.5"/></g></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15.2 9.2c-.5-1-1.7-1.6-3.2-1.6-1.8 0-3.1.9-3.1 2.4 0 3.2 6.5 1.6 6.5 4.6 0 1.5-1.4 2.5-3.4 2.5-1.6 0-2.9-.7-3.4-1.8"/></g></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="19" height="6.5" rx="1.5"/><path d="M7 9v3M11 9v2M15 9v3M19 9v2" transform="translate(-1 0)"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></g></symbol>
+    <symbol id="i-circle-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></g></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></g></symbol>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <symbol id="i-brand" viewBox="0 0 24 24"><path fill="currentColor" d="M11.43 3.92a.86.86 0 1 0-1.718 0v14.236a1.999 1.999 0 0 1-3.997 0V9.022a.86.86 0 1 0-1.718 0v3.87a1.999 1.999 0 0 1-3.997 0V11.49a.57.57 0 0 1 1.139 0v1.404a.86.86 0 0 0 1.719 0V9.022a1.999 1.999 0 0 1 3.997 0v9.134a.86.86 0 0 0 1.719 0V3.92a1.998 1.998 0 1 1 3.996 0v11.788a.57.57 0 1 1-1.139 0zm10.572 3.105a2 2 0 0 0-1.999 1.997v7.63a.86.86 0 0 1-1.718 0V3.923a1.999 1.999 0 0 0-3.997 0v16.16a.86.86 0 0 1-1.719 0V18.08a.57.57 0 1 0-1.138 0v2a1.998 1.998 0 0 0 3.996 0V3.92a.86.86 0 0 1 1.719 0v12.73a1.999 1.999 0 0 0 3.996 0V9.023a.86.86 0 1 1 1.72 0v6.686a.57.57 0 0 0 1.138 0V9.022a2 2 0 0 0-1.998-1.997"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-atlas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15M13 9h4M13 12.5h4M13 16h2.5"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ===== 顶栏：站点标识 / 锚点导航 / 完整指南 · 主题 · 语言 ===== -->
+<header class="gbar">
+  <a class="brand" href="index.html?lang=en#/minimax" title="Full guide">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <rect class="fill" x="8.5" y="8.5" width="13" height="13" rx="3"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">LLM Selection Guide</span>
+      <span class="brand-sub">MiniMax</span>
+    </span>
+  </a>
+  <nav class="nav">
+    <div class="nav-inner"><a href="#quick">Quick Picks</a><a href="#naming">Naming</a><a href="#text">Language Models</a><a href="#video">Video Models</a><a href="#image">Image Models</a><a href="#speech">Speech Models</a><a href="#tools">Tools & Resource Packs</a><a href="#historical">Legacy / Retired</a><a href="#matrix">Capability Matrix</a></div>
+  </nav>
+  <div class="tools">
+    <a class="full-link" href="index.html?lang=en#/minimax"><svg class="ic"><use href="#i-atlas"/></svg><span>Full guide</span></a>
+    <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Toggle theme" title="Toggle theme"><svg class="ic i-moon"><use href="#i-moon"/></svg><svg class="ic i-sun"><use href="#i-sun"/></svg></button>
+    <div class="lang-switch" role="group" aria-label="language"><a class="lang-opt" href="minimax-model-userguide.html" data-lang-href="minimax-model-userguide.html">中</a><span class="lang-opt on" aria-current="true">EN</span></div>
+  </div>
+</header>
+
+<main class="page">
+<!-- ===== 刊头 ===== -->
+<section class="mast">
+  <svg class="mast-water" aria-hidden="true"><use href="#i-brand"/></svg>
+  <div class="mast-mark"><svg class="ic"><use href="#i-brand"/></svg></div>
+  <div class="mast-main">
+    <div class="hero-eyebrow">MINIMAX MODEL SELECTION GUIDE · 2026</div>
+    <h1>MiniMax Model Selection Guide</h1>
+    <p class="hero-desc">Language / video / image / speech — full multimodal lineup · M4 flagship with 1M context · H3 video up to 2K · Speech-2.8 voice — Sources: <a href="https://platform.minimax.cn/docs/pricing/overview" target="_blank" rel="noopener noreferrer">pricing overview</a> · <a href="https://platform.minimax.cn/docs/faq/models" target="_blank" rel="noopener noreferrer">model list</a> · <a href="https://platform.minimax.cn/docs/guides/models-intro" target="_blank" rel="noopener noreferrer">models intro</a> · <a href="https://platform.minimax.cn/docs/guides/text-generation" target="_blank" rel="noopener noreferrer">text generation guide</a> (synced 2026-12-07) · The price column shows official CNY prices verbatim (no USD tier ladder); reasoning / speed tiers are editorial estimates (no official grids)</p>
+  </div>
+  <div class="stat-strip"><div class="stat"><span class="stat-num">19</span><span class="stat-label"><svg class="ic"><use href="#i-models"/></svg><span>Models</span></span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label"><svg class="ic"><use href="#i-modes"/></svg><span>Model families</span></span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">1M</span><span class="stat-label"><svg class="ic"><use href="#i-ruler"/></svg><span>Max context</span></span></div></div>
+</section>
+
+<!-- ===== 图例 ===== -->
+<section class="sec" id="legend">
+<div class="legend"><div class="legend-group"><div class="legend-title">Tier</div><div class="legend-items"><span class="tier-tag t-flag">Flagship</span><span class="tier-tag t-bal">Balanced</span><span class="tier-tag t-bud">Budget</span></div></div><div class="legend-group"><div class="legend-title">Speed</div><div class="legend-items"><span class="tag t-green"><svg class="ic"><use href="#i-bolt"/></svg>Fastest</span><span class="tag t-teal"><svg class="ic"><use href="#i-bolt"/></svg>Fast</span><span class="tag"><svg class="ic"><use href="#i-bolt"/></svg>Standard</span><span class="tag t-amber"><svg class="ic"><use href="#i-bolt"/></svg>Slow</span><span class="tag t-red"><svg class="ic"><use href="#i-bolt"/></svg>Slowest</span></div></div><div class="legend-group"><div class="legend-title">Modality</div><div class="legend-items"><span class="tag"><svg class="ic"><use href="#i-text"/></svg>Text</span><span class="tag"><svg class="ic"><use href="#i-image"/></svg>Image</span><span class="tag"><svg class="ic"><use href="#i-audio"/></svg>Audio</span><span class="tag"><svg class="ic"><use href="#i-video"/></svg>Video</span></div></div><div class="legend-group"><div class="legend-title">Reasoning</div><div class="legend-items"><span class="tag t-teal"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Best</span><span class="tag t-teal"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Deep</span><span class="tag t-teal"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Standard</span><span class="tag t-teal"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>Basic</span><span class="tag"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span>Fast</span></div></div><div class="legend-group wide"><div class="legend-title">Price</div><div class="legend-items"><span class="tag t-red"><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Premium<span class="legend-range">$100+ / $500+</span></span><span class="tag t-orange"><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Expensive<span class="legend-range">$10-100 / $50-500</span></span><span class="tag t-amber"><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Costly<span class="legend-range">$2-10 / $8-50</span></span><span class="tag"><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>Moderate<span class="legend-range">$0.5-2 / $2-8</span></span><span class="tag t-green"><span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>Affordable<span class="legend-range">$0.1-0.5 / $0.4-2</span></span><span class="tag t-teal"><span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>Cheapest<span class="legend-range">&lt;$0.1 / &lt;$0.4</span></span><span class="legend-note">Unit: USD / 1M tokens (input / output)</span></div></div></div>
+</section>
+
+<!-- ===== Quick Picks ===== -->
+<section class="sec" id="quick">
+<div class="sec-head"><svg class="ic"><use href="#i-bolt"/></svg><h2 class="sec-title">Quick Picks</h2></div>
+<p class="sec-desc">Direct recommendation by task type (prices are official CNY prices; units are noted in each table)</p>
+<div class="quick-grid"><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-chat"/></svg>Chat / Writing</span><span class="quick-model">MiniMax-M3.1-Flash</span></div><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-brain"/></svg>Hardest reasoning / long-horizon coding</span><span class="quick-model">MiniMax-M4</span></div><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-code"/></svg>Agent / tool calling</span><span class="quick-model">MiniMax-M4</span></div><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-video"/></svg>High-quality video generation</span><span class="quick-model">MiniMax-H3</span></div><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-coin"/></svg>Low-cost batch video</span><span class="quick-model">MiniMax-H3-Lite</span></div><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-image"/></svg>Image generation / editing</span><span class="quick-model">MiniMax-H3-Image</span></div><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-speaker"/></svg>High-fidelity speech synthesis</span><span class="quick-model">speech-2.8-hd</span></div><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-bolt"/></svg>Low-cost fast speech</span><span class="quick-model">speech-2.8-turbo</span></div><div class="quick-card"><span class="quick-task"><svg class="ic"><use href="#i-mic"/></svg>Speech recognition / subtitles</span><span class="quick-model">Speech-to-Text</span></div></div>
+</section>
+
+<!-- ===== Naming Conventions ===== -->
+<section class="sec" id="naming">
+<div class="sec-head"><svg class="ic"><use href="#i-ruler"/></svg><h2 class="sec-title">Naming Conventions</h2></div>
+<p class="sec-desc">MiniMax model IDs mix letter cases (MiniMax-M4 / speech-2.8-hd); the suffix decides the positioning</p>
+<div class="table-panel">
+<table class="rules">
+<thead>
+<tr><th>Element</th><th>Meaning</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>MiniMax-M4</td>
+<td class="plain">2.74T-parameter native-multimodal open-source flagship with 1M context</td>
+<td class="mono-dim">MiniMax-M4</td>
+</tr>
+<tr>
+<td>-M3.1-Flash</td>
+<td class="plain">Previous-generation Frontier Coding model with adjustable thinking depth</td>
+<td class="mono-dim">MiniMax-M3.1-Flash</td>
+</tr>
+<tr>
+<td>-M3</td>
+<td class="plain">Earlier Frontier Coding model; thinking depth cannot be adjusted</td>
+<td class="mono-dim">MiniMax-M3</td>
+</tr>
+<tr>
+<td>MiniMax-H3</td>
+<td class="plain">New-generation open general multimodal video model (up to 2K)</td>
+<td class="mono-dim">MiniMax-H3</td>
+</tr>
+<tr>
+<td>-Highspeed / -Lite / -Max</td>
+<td class="plain">Speed / cost / multi-asset-reference variants of the video model</td>
+<td class="mono-dim">MiniMax-H3-Highspeed, MiniMax-H3-Lite, MiniMax-H3-Max</td>
+</tr>
+<tr>
+<td>-Regeneration / -Context-IR</td>
+<td class="plain">768P-to-2K video regeneration / video prompt enhancement</td>
+<td class="mono-dim">MiniMax-H3-Regeneration, MiniMax-H3-Context-IR</td>
+</tr>
+<tr>
+<td>-H3-Image / -Highspeed</td>
+<td class="plain">Standard / high-speed image generation</td>
+<td class="mono-dim">MiniMax-H3-Image, MiniMax-H3-Image-Highspeed</td>
+</tr>
+<tr>
+<td>speech-2.8-hd / -turbo</td>
+<td class="plain">Speech synthesis HD (quality first) / Turbo (speed and cost)</td>
+<td class="mono-dim">speech-2.8-hd, speech-2.8-turbo</td>
+</tr>
+<tr>
+<td>image-01 / -live</td>
+<td class="plain">Previous-generation image model / style-enhanced variant</td>
+<td class="mono-dim">image-01, image-01-live</td>
+</tr>
+<tr>
+<td>MiniMax-Hailuo-2.3 / -Fast / -02</td>
+<td class="plain">Previous-generation video models (Hailuo series)</td>
+<td class="mono-dim">MiniMax-Hailuo-2.3, MiniMax-Hailuo-2.3-Fast, MiniMax-Hailuo-02</td>
+</tr>
+<tr>
+<td>MiniMax-M2.x / music-*</td>
+<td class="plain">Retired language models / retired music models</td>
+<td class="mono-dim">MiniMax-M2.7, music-3.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== Language Models ===== -->
+<section class="sec" id="text">
+<div class="sec-head"><svg class="ic"><use href="#i-brain"/></svg><h2 class="sec-title">Language Models</h2></div>
+<p class="sec-desc">All three are native multimodal models with a 1,000,000-token context; deep thinking is on by default and cannot be disabled (thinking.type=disabled or effort=none returns 400), so depth is tuned only via the effort tiers; prices are in CNY per million tokens (input / output / cache read, in that order)</p>
+<div class="table-panel">
+<table>
+<thead>
+<tr><th>Model ID</th><th>Tier</th><th>Price</th><th>Modality</th><th>Reasoning</th><th>Speed</th><th>Context</th><th>Input</th><th>Output</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="model-id">MiniMax-M4</span><span class="badge b-new">NEW</span><span class="badge b-rec">Rec</span></td>
+<td><span class="tier-tag t-flag">Flagship</span></td>
+<td><span class="mono-dim">¥5.00 / ¥20.00 / ¥0.30</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span></div></td>
+<td><span class="tag t-teal"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Best</span></td>
+<td><span class="tag"><svg class="ic"><use href="#i-bolt"/></svg>Standard</span></td>
+<td><span class="ctx hi">1M</span></td>
+<td><span class="ctx hi">1M</span></td>
+<td class="plain">—</td>
+<td class="mdesc">Native-multimodal open-source flagship with 2.74T total parameters and 66B activated per token; officially the most intelligent model to date; <span class="mono-dim">effort</span> accepts low / medium / high / xhigh / max (default max); supports thinking blocks and interleaved thinking, with thinking content returned via <span class="mono-dim">reasoning_content</span> under the OpenAI-compatible protocol; the output limit is not published (docs use max_tokens 4096 as an example)</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M3.1-Flash</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥1.00 / ¥4.00 / ¥0.10</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span></div></td>
+<td><span class="tag t-teal"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Deep</span></td>
+<td><span class="tag t-teal"><svg class="ic"><use href="#i-bolt"/></svg>Fast</span></td>
+<td><span class="ctx hi">1M</span></td>
+<td><span class="ctx hi">1M</span></td>
+<td class="plain">—</td>
+<td class="mdesc">Native-multimodal Frontier Coding model with 1M context and adjustable thinking depth (<span class="mono-dim">effort</span> has five tiers, default max); after the M2.5 / M2.7 series retired, M Plan and Token Plan requests have been routed to this model since 2026-10-19 (original model names are kept as compatibility entries); the output limit is not published</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M3</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥2.10 / ¥8.40 / ¥0.42</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span></div></td>
+<td><span class="tag t-teal"><svg class="ic"><use href="#i-brain"/></svg><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Standard</span></td>
+<td><span class="tag"><svg class="ic"><use href="#i-bolt"/></svg>Standard</span></td>
+<td><span class="ctx hi">1M</span></td>
+<td><span class="ctx hi">1M</span></td>
+<td class="plain">—</td>
+<td class="mdesc">Previous-generation Frontier Coding model, permanently 50% off: 2.10 / 8.40 / 0.42 for inputs up to 512k, 4.20 / 16.80 / 0.84 above 512k; priority service (<span class="mono-dim">service_tier=priority</span>) is billed at 1.5× the standard price (3.15 / 12.60 / 0.63 and 6.30 / 25.20 / 1.26); thinking depth cannot be adjusted; models-intro files it under historical models while faq/models still lists it as available</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== Video Models ===== -->
+<section class="sec" id="video">
+<div class="sec-head"><svg class="ic"><use href="#i-video"/></svg><h2 class="sec-title">Video Models</h2></div>
+<p class="sec-desc">The H3 series is billed per second: output video and input video are charged separately (all task types share the same unit price for a given model and resolution), input images are charged per image beyond the free allowance, and audio input is free; all four generation models support text-to-video (t2v), image-to-video (i2v), first-last-frame (fl2v) and multimodal reference (ref: image, video and audio)</p>
+<div class="table-panel">
+<table>
+<thead>
+<tr><th>Model ID</th><th>Tier</th><th>Price</th><th>Modality</th><th>Spec</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="model-id">MiniMax-H3</span><span class="badge b-rec">Rec</span></td>
+<td><span class="tier-tag t-flag">Flagship</span></td>
+<td><span class="mono-dim">¥0.80 / ¥0.50</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span><span class="tag mod-ico" title="Video"><svg class="ic"><use href="#i-video"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">2K / 768P · 4-15s</td>
+<td class="mdesc">Quality first, suited to high-quality video creation; prices are 2K / 768P output video per second (input video is priced the same); input images are ¥0.20 each, with the first 5 images per task free</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-H3-Highspeed</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥0.40 / ¥0.26</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span><span class="tag mod-ico" title="Video"><svg class="ic"><use href="#i-video"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">768P / 480P</td>
+<td class="mdesc">Balances quality and speed for everyday content creation; prices are 768P / 480P output video per second (input video is priced the same); input images are ¥0.20 each (first 5 free)</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-H3-Lite</span></td>
+<td><span class="tier-tag t-bud">Budget</span></td>
+<td><span class="mono-dim">¥0.26 / ¥0.16</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span><span class="tag mod-ico" title="Video"><svg class="ic"><use href="#i-video"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">768P / 480P</td>
+<td class="mdesc">Lower cost for creative experiments and batch generation; prices are 768P / 480P output video per second (input video is priced the same); input images are ¥0.13 each (first 5 free)</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-H3-Max</span></td>
+<td><span class="tier-tag t-flag">Flagship</span></td>
+<td><span class="mono-dim">¥0.50 / ¥0.33</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span><span class="tag mod-ico" title="Video"><svg class="ic"><use href="#i-video"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">768P / 480P · multi-asset reference</td>
+<td class="mdesc">Extended H3-series model supporting image, video and audio references; prices are 768P / 480P output video per second; input video is ¥0.97 / ¥0.37 per second; input images are ¥0.50 each, with the first 2 images per task free</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-H3-Regeneration</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥0.30 / ¥0.30 / ¥0.15</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Video"><svg class="ic"><use href="#i-video"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span></div></td>
+<td class="plain">768P → 2K</td>
+<td class="mdesc">Regenerates a 768P video produced by MiniMax-H3 into 2K; prices are output video per second / input video per second / input image each; the original task inputs are billed again (first 5 images free), charged separately from the original task</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-H3-Context-IR</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥5.80 / ¥23.00</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span><span class="tag mod-ico" title="Video"><svg class="ic"><use href="#i-video"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">Prompt enhancement · CNY / M tokens</td>
+<td class="mdesc">Deeply understands multimodal context and generates structured, semantically richer video prompts; prices are input / output (CNY per million tokens)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== Image Models ===== -->
+<section class="sec" id="image">
+<div class="sec-head"><svg class="ic"><use href="#i-image"/></svg><h2 class="sec-title">Image Models</h2></div>
+<p class="sec-desc">The H3-Image series is billed per token (text input / image input / image output have different unit prices) and supports text-to-image plus image editing (1-16 reference images) with streaming output; when the delivered image is at least 16.6 megapixels (4K), the whole request is 50% off for a limited time</p>
+<div class="table-panel">
+<table>
+<thead>
+<tr><th>Model ID</th><th>Tier</th><th>Price</th><th>Modality</th><th>Spec</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="model-id">MiniMax-H3-Image</span><span class="badge b-rec">Rec</span></td>
+<td><span class="tier-tag t-flag">Flagship</span></td>
+<td><span class="mono-dim">¥15 / ¥10 / ¥25</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span></div></td>
+<td class="plain">1K / 2K / 4K · text-to-image + editing</td>
+<td class="mdesc">Standard version; prices are text input / image input / image output (CNY per million tokens); output size can be set by width and height or by area tier plus aspect ratio; per-image reference: 1K text-to-image ¥0.1430, 2K ¥0.1531, 4K ¥0.2261 (after the 50% discount)</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-H3-Image-Highspeed</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥15 / ¥20 / ¥50</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span></div></td>
+<td class="plain">1K / 2K / 4K · high-speed</td>
+<td class="mdesc">High-speed version with the same parameters and limits as the standard version; prices are text input / image input / image output (CNY per million tokens); per-image reference: 1K ¥0.2319, 2K ¥0.2380, 4K ¥0.4275 (after the 50% discount)</td>
+</tr>
+<tr>
+<td><span class="model-id">H3-Image-Context-IR</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥15</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Image"><svg class="ic"><use href="#i-image"/></svg></span></div></td>
+<td class="plain">Prompt enhancement · CNY / M tokens</td>
+<td class="mdesc">Calls MiniMax-H3-Image prompt enhancement on its own, returning the enhanced prompt synchronously without generating an image; input price ¥15 per million tokens</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== Speech Models ===== -->
+<section class="sec" id="speech">
+<div class="sec-head"><svg class="ic"><use href="#i-speaker"/></svg><h2 class="sec-title">Speech Models</h2></div>
+<p class="sec-desc">Speech synthesis is billed per character (1 Chinese character = 2 characters; letters, punctuation and spaces count as 1 each); synchronous T2A and asynchronous long-text T2A Async share the same price, with up to 1,000,000 characters per async request; speech recognition is billed per hour</p>
+<div class="table-panel">
+<table>
+<thead>
+<tr><th>Model ID</th><th>Tier</th><th>Price</th><th>Modality</th><th>Spec</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="model-id">speech-2.8-hd</span><span class="badge b-rec">Rec</span></td>
+<td><span class="tier-tag t-flag">Flagship</span></td>
+<td><span class="mono-dim">¥3.50</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">CNY / 10k chars · sync + async</td>
+<td class="mdesc">New-generation HD speech model that blends emotion rendering with filler words; supports volume, pitch and speed control plus mixing, as well as bitrate, sample rate and audio duration / size return parameters; suited to fast short-text synthesis</td>
+</tr>
+<tr>
+<td><span class="model-id">speech-2.8-turbo</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥2.00</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">CNY / 10k chars · sync + async</td>
+<td class="mdesc">New-generation Turbo speech model: faster and cheaper, with the same API capabilities as the HD version</td>
+</tr>
+<tr>
+<td><span class="model-id">speech-2.6-hd</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥3.50</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">CNY / 10k chars · sync + async</td>
+<td class="mdesc">Previous-generation HD with top-tier audio quality and prosody; models-intro files it under historical models while faq/models still lists it as available</td>
+</tr>
+<tr>
+<td><span class="model-id">speech-2.6-turbo</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥2.00</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">CNY / 10k chars · sync + async</td>
+<td class="mdesc">Previous-generation Turbo with excellent audio quality and ultra-low latency; models-intro files it under historical models while faq/models still lists it as available</td>
+</tr>
+<tr>
+<td><span class="model-id">speech-02-hd</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥3.50</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">CNY / 10k chars · sync + async</td>
+<td class="mdesc">Earlier-generation HD with strong prosody and stability, and outstanding cloning similarity and audio quality</td>
+</tr>
+<tr>
+<td><span class="model-id">speech-02-turbo</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥2.00</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span></div></td>
+<td class="plain">CNY / 10k chars · sync + async</td>
+<td class="mdesc">Earlier-generation Turbo with improved low-resource language capability</td>
+</tr>
+<tr>
+<td><span class="model-id">Speech-to-Text</span></td>
+<td><span class="tier-tag t-bal">Balanced</span></td>
+<td><span class="mono-dim">¥2.50</span></td>
+<td><div class="mods"><span class="tag mod-ico" title="Audio"><svg class="ic"><use href="#i-audio"/></svg></span><span class="tag mod-ico" title="Text"><svg class="ic"><use href="#i-text"/></svg></span></div></td>
+<td class="plain">CNY / hour · streaming</td>
+<td class="mdesc">Speech recognition (ASR): audio to text with streaming responses, speaker diarization and subtitle (srt / vtt) export; useful for meeting notes, podcast / video transcription, content moderation and call QA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== Tools & Resource Packs ===== -->
+<section class="sec" id="tools">
+<div class="sec-head"><svg class="ic"><use href="#i-grid"/></svg><h2 class="sec-title">Tools & Resource Packs</h2></div>
+<p class="sec-desc">Server-side tools are billed per call; voice management is billed per voice (not charged at design / cloning time, only when the voice is first used for synthesis); speech resource packs are prepaid allowances — HD and Turbo series each use their own packs, and unused balance expires</p>
+<div class="table-panel">
+<table>
+<thead>
+<tr><th>Item</th><th>Price</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="model-id">web_search</span></td>
+<td><span class="mono-dim">¥0.03</span></td>
+<td class="mdesc">Server-side tool: web search — the model runs the search server-side and answers from the results; ¥0.03 per call</td>
+</tr>
+<tr>
+<td><span class="model-id">API-vlm</span></td>
+<td><span class="mono-dim">¥0.025</span></td>
+<td class="mdesc">Called through the M Plan MCP plugin or a tool's built-in vision interface; ¥0.025 per call; M Plan calls deduct the plan allowance at the pay-as-you-go price, and the balance is topped up from purchased credits once the allowance is exhausted</td>
+</tr>
+<tr>
+<td><span class="model-id">voice-design</span></td>
+<td><span class="mono-dim">¥9.90</span></td>
+<td class="mdesc">Voice design: generates a voice (voice_id) from a text description prompt, usable with synchronous and asynchronous speech synthesis; not charged at creation, only when first used for synthesis; in-API audition is billed at ¥2.00 per 10k characters</td>
+</tr>
+<tr>
+<td><span class="model-id">voice-cloning</span></td>
+<td><span class="mono-dim">¥9.90</span></td>
+<td class="mdesc">Voice cloning: LLM-based cloning that does not need long high-quality source audio; not charged at cloning time, only when first used for synthesis; audition characters are billed at the chosen audition model's price</td>
+</tr>
+<tr>
+<td><span class="model-id">speech-pack-hd</span></td>
+<td><span class="mono-dim">¥630 / ¥5,950 / ¥56,000</span></td>
+<td class="mdesc">Speech resource pack, HD series, three tiers (saving 10% / 15% / 20%), list prices ¥700 / ¥7,000 / ¥70,000; total characters 2M / 20M / 200M; validity 1 month / 3 months / 1 year; RPM 60 / 200 / 500, each including 10 / 30 / 300 quick-clone voices</td>
+</tr>
+<tr>
+<td><span class="model-id">speech-pack-turbo</span></td>
+<td><span class="mono-dim">¥360 / ¥3,400 / ¥32,000</span></td>
+<td class="mdesc">Speech resource pack, Turbo series, three tiers (saving 10% / 15% / 20%), list prices ¥400 / ¥4,000 / ¥40,000; total characters 2M / 20M / 200M; validity 1 month / 3 months / 1 year; unused balance is not carried over and expires</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== Legacy & Retired Models ===== -->
+<section class="sec" id="historical">
+<div class="sec-head"><svg class="ic"><use href="#i-circle-off"/></svg><h2 class="sec-title">Legacy & Retired Models</h2></div>
+<p class="sec-desc">"Legacy" means previous-generation models that are still on sale (listed as available in faq/models and priced on the pricing page, while models-intro files them under the historical-models accordion); "Retired" means models the official model list marks as offline</p>
+<div class="table-panel">
+<table>
+<thead>
+<tr><th>Model ID</th><th>Lifecycle</th><th>Replacement</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="model-id">MiniMax-Hailuo-2.3</span></td>
+<td><span class="tag t-amber">Legacy</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-H3</span></td>
+<td class="mdesc">Previous-generation video model; text-to-video and image-to-video: 768P 6s ¥2.00, 768P 10s ¥4.00, 1080P 6s ¥3.50 (CNY per video)</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-Hailuo-2.3-Fast</span></td>
+<td><span class="tag t-amber">Legacy</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-H3-Highspeed</span></td>
+<td class="mdesc">Previous-generation image-to-video model; 768P 6s ¥1.35, 768P 10s ¥2.25, 1080P 6s ¥2.31 (CNY per video)</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-Hailuo-02</span></td>
+<td><span class="tag t-amber">Legacy</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-H3</span></td>
+<td class="mdesc">Previous-generation video model; 768P 6s ¥2.00, 768P 10s ¥4.00, 1080P 6s ¥3.50, 512P 6s ¥0.60, 512P 10s ¥1.00 (CNY per video)</td>
+</tr>
+<tr>
+<td><span class="model-id">image-01</span></td>
+<td><span class="tag t-amber">Legacy</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-H3-Image</span></td>
+<td class="mdesc">Previous-generation image model with fine visual quality, supporting text-to-image and image-to-image; ¥0.025 per image</td>
+</tr>
+<tr>
+<td><span class="model-id">image-01-live</span></td>
+<td><span class="tag t-amber">Legacy</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-H3-Image</span></td>
+<td class="mdesc">Previous-generation image model with enhanced hand-drawn and cartoon styles; ¥0.025 per image</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M2.7</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-M3.1-Flash</span></td>
+<td class="mdesc">M2.5 / M2.7 series: closed to new users on 2026-10-19 and fully retired on 2026-11-18; M Plan and Token Plan requests have been routed to MiniMax-M3.1-Flash since 2026-10-19, with the original model names kept as compatibility entries</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M2.7-highspeed</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-M3.1-Flash</span></td>
+<td class="mdesc">Same as above, M2.7 high-speed variant; fully retired on 2026-11-18</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M2.5</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-M3.1-Flash</span></td>
+<td class="mdesc">Same as above, M2.5 series; closed to new users on 2026-10-19 and fully retired on 2026-11-18</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M2.5-highspeed</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-M3.1-Flash</span></td>
+<td class="mdesc">Same as above, M2.5 high-speed variant; fully retired on 2026-11-18</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M2.1</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-M4</span></td>
+<td class="mdesc">Retired; no specific retirement date is published — migrate to MiniMax-M4</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M2.1-highspeed</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-M4</span></td>
+<td class="mdesc">Retired; no specific retirement date is published — migrate to MiniMax-M4</td>
+</tr>
+<tr>
+<td><span class="model-id">MiniMax-M2</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-M4</span></td>
+<td class="mdesc">Retired; no specific retirement date is published — migrate to MiniMax-M4</td>
+</tr>
+<tr>
+<td><span class="model-id">M2-her</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax-M4</span></td>
+<td class="mdesc">Retired; no specific retirement date is published — migrate to MiniMax-M4</td>
+</tr>
+<tr>
+<td><span class="model-id">music-3.0</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Music models were retired on 2026-08-20 and are no longer available to new users, though historical paying users can keep calling the existing API; the price before retirement was ¥1.0 per song</td>
+</tr>
+<tr>
+<td><span class="model-id">music-2.6</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Same as above, retired on 2026-08-20; the price before retirement was ¥1.0 per song</td>
+</tr>
+<tr>
+<td><span class="model-id">music-cover</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Same as above, cover model, retired on 2026-08-20</td>
+</tr>
+<tr>
+<td><span class="model-id">music-3.0-free</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Same as above, free variant, retired on 2026-08-20</td>
+</tr>
+<tr>
+<td><span class="model-id">music-2.6-free</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Same as above, free variant, retired on 2026-08-20</td>
+</tr>
+<tr>
+<td><span class="model-id">music-cover-free</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Same as above, cover free variant, retired on 2026-08-20</td>
+</tr>
+<tr>
+<td><span class="model-id">Music-2.5+</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Same as above, retired on 2026-08-20; the price before retirement was ¥1.0 per song</td>
+</tr>
+<tr>
+<td><span class="model-id">Music-2.5</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Same as above, retired on 2026-08-20; the price before retirement was ¥1.0 per song</td>
+</tr>
+<tr>
+<td><span class="model-id">Music-2.0</span></td>
+<td><span class="tag t-red">Retired</span></td>
+<td><span class="arrow-sep">→</span><span class="mono-dim">MiniMax Audio / open-source Music 3</span></td>
+<td class="mdesc">Same as above, retired on 2026-08-20; the price before retirement was ¥0.25 per song</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== Capability Matrix ===== -->
+<section class="sec" id="matrix">
+<div class="sec-head"><svg class="ic"><use href="#i-target"/></svg><h2 class="sec-title">Capability Matrix</h2></div>
+<p class="sec-desc">Find the primary and fallback model by typical scenario</p>
+<div class="table-panel">
+<table>
+<thead>
+<tr><th>Scenario</th><th>Recommended</th><th>Alternatives</th><th>Key capability</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="scene"><svg class="ic"><use href="#i-brain"/></svg>Hardest reasoning / long-horizon coding</span></td>
+<td><span class="mono-dim">MiniMax-M4</span></td>
+<td><span class="mono-dim">MiniMax-M3.1-Flash</span></td>
+<td><span class="tag t-teal">Thinking cannot be disabled</span> <span class="tag t-green">5 effort tiers</span> <span class="mono-dim">1M context</span></td>
+</tr>
+<tr>
+<td><span class="scene"><svg class="ic"><use href="#i-code"/></svg>Agent / tool calling</span></td>
+<td><span class="mono-dim">MiniMax-M4</span></td>
+<td><span class="mono-dim">MiniMax-M3.1-Flash</span></td>
+<td><span class="tag t-teal">Interleaved thinking</span> <span class="tag t-green">Tool use</span> <span class="mono-dim">Anthropic / OpenAI compatible</span></td>
+</tr>
+<tr>
+<td><span class="scene"><svg class="ic"><use href="#i-chat"/></svg>Chat / Writing</span></td>
+<td><span class="mono-dim">MiniMax-M3.1-Flash</span></td>
+<td><span class="mono-dim">MiniMax-M3</span></td>
+<td><span class="tag t-green">¥1.00 / ¥4.00</span> <span class="mono-dim">adjustable thinking depth</span></td>
+</tr>
+<tr>
+<td><span class="scene"><svg class="ic"><use href="#i-video"/></svg>High-quality video generation</span></td>
+<td><span class="mono-dim">MiniMax-H3</span></td>
+<td><span class="mono-dim">MiniMax-H3-Max</span></td>
+<td><span class="tag t-teal">Up to 2K</span> <span class="tag t-green">4-15s</span> <span class="mono-dim">t2v / i2v / fl2v / ref</span></td>
+</tr>
+<tr>
+<td><span class="scene"><svg class="ic"><use href="#i-coin"/></svg>Low-cost batch video</span></td>
+<td><span class="mono-dim">MiniMax-H3-Lite</span></td>
+<td><span class="mono-dim">MiniMax-H3-Highspeed</span></td>
+<td><span class="tag t-green">From ¥0.16 / s</span> <span class="mono-dim">480P / 768P</span></td>
+</tr>
+<tr>
+<td><span class="scene"><svg class="ic"><use href="#i-image"/></svg>Image generation / editing</span></td>
+<td><span class="mono-dim">MiniMax-H3-Image</span></td>
+<td><span class="mono-dim">MiniMax-H3-Image-Highspeed</span></td>
+<td><span class="tag t-teal">1-16 reference images</span> <span class="tag t-green">4K 50% off (limited time)</span> <span class="mono-dim">streaming output</span></td>
+</tr>
+<tr>
+<td><span class="scene"><svg class="ic"><use href="#i-speaker"/></svg>Speech synthesis</span></td>
+<td><span class="mono-dim">speech-2.8-hd</span></td>
+<td><span class="mono-dim">speech-2.8-turbo</span></td>
+<td><span class="tag t-teal">Emotion rendering</span> <span class="tag t-green">1M chars async</span> <span class="mono-dim">¥3.50 / ¥2.00 per 10k chars</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <p><b>MiniMax Model Selection Guide</b> · Last updated 2026-12-07</p>
+  <p class="rules">MiniMax-M4 = 2.74T native-multimodal open-source flagship (1M context) · -M3.1-Flash = previous-gen Frontier Coding with adjustable thinking depth · MiniMax-H3 = 2K video flagship · -Lite = low-cost batch · speech-2.8-hd / -turbo = speech synthesis · prices are official CNY prices · M2.5 / M2.7 series retired 2026-11-18, music models retired 2026-08-20</p>
+  <p>Sources: <a href="https://platform.minimax.cn/docs/pricing/overview" target="_blank" rel="noopener noreferrer">MiniMax pricing overview</a> · <a href="https://platform.minimax.cn/docs/faq/models" target="_blank" rel="noopener noreferrer">model list</a> · <a href="https://platform.minimax.cn/docs/guides/models-intro" target="_blank" rel="noopener noreferrer">models intro</a> · <a href="https://platform.minimax.cn/docs/guides/text-generation" target="_blank" rel="noopener noreferrer">text generation guide</a> (synced 2026-12-07)</p>
+</footer>
+</main>
+
+<button class="to-top" type="button" id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+
+<script>
+(function () {
+  // 语言切换链接：保留当前查询参数（如 ?lang=）
+  var q = location.search;
+  document.querySelectorAll('a[data-lang-href]').forEach(function (a) {
+    if (q) a.href = a.getAttribute('data-lang-href') + q;
+  });
+  // 明暗主题：与聚合页共用 localStorage['model-guide-theme']
+  var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+  function paintMeta() { meta.setAttribute('content', root.dataset.theme === 'dark' ? '#0f1214' : '#f5f4ef'); }
+  paintMeta();
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('model-guide-theme', root.dataset.theme); } catch (e) {}
+    paintMeta();
+  });
+  var toTop = document.getElementById('toTop');
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  // 滚动跟随高亮：渐进增强，无 JS 时纯 CSS :target 规则仍生效
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs = links
+    .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+    .filter(Boolean);
+  var current = null, ticking = false;
+  function setActive(id) {
+    if (id === current) return;
+    current = id;
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on) a.parentNode.scrollTo({ left: a.offsetLeft - (a.parentNode.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });  // 当前项居中
+    });
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      toTop.classList.toggle('show', window.scrollY > 700);
+      if (!secs.length) return;
+      var pos = window.scrollY + document.querySelector('.gbar').offsetHeight + 40;
+      var id = null;
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].getBoundingClientRect().top + window.scrollY <= pos) id = secs[i].id; else break;
+      }
+      // 滚到底部时锁定最后一节（末节可能短于剩余视口）
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) id = secs[secs.length - 1].id;
+      setActive(id);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,621 @@
+{
+  "meta": {
+    "lang": "en",
+    "lang_switch": {
+      "zh": {
+        "href": "kimi-model-userguide.html",
+        "label": "中"
+      },
+      "en": {
+        "href": "kimi-model-userguide-en.html",
+        "label": "EN"
+      }
+    },
+    "title": "Moonshot Kimi Model Selection Guide 2026",
+    "eyebrow": "MOONSHOT KIMI MODEL SELECTION GUIDE · 2026",
+    "h1": "Moonshot Kimi Model Selection Guide",
+    "hero_desc": "Full Kimi K3.1 Pro / K3 lineup · 1M context · native visual understanding · always-on thinking with reasoning_effort · K2 retirement & migration — Sources: <a href=\"https://platform.kimi.ai/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">official model list</a> · <a href=\"https://platform.kimi.ai/docs/pricing/chat\" target=\"_blank\" rel=\"noopener noreferrer\">inference pricing</a> · <a href=\"https://platform.kimi.ai/docs/api/models-overview\" target=\"_blank\" rel=\"noopener noreferrer\">parameter reference</a> (synced 2026-12-07) · Reasoning / speed tiers are editorial estimates (no official grids)",
+    "stats": [
+      {
+        "num": "6",
+        "icon": "i-models",
+        "label": "Models"
+      },
+      {
+        "num": "2",
+        "icon": "i-modes",
+        "label": "Model families"
+      },
+      {
+        "num": "1M",
+        "icon": "i-ruler",
+        "label": "Max context"
+      }
+    ],
+    "footer_title": "Moonshot Kimi Model Selection Guide",
+    "footer_updated": "2026-12-07",
+    "footer_rules": "kimi-k3.1-pro = most capable flagship · -highspeed = same intelligence at 2-3× speed · kimi-k3 = previous open-source flagship · all K3 models: 1M context + always-on thinking (depth via reasoning_effort) · K2 series retires end of Dec 2026 · prices in USD / 1M tokens",
+    "footer_sources": "Sources: <a href=\"https://platform.kimi.ai/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Kimi official model list</a> · <a href=\"https://platform.kimi.ai/docs/pricing/chat\" target=\"_blank\" rel=\"noopener noreferrer\">inference pricing</a> · <a href=\"https://platform.kimi.ai/docs/api/models-overview\" target=\"_blank\" rel=\"noopener noreferrer\">model parameter reference</a> · <a href=\"https://platform.kimi.ai/docs/pricing/batch\" target=\"_blank\" rel=\"noopener noreferrer\">Batch pricing</a> (synced 2026-12-07)"
+  },
+  "legend": "default",
+  "legend_overrides": {
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ]
+  },
+  "sections": [
+    {
+      "id": "quick",
+      "kind": "quick",
+      "title": "Quick Picks",
+      "icon": "i-bolt",
+      "nav": "Quick Picks",
+      "desc": "Direct recommendation by task type (prices in USD / 1M tokens, input/output)",
+      "cards": [
+        {
+          "icon": "i-chat",
+          "task": "Chat / Writing",
+          "model": "kimi-k3.1-pro"
+        },
+        {
+          "icon": "i-brain",
+          "task": "Hardest reasoning / long-horizon Agent",
+          "model": "kimi-k3.1-pro"
+        },
+        {
+          "icon": "i-code",
+          "task": "Coding / software engineering",
+          "model": "kimi-k3.1-pro"
+        },
+        {
+          "icon": "i-eye",
+          "task": "Image / video understanding",
+          "model": "kimi-k3.1-pro"
+        },
+        {
+          "icon": "i-doc",
+          "task": "Long-document processing",
+          "model": "kimi-k3.1-pro"
+        },
+        {
+          "icon": "i-bolt",
+          "task": "Low-latency realtime interaction",
+          "model": "kimi-k3.1-pro-highspeed"
+        },
+        {
+          "icon": "i-share",
+          "task": "Batch offline jobs",
+          "model": "kimi-k3"
+        },
+        {
+          "icon": "i-coin",
+          "task": "Cost-sensitive (existing users)",
+          "model": "kimi-k2.6"
+        }
+      ]
+    },
+    {
+      "id": "naming",
+      "kind": "table",
+      "title": "Naming Conventions",
+      "icon": "i-ruler",
+      "nav": "Naming",
+      "desc": "Understand these patterns and instantly grasp any Kimi model name",
+      "table_class": "rules",
+      "columns": [
+        "Element",
+        "Meaning",
+        "Example"
+      ],
+      "row_types": [
+        "raw",
+        "plain",
+        "mono_td"
+      ],
+      "rows": [
+        [
+          "kimi-k3.1-pro",
+          "First model of the K3.1 series and the most capable flagship to date (3T-class open-weight)",
+          "kimi-k3.1-pro"
+        ],
+        [
+          "-highspeed",
+          "High-speed variant with the same intelligence; officially 2-3× faster",
+          "kimi-k3.1-pro-highspeed, kimi-k2.7-code-highspeed"
+        ],
+        [
+          "kimi-k3",
+          "Previous-generation flagship; 2.8T parameters, the world's first open-source 3T-class model",
+          "kimi-k3"
+        ],
+        [
+          "kimi-k2.7-code",
+          "K2-generation coding model; thinking and Preserved Thinking are always on",
+          "kimi-k2.7-code"
+        ],
+        [
+          "kimi-k2.6",
+          "K2-generation general model; thinking on by default and can be disabled",
+          "kimi-k2.6"
+        ],
+        [
+          "moonshot-v1-{8k,32k,128k,auto}",
+          "First-generation Moonshot series, tiered by context length (deprecated)",
+          "moonshot-v1-8k, moonshot-v1-128k"
+        ],
+        [
+          "-vision-preview",
+          "First-generation vision preview (deprecated)",
+          "moonshot-v1-32k-vision-preview"
+        ],
+        [
+          "-thinking / -turbo",
+          "K2-generation thinking / turbo variants (deprecated)",
+          "kimi-k2-thinking, kimi-k2-turbo-preview"
+        ],
+        [
+          "-preview / -latest",
+          "Preview snapshots / legacy floating alias (deprecated)",
+          "kimi-k2-0905-preview, kimi-latest"
+        ]
+      ]
+    },
+    {
+      "id": "k3",
+      "kind": "table",
+      "title": "K3 Series (current)",
+      "icon": "i-spark",
+      "nav": "K3 Series",
+      "desc": "Currently sold K3 series: 1,048,576-token context across the board, native visual understanding (text / image / video input), always-on thinking that cannot be disabled — depth is tuned via reasoning_effort (low / high / max, default max); context caching is enabled automatically (default TTL 5m), hits billed at the cached-input price and writes billed by 5m / 1h TTL tier; kimi-k3.1-pro and kimi-k3 support Batch at 60% of the standard price",
+      "columns": [
+        "Model ID",
+        "Tier",
+        "Price",
+        "Modality",
+        "Reasoning",
+        "Speed",
+        "Context",
+        "Input",
+        "Output",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "tier",
+        "price",
+        "mods",
+        "reasoning",
+        "speed",
+        "ctx",
+        "ctx",
+        "ctx",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "kimi-k3.1-pro",
+            "badges": [
+              "NEW",
+              "Rec"
+            ]
+          },
+          "flagship",
+          "high",
+          [
+            "text",
+            "image",
+            "video"
+          ],
+          5,
+          3,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "128K",
+          "First K3.1 model and the most capable flagship to date (3T-class open-weight, post-trained from K3): input $2.00 / output $10.00, cached input $0.20, cache writes 5m $2.00 / 1h $4.00; thinking is always on, <span class=\"mono-dim\">reasoning_effort</span> accepts low / high / max (default max); <span class=\"mono-dim\">max_completion_tokens</span> defaults to 128K and can be raised to 1M; Batch supported at 60% of the standard price; unlocked after a minimum $1 top-up"
+        ],
+        [
+          {
+            "id": "kimi-k3.1-pro-highspeed",
+            "badges": []
+          },
+          "flagship",
+          "high",
+          [
+            "text",
+            "image",
+            "video"
+          ],
+          5,
+          5,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "128K",
+          "High-speed K3.1 Pro: same intelligence, officially 2-3× the speed; input $4.00 / output $20.00, cached input $0.20, cache writes 5m $4.00 / 1h $8.00; always-on thinking + <span class=\"mono-dim\">reasoning_effort</span>; suited to low-latency interaction and realtime agents"
+        ],
+        [
+          {
+            "id": "kimi-k3",
+            "badges": []
+          },
+          "flagship",
+          "high",
+          [
+            "text",
+            "image",
+            "video"
+          ],
+          4,
+          3,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "128K",
+          "Previous-generation flagship; 2.8T parameters and the world's first open-source 3T-class model (Kimi Delta Attention hybrid linear attention + Attention Residuals): input $3.00 / output $15.00, cached input $0.30, cache writes 5m $3.00 / 1h $6.00; always-on thinking + <span class=\"mono-dim\">reasoning_effort</span>; Batch supported at 60% of the standard price"
+        ]
+      ]
+    },
+    {
+      "id": "k2",
+      "kind": "table",
+      "title": "K2 Series (transition, retiring end of Dec 2026)",
+      "icon": "i-circle-off",
+      "nav": "K2 transition",
+      "desc": "The K2 series is still listed on the official pricing page (existing users can keep calling it), but it has been closed to newly registered users since 2026-10-31 and is planned to retire entirely by the end of December 2026; 262,144-token context and text-only input across the series; migrate to kimi-k3.1-pro; the official Batch pricing table also lists kimi-k2.7-code and kimi-k2.6 (60% of the standard price, no cache-write tiers), while kimi-k2.7-code-highspeed is not listed (the pricing/chat prose still mentions only the two K3 models)",
+      "columns": [
+        "Model ID",
+        "Tier",
+        "Price",
+        "Modality",
+        "Reasoning",
+        "Speed",
+        "Context",
+        "Input",
+        "Output",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "tier",
+        "price",
+        "mods",
+        "reasoning",
+        "speed",
+        "ctx",
+        "ctx",
+        "ctx",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "kimi-k2.7-code",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "mid",
+          [
+            "text"
+          ],
+          4,
+          3,
+          "256K",
+          "256K",
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "K2-generation coding model with thinking and Preserved Thinking always on; input $0.95 / output $4.00, cached input $0.19; Batch price $0.57 / $2.40 with cached input $0.114 (60% of the standard price); <span class=\"mono-dim\">tool_choice=\"required\"</span> returns an error; closed to new users since 2026-10-31, retirement expected in late December 2026"
+        ],
+        [
+          {
+            "id": "kimi-k2.7-code-highspeed",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "mid",
+          [
+            "text"
+          ],
+          4,
+          4,
+          "256K",
+          "256K",
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "High-speed kimi-k2.7-code with the same parameter constraints as the standard version; input $1.90 / output $8.00, cached input $0.38; not listed in the official Batch pricing table; closed to new users since 2026-10-31, retirement expected in late December 2026"
+        ],
+        [
+          {
+            "id": "kimi-k2.6",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "balanced",
+          "mid",
+          [
+            "text"
+          ],
+          3,
+          3,
+          "256K",
+          "256K",
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "K2-generation general model; thinking is on by default and can be turned off with <span class=\"mono-dim\">thinking.type=\"disabled\"</span>; input $0.95 / output $4.00, cached input $0.16; Batch price $0.57 / $2.40 with cached input $0.10 (60% of the standard price); closed to new users since 2026-10-31, retirement expected in late December 2026"
+        ]
+      ]
+    },
+    {
+      "id": "historical",
+      "kind": "table",
+      "title": "Deprecated Models",
+      "icon": "i-circle-off",
+      "nav": "Deprecated",
+      "desc": "Models marked Deprecated in the \"Deprecated Models\" section of the official model list; no retirement dates or one-to-one replacements are published, so the replacement column points to the current flagship",
+      "columns": [
+        "Model ID",
+        "Lifecycle",
+        "Replacement",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "lifecycle",
+        "replacement",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "kimi-k2.5",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "Officially marked Deprecated only; no retirement date or one-to-one replacement published"
+        ],
+        [
+          {
+            "id": "moonshot-v1-8k",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "First-generation Moonshot 8K-context version; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "moonshot-v1-32k",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "First-generation Moonshot 32K-context version; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "moonshot-v1-128k",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "First-generation Moonshot 128K-context version; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "moonshot-v1-auto",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "First-generation Moonshot auto-context version; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "moonshot-v1-8k-vision-preview",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "First-generation vision preview (8K); officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "moonshot-v1-32k-vision-preview",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "First-generation vision preview (32K); officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "moonshot-v1-128k-vision-preview",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "First-generation vision preview (128K); officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "kimi-k2-0905-preview",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 date-snapshot preview; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "kimi-k2-0711-preview",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 date-snapshot preview; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "kimi-k2-turbo-preview",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 turbo preview; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "kimi-k2-thinking",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 thinking variant; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "kimi-k2-thinking-turbo",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "K2 thinking-turbo variant; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "kimi-latest",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "Legacy floating alias; officially marked Deprecated only"
+        ],
+        [
+          {
+            "id": "kimi-thinking-preview",
+            "badges": []
+          },
+          "deprecated",
+          "kimi-k3.1-pro",
+          "Early thinking preview; officially marked Deprecated only"
+        ]
+      ]
+    },
+    {
+      "id": "matrix",
+      "kind": "table",
+      "title": "Capability Matrix",
+      "icon": "i-target",
+      "nav": "Capability Matrix",
+      "desc": "Find the primary and fallback model by typical scenario",
+      "columns": [
+        "Scenario",
+        "Recommended",
+        "Alternatives",
+        "Key capability"
+      ],
+      "row_types": [
+        "scene",
+        "mono",
+        "mono",
+        "raw"
+      ],
+      "rows": [
+        [
+          {
+            "icon": "i-brain",
+            "text": "Hardest reasoning / long-horizon Agent"
+          },
+          "kimi-k3.1-pro",
+          "kimi-k3",
+          "<span class=\"tag t-teal\">Always-on thinking</span> <span class=\"tag t-green\">reasoning_effort</span> <span class=\"mono-dim\">default max</span>"
+        ],
+        [
+          {
+            "icon": "i-code",
+            "text": "Coding / software engineering"
+          },
+          "kimi-k3.1-pro",
+          "kimi-k3",
+          "<span class=\"tag t-teal\">Long-horizon coding</span> <span class=\"tag t-green\">1M context</span> <span class=\"mono-dim\">Terminal-Bench 4.0 65.7%</span>"
+        ],
+        [
+          {
+            "icon": "i-doc",
+            "text": "Long-document processing",
+            "note": "~1M tokens"
+          },
+          "kimi-k3.1-pro",
+          "kimi-k3",
+          "<span class=\"tag t-green\">1M context</span> <span class=\"tag t-teal\">Auto caching</span> <span class=\"mono-dim\">cached input $0.20</span>"
+        ],
+        [
+          {
+            "icon": "i-eye",
+            "text": "Image / video understanding"
+          },
+          "kimi-k3.1-pro",
+          "kimi-k3",
+          "<span class=\"tag t-teal\">Native vision</span> <span class=\"tag t-green\">Image + video</span> <span class=\"mono-dim\">base64 / ms://</span>"
+        ],
+        [
+          {
+            "icon": "i-bolt",
+            "text": "Low-latency realtime interaction"
+          },
+          "kimi-k3.1-pro-highspeed",
+          "kimi-k3.1-pro",
+          "<span class=\"tag t-green\">2-3× speed</span> <span class=\"mono-dim\">same intelligence</span>"
+        ],
+        [
+          {
+            "icon": "i-share",
+            "text": "Batch offline jobs"
+          },
+          "kimi-k3",
+          "kimi-k3.1-pro",
+          "<span class=\"tag t-teal\">Batch 60%</span> <span class=\"mono-dim\">async concurrency</span>"
+        ],
+        [
+          {
+            "icon": "i-coin",
+            "text": "Cost-sensitive (existing users)"
+          },
+          "kimi-k2.6",
+          "kimi-k2.7-code",
+          "<span class=\"tag t-amber\">Retires 2026-12</span> <span class=\"mono-dim\">$0.95 / $4.00</span>"
+        ]
+      ]
+    }
+  ]
+}

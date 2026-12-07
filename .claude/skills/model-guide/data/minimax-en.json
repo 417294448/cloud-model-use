@@ -1,0 +1,1041 @@
+{
+  "meta": {
+    "lang": "en",
+    "lang_switch": {
+      "zh": {
+        "href": "minimax-model-userguide.html",
+        "label": "中"
+      },
+      "en": {
+        "href": "minimax-model-userguide-en.html",
+        "label": "EN"
+      }
+    },
+    "title": "MiniMax Model Selection Guide 2026",
+    "eyebrow": "MINIMAX MODEL SELECTION GUIDE · 2026",
+    "h1": "MiniMax Model Selection Guide",
+    "hero_desc": "Language / video / image / speech — full multimodal lineup · M4 flagship with 1M context · H3 video up to 2K · Speech-2.8 voice — Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-07) · The price column shows official CNY prices verbatim (no USD tier ladder); reasoning / speed tiers are editorial estimates (no official grids)",
+    "stats": [
+      {
+        "num": "19",
+        "icon": "i-models",
+        "label": "Models"
+      },
+      {
+        "num": "4",
+        "icon": "i-modes",
+        "label": "Model families"
+      },
+      {
+        "num": "1M",
+        "icon": "i-ruler",
+        "label": "Max context"
+      }
+    ],
+    "footer_title": "MiniMax Model Selection Guide",
+    "footer_updated": "2026-12-07",
+    "footer_rules": "MiniMax-M4 = 2.74T native-multimodal open-source flagship (1M context) · -M3.1-Flash = previous-gen Frontier Coding with adjustable thinking depth · MiniMax-H3 = 2K video flagship · -Lite = low-cost batch · speech-2.8-hd / -turbo = speech synthesis · prices are official CNY prices · M2.5 / M2.7 series retired 2026-11-18, music models retired 2026-08-20",
+    "footer_sources": "Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-07)"
+  },
+  "legend": "default",
+  "legend_overrides": {
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ]
+  },
+  "sections": [
+    {
+      "id": "quick",
+      "kind": "quick",
+      "title": "Quick Picks",
+      "icon": "i-bolt",
+      "nav": "Quick Picks",
+      "desc": "Direct recommendation by task type (prices are official CNY prices; units are noted in each table)",
+      "cards": [
+        {
+          "icon": "i-chat",
+          "task": "Chat / Writing",
+          "model": "MiniMax-M3.1-Flash"
+        },
+        {
+          "icon": "i-brain",
+          "task": "Hardest reasoning / long-horizon coding",
+          "model": "MiniMax-M4"
+        },
+        {
+          "icon": "i-code",
+          "task": "Agent / tool calling",
+          "model": "MiniMax-M4"
+        },
+        {
+          "icon": "i-video",
+          "task": "High-quality video generation",
+          "model": "MiniMax-H3"
+        },
+        {
+          "icon": "i-coin",
+          "task": "Low-cost batch video",
+          "model": "MiniMax-H3-Lite"
+        },
+        {
+          "icon": "i-image",
+          "task": "Image generation / editing",
+          "model": "MiniMax-H3-Image"
+        },
+        {
+          "icon": "i-speaker",
+          "task": "High-fidelity speech synthesis",
+          "model": "speech-2.8-hd"
+        },
+        {
+          "icon": "i-bolt",
+          "task": "Low-cost fast speech",
+          "model": "speech-2.8-turbo"
+        },
+        {
+          "icon": "i-mic",
+          "task": "Speech recognition / subtitles",
+          "model": "Speech-to-Text"
+        }
+      ]
+    },
+    {
+      "id": "naming",
+      "kind": "table",
+      "title": "Naming Conventions",
+      "icon": "i-ruler",
+      "nav": "Naming",
+      "desc": "MiniMax model IDs mix letter cases (MiniMax-M4 / speech-2.8-hd); the suffix decides the positioning",
+      "table_class": "rules",
+      "columns": [
+        "Element",
+        "Meaning",
+        "Example"
+      ],
+      "row_types": [
+        "raw",
+        "plain",
+        "mono_td"
+      ],
+      "rows": [
+        [
+          "MiniMax-M4",
+          "2.74T-parameter native-multimodal open-source flagship with 1M context",
+          "MiniMax-M4"
+        ],
+        [
+          "-M3.1-Flash",
+          "Previous-generation Frontier Coding model with adjustable thinking depth",
+          "MiniMax-M3.1-Flash"
+        ],
+        [
+          "-M3",
+          "Earlier Frontier Coding model; thinking depth cannot be adjusted",
+          "MiniMax-M3"
+        ],
+        [
+          "MiniMax-H3",
+          "New-generation open general multimodal video model (up to 2K)",
+          "MiniMax-H3"
+        ],
+        [
+          "-Highspeed / -Lite / -Max",
+          "Speed / cost / multi-asset-reference variants of the video model",
+          "MiniMax-H3-Highspeed, MiniMax-H3-Lite, MiniMax-H3-Max"
+        ],
+        [
+          "-Regeneration / -Context-IR",
+          "768P-to-2K video regeneration / video prompt enhancement",
+          "MiniMax-H3-Regeneration, MiniMax-H3-Context-IR"
+        ],
+        [
+          "-H3-Image / -Highspeed",
+          "Standard / high-speed image generation",
+          "MiniMax-H3-Image, MiniMax-H3-Image-Highspeed"
+        ],
+        [
+          "speech-2.8-hd / -turbo",
+          "Speech synthesis HD (quality first) / Turbo (speed and cost)",
+          "speech-2.8-hd, speech-2.8-turbo"
+        ],
+        [
+          "image-01 / -live",
+          "Previous-generation image model / style-enhanced variant",
+          "image-01, image-01-live"
+        ],
+        [
+          "MiniMax-Hailuo-2.3 / -Fast / -02",
+          "Previous-generation video models (Hailuo series)",
+          "MiniMax-Hailuo-2.3, MiniMax-Hailuo-2.3-Fast, MiniMax-Hailuo-02"
+        ],
+        [
+          "MiniMax-M2.x / music-*",
+          "Retired language models / retired music models",
+          "MiniMax-M2.7, music-3.0"
+        ]
+      ]
+    },
+    {
+      "id": "text",
+      "kind": "table",
+      "title": "Language Models",
+      "icon": "i-brain",
+      "nav": "Language Models",
+      "desc": "All three are native multimodal models with a 1,000,000-token context; deep thinking is on by default and cannot be disabled (thinking.type=disabled or effort=none returns 400), so depth is tuned only via the effort tiers; prices are in CNY per million tokens (input / output / cache read, in that order)",
+      "columns": [
+        "Model ID",
+        "Tier",
+        "Price",
+        "Modality",
+        "Reasoning",
+        "Speed",
+        "Context",
+        "Input",
+        "Output",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "tier",
+        "price",
+        "mods",
+        "reasoning",
+        "speed",
+        "ctx",
+        "ctx",
+        "ctx",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "MiniMax-M4",
+            "badges": [
+              "NEW",
+              "Rec"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥5.00 / ¥20.00 / ¥0.30</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          5,
+          3,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "Native-multimodal open-source flagship with 2.74T total parameters and 66B activated per token; officially the most intelligent model to date; <span class=\"mono-dim\">effort</span> accepts low / medium / high / xhigh / max (default max); supports thinking blocks and interleaved thinking, with thinking content returned via <span class=\"mono-dim\">reasoning_content</span> under the OpenAI-compatible protocol; the output limit is not published (docs use max_tokens 4096 as an example)"
+        ],
+        [
+          {
+            "id": "MiniMax-M3.1-Flash",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥1.00 / ¥4.00 / ¥0.10</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          4,
+          4,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "Native-multimodal Frontier Coding model with 1M context and adjustable thinking depth (<span class=\"mono-dim\">effort</span> has five tiers, default max); after the M2.5 / M2.7 series retired, M Plan and Token Plan requests have been routed to this model since 2026-10-19 (original model names are kept as compatibility entries); the output limit is not published"
+        ],
+        [
+          {
+            "id": "MiniMax-M3",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥2.10 / ¥8.40 / ¥0.42</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          3,
+          3,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "Previous-generation Frontier Coding model, permanently 50% off: 2.10 / 8.40 / 0.42 for inputs up to 512k, 4.20 / 16.80 / 0.84 above 512k; priority service (<span class=\"mono-dim\">service_tier=priority</span>) is billed at 1.5× the standard price (3.15 / 12.60 / 0.63 and 6.30 / 25.20 / 1.26); thinking depth cannot be adjusted; models-intro files it under historical models while faq/models still lists it as available"
+        ]
+      ]
+    },
+    {
+      "id": "video",
+      "kind": "table",
+      "title": "Video Models",
+      "icon": "i-video",
+      "nav": "Video Models",
+      "desc": "The H3 series is billed per second: output video and input video are charged separately (all task types share the same unit price for a given model and resolution), input images are charged per image beyond the free allowance, and audio input is free; all four generation models support text-to-video (t2v), image-to-video (i2v), first-last-frame (fl2v) and multimodal reference (ref: image, video and audio)",
+      "columns": [
+        "Model ID",
+        "Tier",
+        "Price",
+        "Modality",
+        "Spec",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "tier",
+        "price",
+        "mods",
+        "plain",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "MiniMax-H3",
+            "badges": [
+              "Rec"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥0.80 / ¥0.50</span>"
+          },
+          [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "2K / 768P · 4-15s",
+          "Quality first, suited to high-quality video creation; prices are 2K / 768P output video per second (input video is priced the same); input images are ¥0.20 each, with the first 5 images per task free"
+        ],
+        [
+          {
+            "id": "MiniMax-H3-Highspeed",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥0.40 / ¥0.26</span>"
+          },
+          [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "768P / 480P",
+          "Balances quality and speed for everyday content creation; prices are 768P / 480P output video per second (input video is priced the same); input images are ¥0.20 each (first 5 free)"
+        ],
+        [
+          {
+            "id": "MiniMax-H3-Lite",
+            "badges": []
+          },
+          "budget",
+          {
+            "raw": "<span class=\"mono-dim\">¥0.26 / ¥0.16</span>"
+          },
+          [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "768P / 480P",
+          "Lower cost for creative experiments and batch generation; prices are 768P / 480P output video per second (input video is priced the same); input images are ¥0.13 each (first 5 free)"
+        ],
+        [
+          {
+            "id": "MiniMax-H3-Max",
+            "badges": []
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥0.50 / ¥0.33</span>"
+          },
+          [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "768P / 480P · multi-asset reference",
+          "Extended H3-series model supporting image, video and audio references; prices are 768P / 480P output video per second; input video is ¥0.97 / ¥0.37 per second; input images are ¥0.50 each, with the first 2 images per task free"
+        ],
+        [
+          {
+            "id": "MiniMax-H3-Regeneration",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥0.30 / ¥0.30 / ¥0.15</span>"
+          },
+          [
+            "video",
+            "image"
+          ],
+          "768P → 2K",
+          "Regenerates a 768P video produced by MiniMax-H3 into 2K; prices are output video per second / input video per second / input image each; the original task inputs are billed again (first 5 images free), charged separately from the original task"
+        ],
+        [
+          {
+            "id": "MiniMax-H3-Context-IR",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥5.80 / ¥23.00</span>"
+          },
+          [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "Prompt enhancement · CNY / M tokens",
+          "Deeply understands multimodal context and generates structured, semantically richer video prompts; prices are input / output (CNY per million tokens)"
+        ]
+      ]
+    },
+    {
+      "id": "image",
+      "kind": "table",
+      "title": "Image Models",
+      "icon": "i-image",
+      "nav": "Image Models",
+      "desc": "The H3-Image series is billed per token (text input / image input / image output have different unit prices) and supports text-to-image plus image editing (1-16 reference images) with streaming output; when the delivered image is at least 16.6 megapixels (4K), the whole request is 50% off for a limited time",
+      "columns": [
+        "Model ID",
+        "Tier",
+        "Price",
+        "Modality",
+        "Spec",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "tier",
+        "price",
+        "mods",
+        "plain",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "MiniMax-H3-Image",
+            "badges": [
+              "Rec"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥15 / ¥10 / ¥25</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          "1K / 2K / 4K · text-to-image + editing",
+          "Standard version; prices are text input / image input / image output (CNY per million tokens); output size can be set by width and height or by area tier plus aspect ratio; per-image reference: 1K text-to-image ¥0.1430, 2K ¥0.1531, 4K ¥0.2261 (after the 50% discount)"
+        ],
+        [
+          {
+            "id": "MiniMax-H3-Image-Highspeed",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥15 / ¥20 / ¥50</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          "1K / 2K / 4K · high-speed",
+          "High-speed version with the same parameters and limits as the standard version; prices are text input / image input / image output (CNY per million tokens); per-image reference: 1K ¥0.2319, 2K ¥0.2380, 4K ¥0.4275 (after the 50% discount)"
+        ],
+        [
+          {
+            "id": "H3-Image-Context-IR",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥15</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          "Prompt enhancement · CNY / M tokens",
+          "Calls MiniMax-H3-Image prompt enhancement on its own, returning the enhanced prompt synchronously without generating an image; input price ¥15 per million tokens"
+        ]
+      ]
+    },
+    {
+      "id": "speech",
+      "kind": "table",
+      "title": "Speech Models",
+      "icon": "i-speaker",
+      "nav": "Speech Models",
+      "desc": "Speech synthesis is billed per character (1 Chinese character = 2 characters; letters, punctuation and spaces count as 1 each); synchronous T2A and asynchronous long-text T2A Async share the same price, with up to 1,000,000 characters per async request; speech recognition is billed per hour",
+      "columns": [
+        "Model ID",
+        "Tier",
+        "Price",
+        "Modality",
+        "Spec",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "tier",
+        "price",
+        "mods",
+        "plain",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "speech-2.8-hd",
+            "badges": [
+              "Rec"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥3.50</span>"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          "CNY / 10k chars · sync + async",
+          "New-generation HD speech model that blends emotion rendering with filler words; supports volume, pitch and speed control plus mixing, as well as bitrate, sample rate and audio duration / size return parameters; suited to fast short-text synthesis"
+        ],
+        [
+          {
+            "id": "speech-2.8-turbo",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥2.00</span>"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          "CNY / 10k chars · sync + async",
+          "New-generation Turbo speech model: faster and cheaper, with the same API capabilities as the HD version"
+        ],
+        [
+          {
+            "id": "speech-2.6-hd",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥3.50</span>"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          "CNY / 10k chars · sync + async",
+          "Previous-generation HD with top-tier audio quality and prosody; models-intro files it under historical models while faq/models still lists it as available"
+        ],
+        [
+          {
+            "id": "speech-2.6-turbo",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥2.00</span>"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          "CNY / 10k chars · sync + async",
+          "Previous-generation Turbo with excellent audio quality and ultra-low latency; models-intro files it under historical models while faq/models still lists it as available"
+        ],
+        [
+          {
+            "id": "speech-02-hd",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥3.50</span>"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          "CNY / 10k chars · sync + async",
+          "Earlier-generation HD with strong prosody and stability, and outstanding cloning similarity and audio quality"
+        ],
+        [
+          {
+            "id": "speech-02-turbo",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥2.00</span>"
+          },
+          [
+            "text",
+            "audio"
+          ],
+          "CNY / 10k chars · sync + async",
+          "Earlier-generation Turbo with improved low-resource language capability"
+        ],
+        [
+          {
+            "id": "Speech-to-Text",
+            "badges": []
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">¥2.50</span>"
+          },
+          [
+            "audio",
+            "text"
+          ],
+          "CNY / hour · streaming",
+          "Speech recognition (ASR): audio to text with streaming responses, speaker diarization and subtitle (srt / vtt) export; useful for meeting notes, podcast / video transcription, content moderation and call QA"
+        ]
+      ]
+    },
+    {
+      "id": "tools",
+      "kind": "table",
+      "title": "Tools & Resource Packs",
+      "icon": "i-grid",
+      "nav": "Tools & Resource Packs",
+      "desc": "Server-side tools are billed per call; voice management is billed per voice (not charged at design / cloning time, only when the voice is first used for synthesis); speech resource packs are prepaid allowances — HD and Turbo series each use their own packs, and unused balance expires",
+      "columns": [
+        "Item",
+        "Price",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "price",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "web_search",
+            "badges": []
+          },
+          {
+            "raw": "<span class=\"mono-dim\">¥0.03</span>"
+          },
+          "Server-side tool: web search — the model runs the search server-side and answers from the results; ¥0.03 per call"
+        ],
+        [
+          {
+            "id": "API-vlm",
+            "badges": []
+          },
+          {
+            "raw": "<span class=\"mono-dim\">¥0.025</span>"
+          },
+          "Called through the M Plan MCP plugin or a tool's built-in vision interface; ¥0.025 per call; M Plan calls deduct the plan allowance at the pay-as-you-go price, and the balance is topped up from purchased credits once the allowance is exhausted"
+        ],
+        [
+          {
+            "id": "voice-design",
+            "badges": []
+          },
+          {
+            "raw": "<span class=\"mono-dim\">¥9.90</span>"
+          },
+          "Voice design: generates a voice (voice_id) from a text description prompt, usable with synchronous and asynchronous speech synthesis; not charged at creation, only when first used for synthesis; in-API audition is billed at ¥2.00 per 10k characters"
+        ],
+        [
+          {
+            "id": "voice-cloning",
+            "badges": []
+          },
+          {
+            "raw": "<span class=\"mono-dim\">¥9.90</span>"
+          },
+          "Voice cloning: LLM-based cloning that does not need long high-quality source audio; not charged at cloning time, only when first used for synthesis; audition characters are billed at the chosen audition model's price"
+        ],
+        [
+          {
+            "id": "speech-pack-hd",
+            "badges": []
+          },
+          {
+            "raw": "<span class=\"mono-dim\">¥630 / ¥5,950 / ¥56,000</span>"
+          },
+          "Speech resource pack, HD series, three tiers (saving 10% / 15% / 20%), list prices ¥700 / ¥7,000 / ¥70,000; total characters 2M / 20M / 200M; validity 1 month / 3 months / 1 year; RPM 60 / 200 / 500, each including 10 / 30 / 300 quick-clone voices"
+        ],
+        [
+          {
+            "id": "speech-pack-turbo",
+            "badges": []
+          },
+          {
+            "raw": "<span class=\"mono-dim\">¥360 / ¥3,400 / ¥32,000</span>"
+          },
+          "Speech resource pack, Turbo series, three tiers (saving 10% / 15% / 20%), list prices ¥400 / ¥4,000 / ¥40,000; total characters 2M / 20M / 200M; validity 1 month / 3 months / 1 year; unused balance is not carried over and expires"
+        ]
+      ]
+    },
+    {
+      "id": "historical",
+      "kind": "table",
+      "title": "Legacy & Retired Models",
+      "icon": "i-circle-off",
+      "nav": "Legacy / Retired",
+      "desc": "\"Legacy\" means previous-generation models that are still on sale (listed as available in faq/models and priced on the pricing page, while models-intro files them under the historical-models accordion); \"Retired\" means models the official model list marks as offline",
+      "columns": [
+        "Model ID",
+        "Lifecycle",
+        "Replacement",
+        "Notes"
+      ],
+      "row_types": [
+        "model_id",
+        "lifecycle",
+        "replacement",
+        "mdesc"
+      ],
+      "rows": [
+        [
+          {
+            "id": "MiniMax-Hailuo-2.3",
+            "badges": []
+          },
+          "legacy",
+          "MiniMax-H3",
+          "Previous-generation video model; text-to-video and image-to-video: 768P 6s ¥2.00, 768P 10s ¥4.00, 1080P 6s ¥3.50 (CNY per video)"
+        ],
+        [
+          {
+            "id": "MiniMax-Hailuo-2.3-Fast",
+            "badges": []
+          },
+          "legacy",
+          "MiniMax-H3-Highspeed",
+          "Previous-generation image-to-video model; 768P 6s ¥1.35, 768P 10s ¥2.25, 1080P 6s ¥2.31 (CNY per video)"
+        ],
+        [
+          {
+            "id": "MiniMax-Hailuo-02",
+            "badges": []
+          },
+          "legacy",
+          "MiniMax-H3",
+          "Previous-generation video model; 768P 6s ¥2.00, 768P 10s ¥4.00, 1080P 6s ¥3.50, 512P 6s ¥0.60, 512P 10s ¥1.00 (CNY per video)"
+        ],
+        [
+          {
+            "id": "image-01",
+            "badges": []
+          },
+          "legacy",
+          "MiniMax-H3-Image",
+          "Previous-generation image model with fine visual quality, supporting text-to-image and image-to-image; ¥0.025 per image"
+        ],
+        [
+          {
+            "id": "image-01-live",
+            "badges": []
+          },
+          "legacy",
+          "MiniMax-H3-Image",
+          "Previous-generation image model with enhanced hand-drawn and cartoon styles; ¥0.025 per image"
+        ],
+        [
+          {
+            "id": "MiniMax-M2.7",
+            "badges": []
+          },
+          "retired",
+          "MiniMax-M3.1-Flash",
+          "M2.5 / M2.7 series: closed to new users on 2026-10-19 and fully retired on 2026-11-18; M Plan and Token Plan requests have been routed to MiniMax-M3.1-Flash since 2026-10-19, with the original model names kept as compatibility entries"
+        ],
+        [
+          {
+            "id": "MiniMax-M2.7-highspeed",
+            "badges": []
+          },
+          "retired",
+          "MiniMax-M3.1-Flash",
+          "Same as above, M2.7 high-speed variant; fully retired on 2026-11-18"
+        ],
+        [
+          {
+            "id": "MiniMax-M2.5",
+            "badges": []
+          },
+          "retired",
+          "MiniMax-M3.1-Flash",
+          "Same as above, M2.5 series; closed to new users on 2026-10-19 and fully retired on 2026-11-18"
+        ],
+        [
+          {
+            "id": "MiniMax-M2.5-highspeed",
+            "badges": []
+          },
+          "retired",
+          "MiniMax-M3.1-Flash",
+          "Same as above, M2.5 high-speed variant; fully retired on 2026-11-18"
+        ],
+        [
+          {
+            "id": "MiniMax-M2.1",
+            "badges": []
+          },
+          "retired",
+          "MiniMax-M4",
+          "Retired; no specific retirement date is published — migrate to MiniMax-M4"
+        ],
+        [
+          {
+            "id": "MiniMax-M2.1-highspeed",
+            "badges": []
+          },
+          "retired",
+          "MiniMax-M4",
+          "Retired; no specific retirement date is published — migrate to MiniMax-M4"
+        ],
+        [
+          {
+            "id": "MiniMax-M2",
+            "badges": []
+          },
+          "retired",
+          "MiniMax-M4",
+          "Retired; no specific retirement date is published — migrate to MiniMax-M4"
+        ],
+        [
+          {
+            "id": "M2-her",
+            "badges": []
+          },
+          "retired",
+          "MiniMax-M4",
+          "Retired; no specific retirement date is published — migrate to MiniMax-M4"
+        ],
+        [
+          {
+            "id": "music-3.0",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Music models were retired on 2026-08-20 and are no longer available to new users, though historical paying users can keep calling the existing API; the price before retirement was ¥1.0 per song"
+        ],
+        [
+          {
+            "id": "music-2.6",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Same as above, retired on 2026-08-20; the price before retirement was ¥1.0 per song"
+        ],
+        [
+          {
+            "id": "music-cover",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Same as above, cover model, retired on 2026-08-20"
+        ],
+        [
+          {
+            "id": "music-3.0-free",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Same as above, free variant, retired on 2026-08-20"
+        ],
+        [
+          {
+            "id": "music-2.6-free",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Same as above, free variant, retired on 2026-08-20"
+        ],
+        [
+          {
+            "id": "music-cover-free",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Same as above, cover free variant, retired on 2026-08-20"
+        ],
+        [
+          {
+            "id": "Music-2.5+",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Same as above, retired on 2026-08-20; the price before retirement was ¥1.0 per song"
+        ],
+        [
+          {
+            "id": "Music-2.5",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Same as above, retired on 2026-08-20; the price before retirement was ¥1.0 per song"
+        ],
+        [
+          {
+            "id": "Music-2.0",
+            "badges": []
+          },
+          "retired",
+          "MiniMax Audio / open-source Music 3",
+          "Same as above, retired on 2026-08-20; the price before retirement was ¥0.25 per song"
+        ]
+      ]
+    },
+    {
+      "id": "matrix",
+      "kind": "table",
+      "title": "Capability Matrix",
+      "icon": "i-target",
+      "nav": "Capability Matrix",
+      "desc": "Find the primary and fallback model by typical scenario",
+      "columns": [
+        "Scenario",
+        "Recommended",
+        "Alternatives",
+        "Key capability"
+      ],
+      "row_types": [
+        "scene",
+        "mono",
+        "mono",
+        "raw"
+      ],
+      "rows": [
+        [
+          {
+            "icon": "i-brain",
+            "text": "Hardest reasoning / long-horizon coding"
+          },
+          "MiniMax-M4",
+          "MiniMax-M3.1-Flash",
+          "<span class=\"tag t-teal\">Thinking cannot be disabled</span> <span class=\"tag t-green\">5 effort tiers</span> <span class=\"mono-dim\">1M context</span>"
+        ],
+        [
+          {
+            "icon": "i-code",
+            "text": "Agent / tool calling"
+          },
+          "MiniMax-M4",
+          "MiniMax-M3.1-Flash",
+          "<span class=\"tag t-teal\">Interleaved thinking</span> <span class=\"tag t-green\">Tool use</span> <span class=\"mono-dim\">Anthropic / OpenAI compatible</span>"
+        ],
+        [
+          {
+            "icon": "i-chat",
+            "text": "Chat / Writing"
+          },
+          "MiniMax-M3.1-Flash",
+          "MiniMax-M3",
+          "<span class=\"tag t-green\">¥1.00 / ¥4.00</span> <span class=\"mono-dim\">adjustable thinking depth</span>"
+        ],
+        [
+          {
+            "icon": "i-video",
+            "text": "High-quality video generation"
+          },
+          "MiniMax-H3",
+          "MiniMax-H3-Max",
+          "<span class=\"tag t-teal\">Up to 2K</span> <span class=\"tag t-green\">4-15s</span> <span class=\"mono-dim\">t2v / i2v / fl2v / ref</span>"
+        ],
+        [
+          {
+            "icon": "i-coin",
+            "text": "Low-cost batch video"
+          },
+          "MiniMax-H3-Lite",
+          "MiniMax-H3-Highspeed",
+          "<span class=\"tag t-green\">From ¥0.16 / s</span> <span class=\"mono-dim\">480P / 768P</span>"
+        ],
+        [
+          {
+            "icon": "i-image",
+            "text": "Image generation / editing"
+          },
+          "MiniMax-H3-Image",
+          "MiniMax-H3-Image-Highspeed",
+          "<span class=\"tag t-teal\">1-16 reference images</span> <span class=\"tag t-green\">4K 50% off (limited time)</span> <span class=\"mono-dim\">streaming output</span>"
+        ],
+        [
+          {
+            "icon": "i-speaker",
+            "text": "Speech synthesis"
+          },
+          "speech-2.8-hd",
+          "speech-2.8-turbo",
+          "<span class=\"tag t-teal\">Emotion rendering</span> <span class=\"tag t-green\">1M chars async</span> <span class=\"mono-dim\">¥3.50 / ¥2.00 per 10k chars</span>"
+        ]
+      ]
+    }
+  ]
+}

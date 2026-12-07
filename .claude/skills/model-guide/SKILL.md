@@ -18,9 +18,11 @@ description: 生成或更新大模型选择指南 HTML 页面（model userguide 
 | **Google Gemini** | `gemini-model-userguide.html` / `gemini-model-userguide-en.html` | `data/gemini.json` + `data/gemini-en.json` | `references/providers/gemini.md` | `gemini/fetch_docs.py` / `gemini/verify_models.py` / `gemini/make_gemini_en.py` | ✅ 已沉淀（全链路验证通过；**中英双语**；快照新鲜度校验） |
 | **智谱 Z.ai** | `zai-model-userguide.html` / `zai-model-userguide-en.html` | `data/zai.json` + `data/zai-en.json` | `references/providers/zai.md` | `scripts/zai/fetch_docs.py` / `zai/make_zai_en.py` | ✅ 已沉淀（模板生成 + 页面生成全链路验证通过；**中英双语**） |
 | **Anthropic** | `anthropic-model-userguide.html` / `anthropic-model-userguide-en.html` | `data/anthropic.json` + `data/anthropic-en.json` | `references/providers/anthropic.md` | `scripts/anthropic/fetch_models.py` / `scripts/anthropic/make_anthropic_en.py` | ✅ 已沉淀（系列页发现通道 + 模板生成全链路验证通过；**中英双语**） |
+| **Moonshot Kimi** | `kimi-model-userguide.html` / `kimi-model-userguide-en.html` | `data/kimi.json` + `data/kimi-en.json` | `references/providers/kimi.md` | `scripts/kimi/fetch_docs.py` / `scripts/kimi/verify_models.py` / `scripts/kimi/update_data.py` / `scripts/kimi/make_kimi_en.py` | ✅ 已沉淀（直连抓取 + RSC `DocTable` 解析 + 官方 ID 差集校验 + 价格/上下文自动回填全链路验证通过；**中英双语**） |
+| **MiniMax** | `minimax-model-userguide.html` / `minimax-model-userguide-en.html` | `data/minimax.json` + `data/minimax-en.json` | `references/providers/minimax.md` | `scripts/minimax/fetch_docs.py` / `scripts/minimax/verify_models.py` / `scripts/minimax/update_data.py` / `scripts/minimax/make_minimax_en.py` | ✅ 已沉淀（直连抓取 + md / 内嵌 HTML table 解析 + 官方清单差集 + 价格回填全链路验证通过；**全模态**（语言 / 视频 / 图片 / 语音）、人民币计价；**中英双语**） |
 | DeepSeek / 其他 | — | — | 待沉淀 | — | ⬜ 待做 |
 
-**OpenAI、Qwen、Gemini、Z.ai、Anthropic 已完成模板化全链路（官方抓取 → 数据文件 → 渲染页面）。根目录 `index.html` 是由 `scripts/render_index.py` 生成的聚合页（不再 iframe 嵌套子页）：复用同一套单元格渲染器把五家厂商数据预渲染进 `assets/guide-data.<lang>.js`，外壳为「顶栏 + 侧栏（厂商/目录）+ 原生内容区」，支持全站模型/场景检索、深链 `#/<厂商>/<区块>`、明暗主题与中英切换。当前厂商顺序为 OpenAI → Anthropic → Gemini → Qwen → Z.ai（由 `assets/site.json` 决定）。新增厂商接入见「接入 index.html 聚合页」小节。用户提到 DeepSeek 等页面时，通用工作流（提取/渲染/校验/设计规范）直接适用，但官方数据源方法尚未沉淀——按「新增提供商指南」补做后再大规模更新。
+**OpenAI、Qwen、Gemini、Z.ai、Anthropic、Kimi、MiniMax 已完成模板化全链路（官方抓取 → 数据文件 → 渲染页面）。根目录 `index.html` 是由 `scripts/render_index.py` 生成的聚合页（不再 iframe 嵌套子页）：复用同一套单元格渲染器把七家厂商数据预渲染进 `assets/guide-data.<lang>.js`，外壳为「顶栏 + 侧栏（厂商/目录）+ 原生内容区」，支持全站模型/场景检索、深链 `#/<厂商>/<区块>`、明暗主题与中英切换。当前厂商顺序为 OpenAI → Anthropic → Gemini → Qwen → Z.ai → Kimi → MiniMax（由 `assets/site.json` 决定）。新增厂商接入见「接入 index.html 聚合页」小节。用户提到 DeepSeek 等页面时，通用工作流（提取/渲染/校验/设计规范）直接适用，但官方数据源方法尚未沉淀——按「新增提供商指南」补做后再大规模更新。
 
 ## 新增提供商指南
 
@@ -68,15 +70,17 @@ description: 生成或更新大模型选择指南 HTML 页面（model userguide 
    - Azure 文档（模型清单、退役计划）用 `scripts/openai/fetch_azure_docs.py` 直连抓取，可 `--section "Azure OpenAI"` 只取所需章节，用于核对 token 数与退役计划。
    - 抓完 OpenAI 详情页后用 `scripts/openai/parse_cards.py` 解析为 JSON。
    - 模型详情页追加 `.md` 可拿到 Markdown 版本（含价格表、上下文/输入/输出 token 数），比解析 HTML 更可靠。
+   - Kimi 侧要点（2026-12-07 实测）：`platform.kimi.ai` **可直连**，`python scripts/kimi/fetch_docs.py models pricing/chat api/models-overview -o _g_kimi/ --json` 一条命令抓 HTML+md 双通道并缓存。**关键坑：`.md` 版自定义表格（`DocTable`）被剥空**（渲染成空 `<table>`），价格数值必须从 HTML 的 RSC payload `_jsx(DocTable,{...rows:[[...]]})` 解析（脚本内置 `parse_doc_table()`）；`models` / `api/models-overview` 是普通 Markdown 管道表，md 版完整。抓完用 `scripts/kimi/verify_models.py` 做官方 ID 差集校验。
+   - MiniMax 侧要点（2026-12-07 实测）：`platform.minimax.cn` **可直连**，`.md` 版**表格完整**（与 Kimi 相反，无需解析 RSC），但视频 / 图片「单张生成费用」等表是**内嵌 HTML `<table>`（含 `rowSpan`）**，且大量表格包在 `> [accordion]` / `> [tab]` 引用块里——`scripts/minimax/fetch_docs.py` 的 `unwrap_blockquote()` + `parse_html_tables()` 负责还原。价格以**人民币**计价、单位多样（每百万 tokens / 每秒 / 每张 / 每万字符 / 每小时 / 每音色 / 每次），因此页面价格列用 `price` 的 `{"raw": ...}` 直显官方单价、**不套 6 档 USD 阶梯条**；模型清单权威是 `faq/models`（可用 + 历史两区），与 `guides/models-intro` 的「历史模型」折叠区口径不一致，页面分「现役主表」与「存量 / 已下线」两层注明。
 2. **映射为页面档位**：严格按 `references/page-style.md` 的映射表——推理 5 档（官方图标格数 1:1）、速度 5 档、价格 6 档、模态图标。**官方标 Intelligence 的模型是非推理模型，归入"快速"档，不要标推理点。**
-3. **批量更新**：`fill_objective_fields.py --write` 自动回填客观字段；新增模型在 data JSON 对应 section 插行（objective 字段可先留空再自动填）；**统计数字同步改——`meta.stats` 首个数字「收录模型」= 各模型表行数之和（排除 `naming`/`matrix` 等辅助表与 `deprecated`/`historical` 区；Z.ai 的 `69+` 含 historical 为既有口径），更新后应核对与页面实际一致**；更新日期用 `sync_dates.py --write --date YYYY-MM-DD` 统一——**务必显式传 `--date` 指定本次实际更新日期**（本次踩坑：不带 `--date` 会取文件内旧日期，导致页面显示过期同步日期；且 zh/en 全部 8 份数据文件都要跑，保持两语言一致）——只动「（YYYY-MM-DD 同步）」括注与 `footer_updated`，表格行内的官方退役日期不受影响；不带参数运行可只报告一致性；**每次更新必须在 `diff/` 目录生成日期命名（如 `diff/2026-08-30.md`）的变更记录，同一天所有提供商的变更写入同一文件，按 `## 提供商` 分节**，且只记录模型数据变更（新增/删除/字段变更），每行一条。
+3. **批量更新**：`fill_objective_fields.py --write` 自动回填客观字段（Kimi 用 `scripts/kimi/update_data.py --pricing ... --overview ... --apply --date YYYY-MM-DD`，只回填价格档位 key 与「上下文 / 输入」两列 ctx；MiniMax 用 `scripts/minimax/update_data.py --pricing ... --apply --date YYYY-MM-DD`，只回填价格 raw 单元格、多档规格只做漂移检查；两者编辑字段均不动）；新增模型在 data JSON 对应 section 插行（objective 字段可先留空再自动填）；**统计数字同步改——`meta.stats` 首个数字「收录模型」= 各模型表行数之和（排除 `naming`/`matrix` 等辅助表与 `deprecated`/`historical` 区；Z.ai 的 `69+` 含 historical 为既有口径），更新后应核对与页面实际一致**；更新日期用 `sync_dates.py --write --date YYYY-MM-DD` 统一——**务必显式传 `--date` 指定本次实际更新日期**（本次踩坑：不带 `--date` 会取文件内旧日期，导致页面显示过期同步日期；且 zh/en 全部数据文件都要跑，保持两语言一致）——只动「（YYYY-MM-DD 同步）」括注与 `footer_updated`，表格行内的官方退役日期不受影响；不带参数运行可只报告一致性；**每次更新必须在 `diff/` 目录生成日期命名（如 `diff/2026-08-30.md`）的变更记录，同一天所有提供商的变更写入同一文件，按 `## 提供商` 分节**，且只记录模型数据变更（新增/删除/字段变更），每行一条。
 4. **双语同步（必做）**：`<厂商>.json` 改完后必须同步英文数据与页面——先跑对应 `make_<厂商>_en.py`（新中文文案会漏翻告警，补翻译表后重跑，直至输出「全部中文已翻译」），再 `render_guide.py` 渲染。渲染器会自动检测同目录的 `<厂商>-en.json` 并**一并渲染英文页 + 自动跑 `check_bilingual.py` 中英文语义一致性校验**（结构镜像 / 语言中立档位值 / 模型 ID 集合 / en 无中文残留），任一项不一致即失败退出；只需中文页时加 `--zh-only`。**渲染输出路径是本次踩坑点（2026-09-01）：`render_guide.py` 的 `-o` 是相对当前工作目录的——必须在项目根目录 `d:/github-code/cloud-model-use` 执行命令（`python .claude/skills/model-guide/scripts/render_guide.py .claude/skills/model-guide/data/<厂商>.json -o <厂商>-model-userguide.html`），否则会把页面输出到技能目录内，而根目录的实际页面不会被更新（表现为"页面底部 Last updated 还是旧日期"）。渲染后务必核对根目录页面的同步日期与本次一致。**
 5. **校验**：渲染器自动调用 check_html.py（zh/en 两页都会跑）。列结构变更（增删列/增删行类型）后重点检查结构不一致的表。
-6. **清理临时文件**：任务结束后删除本次产生的临时抓取文件（`_gemini_*.html`、`_aliyun_*.html`、`_azure_tmp.html`、`_rt*.html/json` 等）。`_model_pages/`、`_model_md/` 是可复用缓存，可保留或按需清理；所有临时/缓存路径必须已在 `.gitignore` 中声明。
+6. **清理临时文件**：任务结束后删除本次产生的临时抓取文件（`_gemini_*.html`、`_aliyun_*.html`、`_azure_tmp.html`、`_rt*.html/json`、`_g_kimi/` 与 `_g_kimi_*`、`_g_minimax/` 与 `_g_minimax_*` 等）。`_model_pages/`、`_model_md/` 是可复用缓存，可保留或按需清理；所有临时/缓存路径必须已在 `.gitignore` 中声明。
 
 ## 按提供商独立更新
 
-五个已沉淀厂商在数据、脚本、页面上**完全独立**：
+七个已沉淀厂商在数据、脚本、页面上**完全独立**：
 - 各厂商有独立的 `data/<厂商>.json` 事实源；
 - 各厂商有独立的官方数据源方法、抓取/解析脚本；
 - 渲染生成独立的 `<厂商>-model-userguide.html`；
@@ -104,6 +108,24 @@ python scripts/fill_objective_fields.py .claude/skills/model-guide/data/openai.j
 python scripts/openai/make_openai_en.py                # 同步英文数据（漏翻会告警）
 python scripts/sync_dates.py --write .claude/skills/model-guide/data/openai.json
 python scripts/render_guide.py .claude/skills/model-guide/data/openai.json -o openai-model-userguide.html
+```
+
+```bash
+# 示例：仅更新 Moonshot Kimi（直连；价格表必须走 HTML 的 RSC DocTable 解析，md 版表格是空壳）
+python scripts/kimi/fetch_docs.py models pricing/chat api/models-overview -o _g_kimi/ --json
+python scripts/kimi/verify_models.py _g_kimi/models.md --pricing _g_kimi/pricing_chat.tables.json   # 官方 ID 差集，缺失 exit 1
+python scripts/kimi/update_data.py --pricing _g_kimi/pricing_chat.tables.json --overview _g_kimi/api_models_overview.md --apply --date YYYY-MM-DD   # 回填价格档位与上下文 + 写 diff
+python scripts/kimi/make_kimi_en.py                   # 同步英文数据（漏翻会告警）
+python scripts/render_guide.py .claude/skills/model-guide/data/kimi.json -o kimi-model-userguide.html
+```
+
+```bash
+# 示例：仅更新 MiniMax（直连；md 表格完整，但视频/图片表是内嵌 HTML <table>，需 HTML 解析）
+python scripts/minimax/fetch_docs.py pricing/overview faq/models guides/models-intro guides/text-generation -o _g_minimax/ --json
+python scripts/minimax/verify_models.py _g_minimax/faq_models.md          # 官方可用+历史清单差集，缺失 exit 1
+python scripts/minimax/update_data.py --pricing _g_minimax/pricing_overview.tables.json --apply --date YYYY-MM-DD   # 回填价格 raw + 写 diff
+python scripts/minimax/make_minimax_en.py               # 同步英文数据（漏翻会告警）
+python scripts/render_guide.py .claude/skills/model-guide/data/minimax.json -o minimax-model-userguide.html
 ```
 
 ### 官方快照新鲜度（2026-11-30 复盘）
@@ -148,13 +170,27 @@ python scripts/anthropic/fetch_models.py                     # 系列页发现�
 python scripts/anthropic/make_anthropic_en.py
 python scripts/render_guide.py .claude/skills/model-guide/data/anthropic.json -o anthropic-model-userguide.html
 
+python scripts/kimi/fetch_docs.py models pricing/chat api/models-overview -o _g_kimi/ --json
+python scripts/kimi/verify_models.py _g_kimi/models.md --pricing _g_kimi/pricing_chat.tables.json
+python scripts/kimi/update_data.py --pricing _g_kimi/pricing_chat.tables.json --overview _g_kimi/api_models_overview.md --apply --date YYYY-MM-DD
+python scripts/kimi/make_kimi_en.py
+python scripts/render_guide.py .claude/skills/model-guide/data/kimi.json -o kimi-model-userguide.html
+
+python scripts/minimax/fetch_docs.py pricing/overview faq/models guides/models-intro guides/text-generation -o _g_minimax/ --json
+python scripts/minimax/verify_models.py _g_minimax/faq_models.md
+python scripts/minimax/update_data.py --pricing _g_minimax/pricing_overview.tables.json --apply --date YYYY-MM-DD
+python scripts/minimax/make_minimax_en.py
+python scripts/render_guide.py .claude/skills/model-guide/data/minimax.json -o minimax-model-userguide.html
+
 # 3. 统一同步日期（zh/en 两份数据文件都要跑，保持两语言日期一致；--date 显式指定本次实际更新日期）
 python scripts/sync_dates.py --write --date 2026-09-01 \
   .claude/skills/model-guide/data/openai.json .claude/skills/model-guide/data/openai-en.json \
   .claude/skills/model-guide/data/gemini.json .claude/skills/model-guide/data/gemini-en.json \
   .claude/skills/model-guide/data/qwen.json .claude/skills/model-guide/data/qwen-en.json \
   .claude/skills/model-guide/data/zai.json .claude/skills/model-guide/data/zai-en.json \
-  .claude/skills/model-guide/data/anthropic.json .claude/skills/model-guide/data/anthropic-en.json
+  .claude/skills/model-guide/data/anthropic.json .claude/skills/model-guide/data/anthropic-en.json \
+  .claude/skills/model-guide/data/kimi.json .claude/skills/model-guide/data/kimi-en.json \
+  .claude/skills/model-guide/data/minimax.json .claude/skills/model-guide/data/minimax-en.json
 
 # 4. 重渲聚合页 index.html + 数据包（render_guide.py 已自动执行；改日期等未经 render_guide 的改动后需手动跑）
 python scripts/render_index.py            # --check 只核对不写盘
@@ -207,7 +243,7 @@ data/<厂商>-en.json（en 副本）────────render_guide.py --la
 
 - **英文数据生成**：改完 `data/<厂商>.json` 后运行对应脚本（路径已在脚本内自动推导）：
   - OpenAI → `python scripts/openai/make_openai_en.py`
-  - Qwen → `python scripts/qwen/make_qwen_en.py`；Gemini → `scripts/gemini/make_gemini_en.py`；Z.ai → `scripts/zai/make_zai_en.py`
+  - Qwen → `python scripts/qwen/make_qwen_en.py`；Gemini → `scripts/gemini/make_gemini_en.py`；Z.ai → `scripts/zai/make_zai_en.py`；Kimi → `scripts/kimi/make_kimi_en.py`；MiniMax → `scripts/minimax/make_minimax_en.py`
   
   脚本按翻译表精确替换编辑字段，语言中立字段原样保留；**漏翻的中文会告警列出**（exit 1），需补进翻译表后重跑。翻译是递归的，`{"raw": html}`、ctx 高亮 `{"v": …, "hi": true}` 等嵌套结构也会翻译。
 - **渲染两页**（以 Qwen 为例，其余同）：渲染 zh 数据时渲染器会自动检测同目录的 `<厂商>-en.json` 并**一并渲染英文页 + 自动跑 `check_bilingual.py` 中英文语义一致性校验**，一条命令即可完成两页与校验：
@@ -222,7 +258,7 @@ data/<厂商>-en.json（en 副本）────────render_guide.py --la
 
 ## 已评估暂缓事项
 
-- ~~**中英文切换**~~ → 已落地，见上文「中英文切换（全部提供商已落地）」。五厂商双语页均通过 `check_html` 全绿；新厂商按同一模式复制数据文件 + 翻译编辑字段即可。
+- ~~**中英文切换**~~ → 已落地，见上文「中英文切换（全部提供商已落地）」。七厂商双语页均通过 `check_html` 全绿；新厂商按同一模式复制数据文件 + 翻译编辑字段即可。
 
 ## 资源索引
 
@@ -283,6 +319,24 @@ data/<厂商>-en.json（en 副本）────────render_guide.py --la
 - `references/providers/anthropic.md` — Anthropic 数据源方法（**文档站常被地域限制**：307 → app-unavailable-in-region；新版本发现走 `www.anthropic.com/claude/*` 系列页，规格/价格用 WebFetch 补；三页汇总会滞后，勿单独依赖）
 - `scripts/anthropic/fetch_models.py` — 从 anthropic.com 系列页（fable/opus/sonnet/haiku）发现各系列最新版本与价格，与 `data/anthropic.json` 比对并报告未收录模型（差异时 exit 1；支持 `--offline-dir` 离线解析）
 - `scripts/anthropic/make_anthropic_en.py` — 由 anthropic.json 生成 anthropic-en.json（翻译表 + 漏翻告警）
+
+**Moonshot Kimi 专用**
+- `data/kimi.json` — Kimi 页面数据（唯一事实源；USD 计价；K3 系列现役 3 款 + K2 过渡期 3 款 + 15 款已弃用；Kimi 无官方推理/速度格数，两列按定位为编辑性估计；图例模态经 legend_overrides.modalities 收窄为 text/image/video）
+- `data/kimi-en.json` — 英文版页面数据（`make_kimi_en.py` 生成）
+- `references/providers/kimi.md` — Kimi 数据源方法（**可直连**；**`.md` 版表格被剥空**，价格必须解析 HTML 的 RSC `DocTable`；价格口径、缓存 TTL 档、Batch 60%、K2 退役时间表）
+- `scripts/kimi/fetch_docs.py` — 直连抓取 models / pricing/chat / api/models-overview 等页（HTML + md 双通道、缓存断点续跑），并把 RSC `DocTable` 还原为 columns + 纯文本 rows（`--json` 另存 `*.tables.json`）
+- `scripts/kimi/verify_models.py` — 官方模型 ID（现役 + 弃用）与 `data/kimi.json` 差集校验，可带 `--pricing` 校验价格页在售模型已收录且有价格档位（缺失 exit 1）
+- `scripts/kimi/update_data.py` — 官方价格表 / 参数对照 → `data/kimi.json` 差异报告；`--apply` 只回填价格档位 key 与「上下文 / 输入」两列 ctx（编辑字段不动），`--date` 自动追加 `diff/<date>.md` 的 `## Moonshot Kimi` 分节
+- `scripts/kimi/make_kimi_en.py` — 由 kimi.json 生成 kimi-en.json（翻译表 + 漏翻告警）
+
+**MiniMax 专用**
+- `data/minimax.json` — MiniMax 页面数据（唯一事实源；**人民币计价**；全模态：语言 3 款 + 视频 6 款 + 图片 3 款 + 语音 7 款 + 工具/资源包 6 项 + 存量/已下线 22 款；**价格列用 `price` 的 `{"raw": ...}` 直显官方单价，不套 6 档 USD 阶梯条**；推理 / 速度为编辑性估计；图例模态经 legend_overrides.modalities 收窄为 text/image/audio/video）
+- `data/minimax-en.json` — 英文版页面数据（`make_minimax_en.py` 生成）
+- `references/providers/minimax.md` — MiniMax 数据源方法（**可直连**；与 Kimi 相反 **`.md` 版表格完整**，但视频 / 图片单张费用表是内嵌 HTML `<table>`（含 `rowSpan`）需 HTML 解析；价格口径、计费单位、免费额度、下线时间表）
+- `scripts/minimax/fetch_docs.py` — 直连抓取 pricing/overview、faq/models、guides/models-intro、guides/text-generation（HTML + md 双通道、缓存断点续跑），`parse_md_tables()` + `parse_html_tables()`（展开 rowSpan/colSpan）还原表格，`--json` 另存 `*.tables.json`
+- `scripts/minimax/verify_models.py` — 官方 `faq/models` 的「可用模型」+「历史模型」清单与 data 的 ID 差集校验（缺失 exit 1；仅大小写差异单独提示）
+- `scripts/minimax/update_data.py` — 官方价格表 → data 差异报告；单行价格模型 `--apply` 重建价格 raw 单元格，多档规格（视频 2K/768P、M3 的 ≤512k/>512k、语音同步/异步）只做漂移检查不自动回填；`--date` 追加 `diff/<date>.md` 的 `## MiniMax` 分节
+- `scripts/minimax/make_minimax_en.py` — 由 minimax.json 生成 minimax-en.json（翻译表 + 漏翻告警）
 
 **其他提供商**：待按「新增提供商指南」沉淀（DeepSeek…）
 
