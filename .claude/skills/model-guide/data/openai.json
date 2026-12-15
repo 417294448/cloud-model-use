@@ -14,13 +14,13 @@
     "title": "OpenAI 模型选择指南 2026",
     "eyebrow": "OPENAI MODEL SELECTION GUIDE · 2026",
     "h1": "OpenAI 模型选择指南",
-    "hero_desc": "98+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-04 同步）",
+    "hero_desc": "99+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-15 同步）",
     "home_href": "./index.html",
     "home_title": "返回模型价格对比工具",
     "home_label": "对比工具",
     "stats": [
       {
-        "num": "98",
+        "num": "99",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -36,9 +36,9 @@
       }
     ],
     "footer_title": "OpenAI 模型选择指南",
-    "footer_updated": "2026-12-04",
+    "footer_updated": "2026-12-15",
     "footer_rules": "版本号越大越新 · mini = 省钱 · pro = 增强 · codex = 编程 · nano = 极速 · o 系列 = 推理 · realtime = 实时音频",
-    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-04 同步）"
+    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-15 同步）"
   },
   "sections": [
     {
@@ -81,12 +81,12 @@
         {
           "icon": "i-search",
           "task": "深度研究 / 复杂推理",
-          "model": "gpt-6.2-astra"
+          "model": "gpt-6.3-astra"
         },
         {
           "icon": "i-brain",
           "task": "最强推理",
-          "model": "gpt-6.2-astra"
+          "model": "gpt-6.3-astra"
         },
         {
           "icon": "i-coin",
@@ -96,7 +96,7 @@
         {
           "icon": "i-doc",
           "task": "超长文档处理",
-          "model": "gpt-6.2-astra"
+          "model": "gpt-6.3-astra"
         },
         {
           "icon": "i-home",
@@ -129,14 +129,14 @@
       ],
       "rows": [
         [
-          "版本号 (4→5→6→6.2)",
+          "版本号 (4→5→6→6.3)",
           "数字越大，模型越新越强",
-          "gpt-4 → gpt-5 → gpt-6.2"
+          "gpt-4 → gpt-5 → gpt-6.3"
         ],
         [
           "代号 (-astra/-sol/-terra/-luna)",
           "同代模型的变体代号（GPT-6.x 系列）",
-          "gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna"
+          "gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna"
         ],
         [
           "-cyber",
@@ -221,7 +221,7 @@
       "id": "frontier",
       "title": "Frontier 前沿模型",
       "icon": "i-spark",
-      "desc": "OpenAI 最先进的模型，推荐用于大多数任务。GPT-6.2 系列（2026-12）为最新旗舰，同时支持 Chat Completions 与 Responses API；GPT-5.x 及更早模型正陆续弃用/退役，请按页末弃用表规划迁移。",
+      "desc": "OpenAI 最先进的模型，推荐用于大多数任务。GPT-6.3 系列（2026-12）为最新旗舰，同时支持 Chat Completions 与 Responses API；GPT-5.x 及更早模型正陆续弃用/退役，请按页末弃用表规划迁移。",
       "kind": "table",
       "columns": [
         "模型 ID",
@@ -250,11 +250,33 @@
       "rows": [
         [
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-6.3-astra",
             "badges": [
               "NEW",
               "推荐"
             ]
+          },
+          "flagship",
+          "high",
+          [
+            "text",
+            "image",
+            "audio"
+          ],
+          5,
+          4,
+          {
+            "v": "1.05M",
+            "hi": true
+          },
+          "922K",
+          "128K",
+          "GPT-6.3 系列旗舰（2026-12），面向最复杂项目；支持音频直接输入、视频理解工具与持久推理，$8/$40"
+        ],
+        [
+          {
+            "id": "gpt-6.2-astra",
+            "badges": []
           },
           "flagship",
           "high",
@@ -270,13 +292,12 @@
           },
           "922K",
           "128K",
-          "GPT-6.2 系列旗舰（2026-12），面向最复杂项目；支持计算机使用与多智能体，$8/$40"
+          "GPT-6.2 系列旗舰（2026-12，已被 GPT-6.3 Astra 取代）；支持计算机使用与多智能体，$8/$40"
         ],
         [
           {
             "id": "gpt-6.2-sol",
             "badges": [
-              "NEW",
               "推荐"
             ]
           },
@@ -299,9 +320,7 @@
         [
           {
             "id": "gpt-6.1-terra",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "balanced",
           "mid",
@@ -322,9 +341,7 @@
         [
           {
             "id": "gpt-6-luna",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "budget",
           "low",
@@ -987,7 +1004,7 @@
       "id": "codex",
       "title": "Codex 编程模型",
       "icon": "i-code",
-      "desc": "专为代码生成和编程任务优化，针对 Codex CLI 与 Codex VS Code 扩展优化。官方已将 GPT-5.x Codex 独立模型全部标记弃用或停用，新项目建议改用 GPT-6.2 Sol / Astra。",
+      "desc": "专为代码生成和编程任务优化，针对 Codex CLI 与 Codex VS Code 扩展优化。官方已将 GPT-5.x Codex 独立模型全部标记弃用或停用，新项目建议改用 GPT-6.2 Sol / GPT-6.3 Astra。",
       "kind": "table",
       "columns": [
         "模型 ID",
@@ -1186,7 +1203,7 @@
       "id": "reasoning",
       "title": "o 系列推理模型",
       "icon": "i-brain",
-      "desc": "o 系列推理模型已全部进入弃用/退役阶段；深度推理请迁移至 GPT-6.2 系列（支持可配置推理强度 reasoning_effort: low/medium/high）。",
+      "desc": "o 系列推理模型已全部进入弃用/退役阶段；深度推理请迁移至 GPT-6.3 / GPT-6.2 系列（支持可配置推理强度 reasoning_effort: low/medium/high）。",
       "kind": "table",
       "columns": [
         "模型 ID",
@@ -3564,7 +3581,7 @@
             "note": "~100万 token"
           },
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-6.3-astra",
             "badges": []
           },
           "gpt-6.2-sol, gpt-5.6-sol",
@@ -3582,7 +3599,7 @@
             "text": "复杂数学 / 逻辑推理"
           },
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-6.3-astra",
             "badges": []
           },
           "gpt-6.1-sol, gpt-5.5-pro",
@@ -3600,7 +3617,7 @@
             "id": "gpt-6.2-sol",
             "badges": []
           },
-          "gpt-6.2-astra, gpt-6.1-sol",
+          "gpt-6.3-astra, gpt-6.1-sol",
           {
             "t": "raw",
             "v": "<span class=\"tag mod-ico\" title=\"代码\"><svg class=\"ic\"><use href=\"#i-code\"/></svg></span> <span class=\"plain\">+ 长任务</span>"
@@ -3612,7 +3629,7 @@
             "text": "多模态理解（图 + 音）"
           },
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-6.3-astra",
             "badges": []
           },
           "gpt-audio-1.5",

@@ -14,13 +14,13 @@
     "title": "OpenAI Model Selection Guide 2026",
     "eyebrow": "OPENAI MODEL SELECTION GUIDE · 2026",
     "h1": "OpenAI Model Selection Guide",
-    "hero_desc": "98+ models · multimodal · reasoning · context window · price tiers — Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-12-04)",
+    "hero_desc": "99+ models · multimodal · reasoning · context window · price tiers — Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-12-15)",
     "home_href": "./index.html",
     "home_title": "Back to model comparison tool",
     "home_label": "Compare",
     "stats": [
       {
-        "num": "98",
+        "num": "99",
         "icon": "i-models",
         "label": "Models"
       },
@@ -36,9 +36,9 @@
       }
     ],
     "footer_title": "OpenAI Model Selection Guide",
-    "footer_updated": "2026-12-04",
+    "footer_updated": "2026-12-15",
     "footer_rules": "Higher version = newer · mini = budget · pro = enhanced · codex = coding · nano = fastest · o-series = reasoning · realtime = live audio",
-    "footer_sources": "Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-12-04)"
+    "footer_sources": "Sources: <a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced 2026-12-15)"
   },
   "sections": [
     {
@@ -81,12 +81,12 @@
         {
           "icon": "i-search",
           "task": "Deep research / complex reasoning",
-          "model": "gpt-6.2-astra"
+          "model": "gpt-6.3-astra"
         },
         {
           "icon": "i-brain",
           "task": "Top reasoning",
-          "model": "gpt-6.2-astra"
+          "model": "gpt-6.3-astra"
         },
         {
           "icon": "i-coin",
@@ -96,7 +96,7 @@
         {
           "icon": "i-doc",
           "task": "Long-document processing",
-          "model": "gpt-6.2-astra"
+          "model": "gpt-6.3-astra"
         },
         {
           "icon": "i-home",
@@ -129,14 +129,14 @@
       ],
       "rows": [
         [
-          "Version (4→5→6→6.2)",
+          "Version (4→5→6→6.3)",
           "Higher number = newer and stronger",
-          "gpt-4 → gpt-5 → gpt-6.2"
+          "gpt-4 → gpt-5 → gpt-6.3"
         ],
         [
           "Codename (-astra/-sol/-terra/-luna)",
           "Variant codenames within a generation (GPT-6.x series)",
-          "gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna"
+          "gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna"
         ],
         [
           "-cyber",
@@ -221,7 +221,7 @@
       "id": "frontier",
       "title": "Frontier Models",
       "icon": "i-spark",
-      "desc": "OpenAI's most advanced models, recommended for most tasks. The GPT-6.2 series (2026-12) is the newest flagship, supporting both Chat Completions and the Responses API; GPT-5.x and earlier models are being deprecated/retired, so plan migrations using the deprecation table below.",
+      "desc": "OpenAI's most advanced models, recommended for most tasks. GPT-6.3 (2026-12) is the latest flagship and supports both Chat Completions and the Responses API; GPT-5.x and older models are being deprecated/retired — plan migrations via the deprecation table at the bottom of the page.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -250,11 +250,33 @@
       "rows": [
         [
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-6.3-astra",
             "badges": [
               "NEW",
               "Rec"
             ]
+          },
+          "flagship",
+          "high",
+          [
+            "text",
+            "image",
+            "audio"
+          ],
+          5,
+          4,
+          {
+            "v": "1.05M",
+            "hi": true
+          },
+          "922K",
+          "128K",
+          "GPT-6.3 flagship (2026-12) for the most complex projects; supports direct audio input, the video understanding tool and persistent reasoning, $8/$40"
+        ],
+        [
+          {
+            "id": "gpt-6.2-astra",
+            "badges": []
           },
           "flagship",
           "high",
@@ -270,13 +292,12 @@
           },
           "922K",
           "128K",
-          "GPT-6.2 flagship (2026-12) for the hardest projects; supports computer use and multi-agent, $8/$40"
+          "GPT-6.2 flagship (2026-12, superseded by GPT-6.3 Astra); supports computer use and multi-agent workflows, $8/$40"
         ],
         [
           {
             "id": "gpt-6.2-sol",
             "badges": [
-              "NEW",
               "Rec"
             ]
           },
@@ -299,9 +320,7 @@
         [
           {
             "id": "gpt-6.1-terra",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "balanced",
           "mid",
@@ -322,9 +341,7 @@
         [
           {
             "id": "gpt-6-luna",
-            "badges": [
-              "NEW"
-            ]
+            "badges": []
           },
           "budget",
           "low",
@@ -989,7 +1006,7 @@
       "id": "codex",
       "title": "Codex (Coding)",
       "icon": "i-code",
-      "desc": "Optimized for code generation and coding tasks, tuned for Codex CLI and the Codex VS Code extension. OpenAI has marked all standalone GPT-5.x Codex models deprecated or shut down; new projects should use GPT-6.2 Sol / Astra.",
+      "desc": "Optimized for code generation and programming, tailored for Codex CLI and the Codex VS Code extension. OpenAI has marked all standalone GPT-5.x Codex models as deprecated or shut down; new projects should use GPT-6.2 Sol / GPT-6.3 Astra.",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -1188,7 +1205,7 @@
       "id": "reasoning",
       "title": "o-Series Reasoning",
       "icon": "i-brain",
-      "desc": "All o-series reasoning models are now deprecated or retired; migrate deep reasoning workloads to the GPT-6.2 series (supports configurable reasoning_effort: low/medium/high).",
+      "desc": "The o-series reasoning models have all been deprecated/retired; migrate deep reasoning to GPT-6.3 / GPT-6.2 (configurable reasoning_effort: low/medium/high).",
       "kind": "table",
       "columns": [
         "Model ID",
@@ -3568,7 +3585,7 @@
             "note": "~1M tokens"
           },
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-6.3-astra",
             "badges": []
           },
           "gpt-6.2-sol, gpt-5.6-sol",
@@ -3586,7 +3603,7 @@
             "text": "Complex math / logic reasoning"
           },
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-6.3-astra",
             "badges": []
           },
           "gpt-6.1-sol, gpt-5.5-pro",
@@ -3604,7 +3621,7 @@
             "id": "gpt-6.2-sol",
             "badges": []
           },
-          "gpt-6.2-astra, gpt-6.1-sol",
+          "gpt-6.3-astra, gpt-6.1-sol",
           {
             "t": "raw",
             "v": "<span class=\"tag mod-ico\" title=\"Code\"><svg class=\"ic\"><use href=\"#i-code\"/></svg></span> <span class=\"plain\">+ long tasks</span>"
@@ -3616,7 +3633,7 @@
             "text": "Multimodal understanding (image + audio)"
           },
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-6.3-astra",
             "badges": []
           },
           "gpt-audio-1.5",

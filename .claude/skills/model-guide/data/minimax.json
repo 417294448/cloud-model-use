@@ -8,16 +8,16 @@
     "title": "MiniMax 模型选择指南 2026",
     "eyebrow": "MINIMAX MODEL SELECTION GUIDE · 2026",
     "h1": "MiniMax 模型选择指南",
-    "hero_desc": "语言 / 视频 / 图片 / 语音全模态 · M4 旗舰 1M 上下文 · H3 视频最高 2K · Speech-2.8 语音 — 数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-07 同步）· 价格列直显官方人民币单价（不套 USD 阶梯档），推理 / 速度档位为编辑性估计（官方无分级格数）",
+    "hero_desc": "语言 / 视频 / 图片 / 语音全模态 · M4 / M4-Highspeed 旗舰 1M 上下文 · H3 视频最高 2K · Speech-2.8 语音 — 数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-15 同步）· 价格列直显官方人民币单价（不套 USD 阶梯档），推理 / 速度档位为编辑性估计（官方无分级格数）",
     "stats": [
-      {"num": "19", "icon": "i-models", "label": "收录模型"},
+      {"num": "22", "icon": "i-models", "label": "收录模型"},
       {"num": "4", "icon": "i-modes", "label": "模型系列"},
       {"num": "1M", "icon": "i-ruler", "label": "最大上下文"}
     ],
     "footer_title": "MiniMax 模型选择指南",
-    "footer_updated": "2026-12-07",
-    "footer_rules": "MiniMax-M4 = 2.74T 原生多模态开源旗舰（1M 上下文）· -M3.1-Flash = 上一代 Frontier Coding（思考深度可调）· MiniMax-H3 = 2K 视频旗舰 · -Lite = 低成本批量 · speech-2.8-hd / -turbo = 语音合成 · 价格为人民币（元）官方单价 · M2.5 / M2.7 系列 2026-11-18 下线、音乐模型 2026-08-20 下线",
-    "footer_sources": "数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax 定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-07 同步）"
+    "footer_updated": "2026-12-15",
+    "footer_rules": "MiniMax-M4 = 2.74T 原生多模态开源旗舰（1M 上下文）· M4-Highspeed = 2–3× 高速版（按量付费）· DeepSeek-Flash = DeepSeek V4.1 Flash 三方模型（峰谷计价）· -M3.1-Flash = 上一代 Frontier Coding（思考深度可调）· MiniMax-H3 = 2K 视频旗舰 · -Lite = 低成本批量 · speech-2.8-hd / -turbo = 语音合成 · 价格为人民币（元）官方单价 · M2.5 / M2.7 系列 2026-11-18 下线、音乐模型 2026-08-20 下线",
+    "footer_sources": "数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax 定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-15 同步）"
   },
   "legend": "default",
   "legend_overrides": {
@@ -73,7 +73,7 @@
       "title": "语言模型",
       "icon": "i-brain",
       "nav": "语言模型",
-      "desc": "三款均为原生多模态、1,000,000 tokens 上下文；深度思考默认开启且不可关闭（传 thinking.type=disabled 或 effort=none 返回 400），只能通过 effort 档位调节深度；价格单位为元 / 百万 tokens（依次为输入 / 输出 / 缓存读取）",
+      "desc": "六款语言模型（含 1 款三方）均为 1,000,000 tokens 上下文；官方模型深度思考默认开启且不可关闭（传 thinking.type=disabled 或 effort=none 返回 400），只能通过 effort 档位调节深度；DeepSeek-Flash 思考可开关；价格单位为元 / 百万 tokens（依次为输入 / 输出 / 缓存读取）",
       "columns": ["模型 ID", "定位", "价格", "模态", "推理", "速度", "上下文", "输入", "输出", "说明"],
       "row_types": ["model_id", "tier", "price", "mods", "reasoning", "speed", "ctx", "ctx", "ctx", "mdesc"],
       "rows": [
@@ -88,6 +88,30 @@
           {"v": "1M", "hi": true},
           {"t": "plain", "v": "—"},
           "2.74T 总参数 / 单 Token 激活 66B 的原生多模态开源旗舰，官方称迄今最智能；<span class=\"mono-dim\">effort</span> 可取 low / medium / high / xhigh / max（默认 max）；支持 thinking 块与 interleaved thinking，OpenAI 兼容协议下思考内容走 <span class=\"mono-dim\">reasoning_content</span>；输出上限官方未公布（文档示例 max_tokens 4096）"
+        ],
+        [
+          {"id": "MiniMax-M4-Highspeed", "badges": ["NEW"]},
+          "flagship",
+          {"raw": "<span class=\"mono-dim\">¥10.00 / ¥40.00 / ¥0.60</span>"},
+          ["text", "image"],
+          5,
+          5,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          {"t": "plain", "v": "—"},
+          "MiniMax-M4 高速版：同等效果，输出速度约 2–3 倍，仅对按量付费开放；effort 五档（默认 max）、思考不可关闭；输出上限官方未公布"
+        ],
+        [
+          {"id": "MiniMax-Internal-Model", "badges": []},
+          "flagship",
+          {"raw": "<span class=\"mono-dim\">¥5.00 / ¥20.00 / ¥0.30</span>"},
+          ["text", "image"],
+          5,
+          3,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          {"t": "plain", "v": "—"},
+          "保留部分领域最前沿能力的内部模型；仅支持 Anthropic Messages API 与 OpenAI Responses API，思考块返回摘要与多轮加密回放块；effort 五档（默认 max）、思考不可关闭；输出上限官方未公布"
         ],
         [
           {"id": "MiniMax-M3.1-Flash", "badges": []},
@@ -112,6 +136,18 @@
           {"v": "1M", "hi": true},
           {"t": "plain", "v": "—"},
           "上一代 Frontier Coding 模型，永久五折：≤512k 输入 2.10 / 8.40 / 0.42，>512k 输入 4.20 / 16.80 / 0.84；优先服务（<span class=\"mono-dim\">service_tier=priority</span>）按标准价 1.5×（3.15 / 12.60 / 0.63 与 6.30 / 25.20 / 1.26）；不支持调节思考深度；官方 models-intro 归入历史模型折叠区，faq/models 仍列为可用"
+        ],
+        [
+          {"id": "DeepSeek-Flash", "badges": ["NEW"]},
+          "balanced",
+          {"raw": "<span class=\"mono-dim\">高峰 ¥2.00 / ¥8.00 / ¥0.04</span><br><span class=\"mono-dim\">空闲 ¥1.00 / ¥4.00 / ¥0.02</span>"},
+          ["text", "image"],
+          4,
+          4,
+          {"v": "1M", "hi": true},
+          {"v": "1M", "hi": true},
+          {"t": "plain", "v": "—"},
+          "DeepSeek V4.1 Flash（1214）三方模型，1M 上下文与图文输入；思考可开关（默认开启，effort 默认 high）；峰谷计价：北京时间工作日 09:00–12:00、14:00–18:00 高峰，其余时段及周末/法定节假日空闲半价"
         ]
       ]
     },

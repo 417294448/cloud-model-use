@@ -448,19 +448,28 @@ TRANSLATE.update({
     "需 Daybreak Red 授权": "Requires Daybreak Red authorization",
 })
 
-_HERO_ZH = ("98+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源："
+_HERO_ZH = ("99+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源："
             "<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · "
             "<a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · "
             "<a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（{date} 同步）")
-_HERO_EN = ("98+ models · multimodal · reasoning · context window · price tiers — Sources: "
+_HERO_EN = ("99+ models · multimodal · reasoning · context window · price tiers — Sources: "
             "<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · "
             "<a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · "
             "<a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced {date})")
 _SOURCES_ZH = _HERO_ZH.split(" — 数据来源：", 1)[1]
 _SOURCES_EN = _HERO_EN.split(" — Sources: ", 1)[1]
-for _date in ('2026-09-05', '2026-12-04'):
+for _date in ('2026-09-05', '2026-12-04', '2026-12-15'):
     TRANSLATE[_HERO_ZH.format(date=_date)] = _HERO_EN.format(date=_date)
     TRANSLATE["数据来源：" + _SOURCES_ZH.format(date=_date)] = "Sources: " + _SOURCES_EN.format(date=_date)
+
+TRANSLATE.update({
+    "GPT-6.2 系列旗舰（2026-12，已被 GPT-6.3 Astra 取代）；支持计算机使用与多智能体，$8/$40": "GPT-6.2 flagship (2026-12, superseded by GPT-6.3 Astra); supports computer use and multi-agent workflows, $8/$40",
+    "GPT-6.3 系列旗舰（2026-12），面向最复杂项目；支持音频直接输入、视频理解工具与持久推理，$8/$40": "GPT-6.3 flagship (2026-12) for the most complex projects; supports direct audio input, the video understanding tool and persistent reasoning, $8/$40",
+    "OpenAI 最先进的模型，推荐用于大多数任务。GPT-6.3 系列（2026-12）为最新旗舰，同时支持 Chat Completions 与 Responses API；GPT-5.x 及更早模型正陆续弃用/退役，请按页末弃用表规划迁移。": "OpenAI's most advanced models, recommended for most tasks. GPT-6.3 (2026-12) is the latest flagship and supports both Chat Completions and the Responses API; GPT-5.x and older models are being deprecated/retired — plan migrations via the deprecation table at the bottom of the page.",
+    "o 系列推理模型已全部进入弃用/退役阶段；深度推理请迁移至 GPT-6.3 / GPT-6.2 系列（支持可配置推理强度 reasoning_effort: low/medium/high）。": "The o-series reasoning models have all been deprecated/retired; migrate deep reasoning to GPT-6.3 / GPT-6.2 (configurable reasoning_effort: low/medium/high).",
+    "专为代码生成和编程任务优化，针对 Codex CLI 与 Codex VS Code 扩展优化。官方已将 GPT-5.x Codex 独立模型全部标记弃用或停用，新项目建议改用 GPT-6.2 Sol / GPT-6.3 Astra。": "Optimized for code generation and programming, tailored for Codex CLI and the Codex VS Code extension. OpenAI has marked all standalone GPT-5.x Codex models as deprecated or shut down; new projects should use GPT-6.2 Sol / GPT-6.3 Astra.",
+    "版本号 (4→5→6→6.3)": "Version (4→5→6→6.3)",
+})
 
 MISSING = []
 

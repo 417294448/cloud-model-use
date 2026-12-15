@@ -513,6 +513,29 @@ TRANSLATE = {
     '高吞吐 / 101 语言': 'High throughput / 101 languages',
 }
 
+TRANSLATE.update({
+    "Gemini 4 / 3 / 2.5 全系 · Nano Banana 图像 · Omni / Genie 视频 · Lyria 音乐 · 智能体与机器人模型 — 数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-15 同步）": "Gemini 4 / 3 / 2.5 family · Nano Banana image · Omni / Genie video · Lyria music · agents & robotics models — Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-15)",
+    "数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-15 同步）": "Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-15)",
+    "以下为本页已收录模型中的弃用/关停信息（关停日期为官方公布的最早可能日期）。数据来源：Gemini 官方弃用计划（2026-12-15 同步）": "Retirement info for the models covered on this page (shutdown dates are the earliest official dates). Source: Gemini official deprecation schedule (synced 2026-12-15)",
+    "Nano Banana 系列为当前图像生成主力（3 / 2.1 / 2 / 2 Lite / Pro）；Imagen 4 已于 2026-08-17 关停": "Nano Banana is the main image generation lineup (3 / 2.1 / 2 / 2 Lite / Pro); Imagen 4 shut down on 2026-08-17",
+    "Nano Banana 2：高效量产，$0.5/$3": "Nano Banana 2: high-efficiency production, $0.5/$3",
+    "Nano Banana 3：原生透明通道、图层分解、对象分割与搜索增强生成，支持 1K–8K；输入 $1.5、图像输出 $30/1M（约 $0.0336/1K 图起）": "Nano Banana 3: native alpha transparency, layer decomposition, object segmentation and search-grounded generation, 1K–8K; $1.5 input, $30/1M image output (from ~$0.0336 per 1K image)",
+    "语音转文字、文字转语音、实时对话与实时翻译；Live 系列经 WebSocket / WebRTC 双向流式交互；Gemini 4 Live 为最新实时多模态音频模型，Gemini Transcribe 1 / Live 1 为新代转写模型": "Speech-to-text, text-to-speech, realtime chat & translation; Live models stream bidirectionally over WebSocket / WebRTC; Gemini 4 Live is the latest realtime multimodal audio model, and Gemini Transcribe 1 / Live 1 are the new-generation transcription models",
+    "Gemini Transcribe 1：录音转写，93 语言、8 小时音频、8 说话人分离与词级时间戳；$1.25/$7.50": "Gemini Transcribe 1: audio transcription, 93 languages, up to 8 hours of audio, 8-speaker diarization and word-level timestamps; $1.25/$7.50",
+    "Gemini Transcribe Live 1：Live API 流式转写，88 语言、支持 8k/16kHz PCM 音频；$2.50/$15": "Gemini Transcribe Live 1: streaming transcription on the Live API, 88 languages, 8k/16kHz PCM audio; $2.50/$15",
+    "上一代语音转文字（官方建议升级 Gemini Transcribe 1），$2/$12": "Previous-generation speech-to-text (official migration to Gemini Transcribe 1 recommended), $2/$12",
+    "上一代实时转写（官方建议升级 Gemini Transcribe Live 1），$3.5/$21": "Previous-generation realtime transcription (official migration to Gemini Transcribe Live 1 recommended), $3.5/$21",
+    "流式实时/8kHz 电话音质": "Streaming realtime / 8kHz telephony audio",
+    "自主规划与执行的智能体与专用决策模型；预览阶段模型价格以官方后续公布为准": "Autonomous planning & execution agents and specialized decision models; preview-stage pricing to be announced by Google",
+    "决策评估": "Decision evaluation",
+    "多模态决策模型：文本/图像/视频/音频/PDF 的 yes/no、分类与评分（Decisions API），零输出 token，输入 $0.10/1M": "Multimodal decision model for yes/no, classification and scoring over text/image/video/audio/PDF (Decisions API), zero output tokens, $0.10/1M input",
+    "高保真实时音乐生成，细粒度创作控制；2026-12-15 关停，无自动路由，迁移 lyria-3.5 / lyria-3-clip-preview": "High-fidelity realtime music generation with fine-grained creative control; shuts down 2026-12-15 with no automatic rerouting; migrate to lyria-3.5 / lyria-3-clip-preview",
+    "2026-12-15 关停，无自动路由，改用非实时 Lyria 3.5": "Shuts down 2026-12-15 with no automatic rerouting; use non-realtime Lyria 3.5",
+    "8 小时音频/说话人分离/词级时间戳": "8-hour audio / speaker diarization / word timestamps",
+    "<span class=\"mono-dim\">8 小时音频/说话人分离/词级时间戳</span>": "<span class=\"mono-dim\">8-hour audio / speaker diarization / word timestamps</span>",
+    "最高 8K · 原生透明图层": "Up to 8K · native alpha layers",
+})
+
 MISSING = []
 
 

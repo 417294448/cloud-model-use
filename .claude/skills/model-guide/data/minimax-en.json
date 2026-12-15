@@ -14,10 +14,10 @@
     "title": "MiniMax Model Selection Guide 2026",
     "eyebrow": "MINIMAX MODEL SELECTION GUIDE · 2026",
     "h1": "MiniMax Model Selection Guide",
-    "hero_desc": "Language / video / image / speech — full multimodal lineup · M4 flagship with 1M context · H3 video up to 2K · Speech-2.8 voice — Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-07) · The price column shows official CNY prices verbatim (no USD tier ladder); reasoning / speed tiers are editorial estimates (no official grids)",
+    "hero_desc": "Language / video / image / speech — full multimodal lineup · M4 / M4-Highspeed flagship with 1M context · H3 video up to 2K · Speech-2.8 voice — Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-15) · The price column shows official CNY prices verbatim (no USD tier ladder); reasoning / speed tiers are editorial estimates (no official grids)",
     "stats": [
       {
-        "num": "19",
+        "num": "22",
         "icon": "i-models",
         "label": "Models"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "MiniMax Model Selection Guide",
-    "footer_updated": "2026-12-07",
-    "footer_rules": "MiniMax-M4 = 2.74T native-multimodal open-source flagship (1M context) · -M3.1-Flash = previous-gen Frontier Coding with adjustable thinking depth · MiniMax-H3 = 2K video flagship · -Lite = low-cost batch · speech-2.8-hd / -turbo = speech synthesis · prices are official CNY prices · M2.5 / M2.7 series retired 2026-11-18, music models retired 2026-08-20",
-    "footer_sources": "Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-07)"
+    "footer_updated": "2026-12-15",
+    "footer_rules": "MiniMax-M4 = 2.74T native multimodal open-source flagship (1M context) · M4-Highspeed = 2–3× faster variant (pay-as-you-go only) · DeepSeek-Flash = DeepSeek V4.1 Flash third-party model (peak/off-peak pricing) · -M3.1-Flash = previous Frontier Coding (adjustable thinking depth) · MiniMax-H3 = 2K video flagship · -Lite = low-cost batch · speech-2.8-hd / -turbo = speech synthesis · prices are official CNY unit prices · M2.5 / M2.7 series retired 2026-11-18, music models retired 2026-08-20",
+    "footer_sources": "Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-15)"
   },
   "legend": "default",
   "legend_overrides": {
@@ -184,7 +184,7 @@
       "title": "Language Models",
       "icon": "i-brain",
       "nav": "Language Models",
-      "desc": "All three are native multimodal models with a 1,000,000-token context; deep thinking is on by default and cannot be disabled (thinking.type=disabled or effort=none returns 400), so depth is tuned only via the effort tiers; prices are in CNY per million tokens (input / output / cache read, in that order)",
+      "desc": "All six language models (including one third-party model) have a 1,000,000-token context; official models enable thinking by default and cannot disable it (thinking.type=disabled or effort=none returns 400) — adjust depth via effort only; DeepSeek-Flash can toggle thinking; prices are CNY per million tokens (input / output / cache read)",
       "columns": [
         "Model ID",
         "Tier",
@@ -244,6 +244,66 @@
         ],
         [
           {
+            "id": "MiniMax-M4-Highspeed",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥10.00 / ¥40.00 / ¥0.60</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          5,
+          5,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "MiniMax-M4 Highspeed: same quality with roughly 2–3× output speed, pay-as-you-go only; effort has five levels (default max), thinking cannot be disabled; max output not published"
+        ],
+        [
+          {
+            "id": "MiniMax-Internal-Model",
+            "badges": []
+          },
+          "flagship",
+          {
+            "raw": "<span class=\"mono-dim\">¥5.00 / ¥20.00 / ¥0.30</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          5,
+          3,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "Internal model retaining frontier capabilities in some domains; supports only the Anthropic Messages API and OpenAI Responses API; thinking blocks return summaries plus encrypted replay blocks; effort has five levels (default max), thinking cannot be disabled; max output not published"
+        ],
+        [
+          {
             "id": "MiniMax-M3.1-Flash",
             "badges": []
           },
@@ -299,6 +359,37 @@
             "v": "—"
           },
           "Previous-generation Frontier Coding model, permanently 50% off: 2.10 / 8.40 / 0.42 for inputs up to 512k, 4.20 / 16.80 / 0.84 above 512k; priority service (<span class=\"mono-dim\">service_tier=priority</span>) is billed at 1.5× the standard price (3.15 / 12.60 / 0.63 and 6.30 / 25.20 / 1.26); thinking depth cannot be adjusted; models-intro files it under historical models while faq/models still lists it as available"
+        ],
+        [
+          {
+            "id": "DeepSeek-Flash",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          {
+            "raw": "<span class=\"mono-dim\">Peak ¥2.00 / ¥8.00 / ¥0.04</span><br><span class=\"mono-dim\">Off-peak ¥1.00 / ¥4.00 / ¥0.02</span>"
+          },
+          [
+            "text",
+            "image"
+          ],
+          4,
+          4,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "t": "plain",
+            "v": "—"
+          },
+          "DeepSeek V4.1 Flash (1214) third-party model with 1M context and text/image input; thinking can be toggled (on by default, default effort high); peak/off-peak pricing: Beijing-time weekdays 09:00–12:00 and 14:00–18:00 are peak, all other periods plus weekends/Chinese public holidays are off-peak at half price"
         ]
       ]
     },

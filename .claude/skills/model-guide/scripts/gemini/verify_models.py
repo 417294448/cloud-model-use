@@ -40,6 +40,7 @@ RETIRED_PREVIEW_RE = re.compile(r'-preview-\d{2}-\d{4}$')
 # 官方页面 URL slug 与 data 中实际 model code 的别名映射
 ALIASES = {
     'gemini-omni-flash': 'gemini-omni-1.1-flash',
+    'gemini-3.1-pro-preview-customtools': 'gemini-3.1-pro-preview',
 }
 
 
@@ -48,6 +49,9 @@ def official_ids(paths):
     for path in paths:
         text = open(path, encoding='utf-8', errors='replace').read()
         dates.update(LAST_UPDATED_RE.findall(text))
+        # 去掉 Markdown 标题锚点 {#gemini-...} 与页内链接 #fragment，避免误判为模型 ID
+        text = re.sub(r'\{#[^}]*\}', '', text)
+        text = re.sub(r'#[a-z0-9][a-z0-9.\-]*', '', text)
         for m in MODEL_RE.finditer(text):
             mid = m.group(0).rstrip('.,)')
             mid = ALIASES.get(mid, mid)

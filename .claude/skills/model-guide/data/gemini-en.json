@@ -14,10 +14,10 @@
     "title": "Google Gemini Model Selection Guide 2026",
     "eyebrow": "GOOGLE GEMINI MODEL SELECTION GUIDE · 2026",
     "h1": "Google Gemini Model Selection Guide",
-    "hero_desc": "Gemini 4 / 3 / 2.5 family · Nano Banana image · Omni / Genie video · Lyria music · agents & robotics models — Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-04)",
+    "hero_desc": "Gemini 4 / 3 / 2.5 family · Nano Banana image · Omni / Genie video · Lyria music · agents & robotics models — Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-15)",
     "stats": [
       {
-        "num": "72",
+        "num": "76",
         "icon": "i-models",
         "label": "Models"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Google Gemini Model Selection Guide",
-    "footer_updated": "2026-12-04",
+    "footer_updated": "2026-12-15",
     "footer_rules": "pro = flagship · flash = fast & balanced · lite = budget · nano-banana = image · omni = video · genie = realtime worlds · live = realtime · preview = preview",
-    "footer_sources": "Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-04)"
+    "footer_sources": "Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-15)"
   },
   "sections": [
     {
@@ -69,7 +69,7 @@
         {
           "icon": "i-image",
           "task": "Image generation",
-          "model": "gemini-nano-banana-2.1"
+          "model": "gemini-nano-banana-3"
         },
         {
           "icon": "i-video",
@@ -89,7 +89,7 @@
         {
           "icon": "i-doc",
           "task": "Speech to text",
-          "model": "gemini-3.5-transcribe"
+          "model": "gemini-transcribe-1"
         },
         {
           "icon": "i-speaker",
@@ -185,7 +185,7 @@
         [
           "nano-banana (🍌)",
           "Image-generation family codename",
-          "gemini-nano-banana-2.1 (2.1), gemini-3-pro-image (Pro)"
+          "gemini-nano-banana-3 (3), gemini-nano-banana-2.1 (2.1), gemini-3-pro-image (Pro)"
         ],
         [
           "-image",
@@ -215,7 +215,7 @@
         [
           "-transcribe",
           "Speech to text",
-          "gemini-3.5-transcribe(-live)"
+          "gemini-transcribe-1(-live-1), gemini-3.5-transcribe(-live)"
         ],
         [
           "omni-",
@@ -850,7 +850,7 @@
       "title": "Audio Models (Transcribe / TTS / Live / Translate)",
       "icon": "i-audio",
       "nav": "Audio",
-      "desc": "Speech-to-text, text-to-speech, realtime chat & translation; Live models stream bidirectionally over WebSocket / WebRTC; Gemini 4 Live is the latest realtime multimodal audio model",
+      "desc": "Speech-to-text, text-to-speech, realtime chat & translation; Live models stream bidirectionally over WebSocket / WebRTC; Gemini 4 Live is the latest realtime multimodal audio model, and Gemini Transcribe 1 / Live 1 are the new-generation transcription models",
       "columns": [
         "Model ID",
         "Tier",
@@ -990,10 +990,63 @@
         ],
         [
           {
-            "id": "gemini-3.5-transcribe",
+            "id": "gemini-transcribe-1",
             "badges": [
+              "NEW",
               "Rec"
             ]
+          },
+          "flagship",
+          "mid",
+          {
+            "from": "i-mic",
+            "to": "i-text",
+            "label": "Speech to text"
+          },
+          [
+            "audio"
+          ],
+          {
+            "items": [
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          "8-hour audio / speaker diarization / word timestamps",
+          "Gemini Transcribe 1: audio transcription, 93 languages, up to 8 hours of audio, 8-speaker diarization and word-level timestamps; $1.25/$7.50"
+        ],
+        [
+          {
+            "id": "gemini-transcribe-live-1",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "high",
+          {
+            "from": "i-mic",
+            "to": "i-text",
+            "label": "Live transcription"
+          },
+          [
+            "audio"
+          ],
+          {
+            "items": [
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          5,
+          "Streaming realtime / 8kHz telephony audio",
+          "Gemini Transcribe Live 1: streaming transcription on the Live API, 88 languages, 8k/16kHz PCM audio; $2.50/$15"
+        ],
+        [
+          {
+            "id": "gemini-3.5-transcribe",
+            "badges": []
           },
           "flagship",
           "high",
@@ -1013,7 +1066,7 @@
           },
           4,
           "Speaker diarization / word-level timestamps",
-          "Low-latency transcription, $2/$12"
+          "Previous-generation speech-to-text (official migration to Gemini Transcribe 1 recommended), $2/$12"
         ],
         [
           {
@@ -1038,7 +1091,7 @@
           },
           5,
           "Streaming live",
-          "Realtime streaming transcription, $3.5/$21"
+          "Previous-generation realtime transcription (official migration to Gemini Transcribe Live 1 recommended), $3.5/$21"
         ],
         [
           {
@@ -1272,7 +1325,7 @@
       "title": "Image Generation (Nano Banana 🍌)",
       "icon": "i-image",
       "nav": "Image",
-      "desc": "Nano Banana is the current image-generation lineup (2.1 / 2 / 2 Lite / Pro); Imagen 4 shut down 2026-08-17",
+      "desc": "Nano Banana is the main image generation lineup (3 / 2.1 / 2 / 2 Lite / Pro); Imagen 4 shut down on 2026-08-17",
       "columns": [
         "Model ID",
         "Tier",
@@ -1294,6 +1347,32 @@
         "mdesc"
       ],
       "rows": [
+        [
+          {
+            "id": "gemini-nano-banana-3",
+            "badges": [
+              "NEW",
+              "Rec"
+            ]
+          },
+          "balanced",
+          "mid",
+          [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          {
+            "items": [
+              "image"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          "1K/2K/4K/8K",
+          "Nano Banana 3: native alpha transparency, layer decomposition, object segmentation and search-grounded generation, 1K–8K; $1.5 input, $30/1M image output (from ~$0.0336 per 1K image)"
+        ],
         [
           {
             "id": "gemini-3-pro-image",
@@ -1321,7 +1400,6 @@
           {
             "id": "gemini-nano-banana-2.1",
             "badges": [
-              "NEW",
               "Rec"
             ]
           },
@@ -1364,7 +1442,7 @@
           },
           4,
           "0.5K-4K",
-          "Nano Banana 2: high-efficiency volume generation, $0.5/$3"
+          "Nano Banana 2: high-efficiency production, $0.5/$3"
         ],
         [
           {
@@ -1640,13 +1718,15 @@
         [
           {
             "id": "lyria-realtime-exp",
-            "badges": []
+            "badges": [
+              "Deprecated"
+            ]
           },
           "balanced",
           "Realtime streaming",
           "Experimental",
           "Streaming",
-          "High-fidelity realtime music generation, fine-grained creative control"
+          "High-fidelity realtime music generation with fine-grained creative control; shuts down 2026-12-15 with no automatic rerouting; migrate to lyria-3.5 / lyria-3-clip-preview"
         ]
       ]
     },
@@ -1656,7 +1736,7 @@
       "title": "Agent Models",
       "icon": "i-target",
       "nav": "Agents",
-      "desc": "Agent models with autonomous planning & execution; preview stage, pricing TBD by Google",
+      "desc": "Autonomous planning & execution agents and specialized decision models; preview-stage pricing to be announced by Google",
       "columns": [
         "Model ID",
         "Tier",
@@ -1720,6 +1800,18 @@
           null,
           "General agent",
           "Early preview; shut down 2026-10-05; migrate to antigravity-preview-09-2026"
+        ],
+        [
+          {
+            "id": "gemini-decision-1",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "low",
+          "Decision evaluation",
+          "Multimodal decision model for yes/no, classification and scoring over text/image/video/audio/PDF (Decisions API), zero output tokens, $0.10/1M input"
         ]
       ]
     },
@@ -2217,7 +2309,7 @@
       "title": "Deprecated & Shutdown Schedule",
       "icon": "i-circle-off",
       "nav": "Deprecated",
-      "desc": "Retirement info for the models covered on this page (shutdown dates are the earliest official dates). Source: Gemini official deprecation schedule (synced 2026-12-04)",
+      "desc": "Retirement info for the models covered on this page (shutdown dates are the earliest official dates). Source: Gemini official deprecation schedule (synced 2026-12-15)",
       "table_class": "deprecated",
       "columns": [
         "Model ID",
@@ -2535,6 +2627,18 @@
           "N/A",
           "gemini-3.6-flash",
           "Removed from AI Studio; endpoint auto-routes"
+        ],
+        [
+          {
+            "id": "lyria-realtime-exp",
+            "badges": [
+              "Deprecated"
+            ]
+          },
+          "deprecated",
+          "2026-12-15",
+          "lyria-3.5 / lyria-3-clip-preview",
+          "Shuts down 2026-12-15 with no automatic rerouting; use non-realtime Lyria 3.5"
         ]
       ]
     },
@@ -2627,9 +2731,12 @@
             "icon": "i-doc",
             "text": "Speech to text"
           },
-          "gemini-3.5-transcribe",
-          "gemini-3.5-transcribe-live",
-          "<span class=\"mono-dim\">Speaker diarization / word-level timestamps</span>"
+          "gemini-transcribe-1",
+          "gemini-transcribe-live-1",
+          {
+            "t": "raw",
+            "v": "<span class=\"mono-dim\">8-hour audio / speaker diarization / word timestamps</span>"
+          }
         ],
         [
           {
@@ -2654,9 +2761,15 @@
             "icon": "i-brush",
             "text": "High-quality image generation"
           },
+          {
+            "id": "gemini-nano-banana-3",
+            "badges": []
+          },
           "gemini-3-pro-image",
-          "gemini-nano-banana-2.1",
-          "<span class=\"ctx\">up to 4K · Nano Banana Pro</span>"
+          {
+            "t": "ctx",
+            "v": "Up to 8K · native alpha layers"
+          }
         ],
         [
           {

@@ -14,10 +14,10 @@
     "title": "Google Gemini 模型选择指南 2026",
     "eyebrow": "GOOGLE GEMINI MODEL SELECTION GUIDE · 2026",
     "h1": "Google Gemini 模型选择指南",
-    "hero_desc": "Gemini 4 / 3 / 2.5 全系 · Nano Banana 图像 · Omni / Genie 视频 · Lyria 音乐 · 智能体与机器人模型 — 数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-04 同步）",
+    "hero_desc": "Gemini 4 / 3 / 2.5 全系 · Nano Banana 图像 · Omni / Genie 视频 · Lyria 音乐 · 智能体与机器人模型 — 数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-15 同步）",
     "stats": [
       {
-        "num": "72",
+        "num": "76",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Google Gemini 模型选择指南",
-    "footer_updated": "2026-12-04",
+    "footer_updated": "2026-12-15",
     "footer_rules": "pro = 旗舰 · flash = 快速均衡 · lite = 省钱 · nano-banana = 图像 · omni = 视频 · genie = 实时世界 · live = 实时 · preview = 预览",
-    "footer_sources": "数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-04 同步）"
+    "footer_sources": "数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-15 同步）"
   },
   "sections": [
     {
@@ -69,7 +69,7 @@
         {
           "icon": "i-image",
           "task": "图像生成",
-          "model": "gemini-nano-banana-2.1"
+          "model": "gemini-nano-banana-3"
         },
         {
           "icon": "i-video",
@@ -89,7 +89,7 @@
         {
           "icon": "i-doc",
           "task": "语音转文字",
-          "model": "gemini-3.5-transcribe"
+          "model": "gemini-transcribe-1"
         },
         {
           "icon": "i-speaker",
@@ -185,7 +185,7 @@
         [
           "nano-banana (🍌)",
           "图像生成系列代号",
-          "gemini-nano-banana-2.1 (2.1), gemini-3-pro-image (Pro)"
+          "gemini-nano-banana-3 (3), gemini-nano-banana-2.1 (2.1), gemini-3-pro-image (Pro)"
         ],
         [
           "-image",
@@ -215,7 +215,7 @@
         [
           "-transcribe",
           "语音转文字",
-          "gemini-3.5-transcribe(-live)"
+          "gemini-transcribe-1(-live-1), gemini-3.5-transcribe(-live)"
         ],
         [
           "omni-",
@@ -850,7 +850,7 @@
       "title": "音频模型（Transcribe / TTS / Live / Translate）",
       "icon": "i-audio",
       "nav": "音频",
-      "desc": "语音转文字、文字转语音、实时对话与实时翻译；Live 系列经 WebSocket / WebRTC 双向流式交互；Gemini 4 Live 为最新实时多模态音频模型",
+      "desc": "语音转文字、文字转语音、实时对话与实时翻译；Live 系列经 WebSocket / WebRTC 双向流式交互；Gemini 4 Live 为最新实时多模态音频模型，Gemini Transcribe 1 / Live 1 为新代转写模型",
       "columns": [
         "模型 ID",
         "定位",
@@ -990,10 +990,63 @@
         ],
         [
           {
-            "id": "gemini-3.5-transcribe",
+            "id": "gemini-transcribe-1",
             "badges": [
+              "NEW",
               "推荐"
             ]
+          },
+          "flagship",
+          "mid",
+          {
+            "from": "i-mic",
+            "to": "i-text",
+            "label": "语音转文字"
+          },
+          [
+            "audio"
+          ],
+          {
+            "items": [
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          "8 小时音频/说话人分离/词级时间戳",
+          "Gemini Transcribe 1：录音转写，93 语言、8 小时音频、8 说话人分离与词级时间戳；$1.25/$7.50"
+        ],
+        [
+          {
+            "id": "gemini-transcribe-live-1",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "flagship",
+          "high",
+          {
+            "from": "i-mic",
+            "to": "i-text",
+            "label": "实时转写"
+          },
+          [
+            "audio"
+          ],
+          {
+            "items": [
+              "text"
+            ],
+            "cls": "t-teal"
+          },
+          5,
+          "流式实时/8kHz 电话音质",
+          "Gemini Transcribe Live 1：Live API 流式转写，88 语言、支持 8k/16kHz PCM 音频；$2.50/$15"
+        ],
+        [
+          {
+            "id": "gemini-3.5-transcribe",
+            "badges": []
           },
           "flagship",
           "high",
@@ -1013,7 +1066,7 @@
           },
           4,
           "说话人分离/词级时间戳",
-          "低延迟转写，$2/$12"
+          "上一代语音转文字（官方建议升级 Gemini Transcribe 1），$2/$12"
         ],
         [
           {
@@ -1038,7 +1091,7 @@
           },
           5,
           "流式实时",
-          "实时流式转写，$3.5/$21"
+          "上一代实时转写（官方建议升级 Gemini Transcribe Live 1），$3.5/$21"
         ],
         [
           {
@@ -1272,7 +1325,7 @@
       "title": "图像生成（Nano Banana 🍌）",
       "icon": "i-image",
       "nav": "图像",
-      "desc": "Nano Banana 系列为当前图像生成主力（2.1 / 2 / 2 Lite / Pro）；Imagen 4 已于 2026-08-17 关停",
+      "desc": "Nano Banana 系列为当前图像生成主力（3 / 2.1 / 2 / 2 Lite / Pro）；Imagen 4 已于 2026-08-17 关停",
       "columns": [
         "模型 ID",
         "定位",
@@ -1294,6 +1347,32 @@
         "mdesc"
       ],
       "rows": [
+        [
+          {
+            "id": "gemini-nano-banana-3",
+            "badges": [
+              "NEW",
+              "推荐"
+            ]
+          },
+          "balanced",
+          "mid",
+          [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          {
+            "items": [
+              "image"
+            ],
+            "cls": "t-teal"
+          },
+          4,
+          "1K/2K/4K/8K",
+          "Nano Banana 3：原生透明通道、图层分解、对象分割与搜索增强生成，支持 1K–8K；输入 $1.5、图像输出 $30/1M（约 $0.0336/1K 图起）"
+        ],
         [
           {
             "id": "gemini-3-pro-image",
@@ -1321,7 +1400,6 @@
           {
             "id": "gemini-nano-banana-2.1",
             "badges": [
-              "NEW",
               "推荐"
             ]
           },
@@ -1640,13 +1718,15 @@
         [
           {
             "id": "lyria-realtime-exp",
-            "badges": []
+            "badges": [
+              "弃用"
+            ]
           },
           "balanced",
           "实时流式",
           "实验版",
           "流式",
-          "高保真实时音乐生成，细粒度创作控制"
+          "高保真实时音乐生成，细粒度创作控制；2026-12-15 关停，无自动路由，迁移 lyria-3.5 / lyria-3-clip-preview"
         ]
       ]
     },
@@ -1656,7 +1736,7 @@
       "title": "智能体模型（Agents）",
       "icon": "i-target",
       "nav": "智能体",
-      "desc": "自主规划与执行的智能体模型；预览阶段，价格以官方后续公布为准",
+      "desc": "自主规划与执行的智能体与专用决策模型；预览阶段模型价格以官方后续公布为准",
       "columns": [
         "模型 ID",
         "定位",
@@ -1720,6 +1800,18 @@
           null,
           "通用智能体",
           "早期预览，已于 2026-10-05 关停，迁移 antigravity-preview-09-2026"
+        ],
+        [
+          {
+            "id": "gemini-decision-1",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "budget",
+          "low",
+          "决策评估",
+          "多模态决策模型：文本/图像/视频/音频/PDF 的 yes/no、分类与评分（Decisions API），零输出 token，输入 $0.10/1M"
         ]
       ]
     },
@@ -2217,7 +2309,7 @@
       "title": "已弃用与关停计划",
       "icon": "i-circle-off",
       "nav": "已弃用",
-      "desc": "以下为本页已收录模型中的弃用/关停信息（关停日期为官方公布的最早可能日期）。数据来源：Gemini 官方弃用计划（2026-12-04 同步）",
+      "desc": "以下为本页已收录模型中的弃用/关停信息（关停日期为官方公布的最早可能日期）。数据来源：Gemini 官方弃用计划（2026-12-15 同步）",
       "table_class": "deprecated",
       "columns": [
         "模型 ID",
@@ -2535,6 +2627,18 @@
           "N/A",
           "gemini-3.6-flash",
           "已退出 AI Studio，端点自动路由"
+        ],
+        [
+          {
+            "id": "lyria-realtime-exp",
+            "badges": [
+              "弃用"
+            ]
+          },
+          "deprecated",
+          "2026-12-15",
+          "lyria-3.5 / lyria-3-clip-preview",
+          "2026-12-15 关停，无自动路由，改用非实时 Lyria 3.5"
         ]
       ]
     },
@@ -2627,9 +2731,12 @@
             "icon": "i-doc",
             "text": "语音转文字"
           },
-          "gemini-3.5-transcribe",
-          "gemini-3.5-transcribe-live",
-          "<span class=\"mono-dim\">说话人分离/词级时间戳</span>"
+          "gemini-transcribe-1",
+          "gemini-transcribe-live-1",
+          {
+            "t": "raw",
+            "v": "<span class=\"mono-dim\">8 小时音频/说话人分离/词级时间戳</span>"
+          }
         ],
         [
           {
@@ -2654,9 +2761,15 @@
             "icon": "i-brush",
             "text": "高质量图像生成"
           },
+          {
+            "id": "gemini-nano-banana-3",
+            "badges": []
+          },
           "gemini-3-pro-image",
-          "gemini-nano-banana-2.1",
-          "<span class=\"ctx\">最高 4K · Nano Banana Pro</span>"
+          {
+            "t": "ctx",
+            "v": "最高 8K · 原生透明图层"
+          }
         ],
         [
           {
