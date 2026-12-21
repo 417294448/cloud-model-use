@@ -14,10 +14,10 @@
     "title": "Tongyi Qwen Model Selection Guide 2026",
     "eyebrow": "QWEN MODEL SELECTION GUIDE · 2026",
     "h1": "Tongyi Qwen Model Selection Guide",
-    "hero_desc": "Qwen (Tongyi Qianwen) full-family model guide (qwen4 new generation) · hybrid thinking · omni-modal · visual generation · full speech pipeline · open-source deployment — Sources: Alibaba Cloud Bailian official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">Model pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">Category docs</a> (synced 2026-12-04)",
+    "hero_desc": "Qwen (Tongyi Qianwen) full-family model guide (qwen4 new generation) · hybrid thinking · omni-modal · visual generation · full speech pipeline · open-source deployment — Sources: Alibaba Cloud Bailian official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">Model pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">Category docs</a> (synced 2026-12-21)",
     "stats": [
       {
-        "num": "172",
+        "num": "173",
         "icon": "i-models",
         "label": "Models"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Tongyi Qwen Model Selection Guide",
-    "footer_updated": "2026-12-04",
+    "footer_updated": "2026-12-21",
     "footer_rules": "qwen4 = new generation · max = flagship · plus = balanced · flash = budget · omni = omni-modal · vl = vision · asr/tts = speech · realtime = realtime",
-    "footer_sources": "Sources: Alibaba Cloud Bailian official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">Model pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">Category docs</a> (synced 2026-12-04)"
+    "footer_sources": "Sources: Alibaba Cloud Bailian official docs <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">Model pricing</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">Category docs</a> (synced 2026-12-21)"
   },
   "legend_overrides": {
     "ranges": {
@@ -2792,7 +2792,7 @@
       "title": "Specialized Models",
       "icon": "i-target",
       "nav": "Specialized",
-      "desc": "Vertical-use models for translation, document parsing, deep research, decision and audio generation",
+      "desc": "Vertical-use models for translation, document parsing, deep research, decision and audio understanding/generation",
       "columns": [
         "Model ID",
         "Tier",
@@ -2962,6 +2962,18 @@
           "low",
           "Structured decision",
           "Classify/judge/score with probability and confidence; 268K context, ¥0.3/1M input"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-understanding",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          "high",
+          "Audio understanding",
+          "Speech recognition, speaker-attributed transcription and general audio understanding, 64K input/output; ¥6/¥2.7"
         ],
         [
           {
@@ -3323,7 +3335,7 @@
       "title": "Legacy & Retiring Models",
       "icon": "i-circle-off",
       "nav": "Legacy",
-      "desc": "The following are legacy/sunset models already covered on this page; migrate per the suggestions and do not use in new projects. Source: <a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">Alibaba Cloud Bailian official docs</a> (synced 2026-12-04)",
+      "desc": "The following are legacy/sunset models already covered on this page; migrate per the suggestions and do not use in new projects. Source: <a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">Alibaba Cloud Bailian official docs</a> (synced 2026-12-21)",
       "table_class": "deprecated",
       "columns": [
         "Model ID",

@@ -14,7 +14,7 @@
     "title": "MiniMax Model Selection Guide 2026",
     "eyebrow": "MINIMAX MODEL SELECTION GUIDE · 2026",
     "h1": "MiniMax Model Selection Guide",
-    "hero_desc": "Language / video / image / speech — full multimodal lineup · M4 / M4-Highspeed flagship with 1M context · H3 video up to 2K · Speech-2.8 voice — Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-15) · The price column shows official CNY prices verbatim (no USD tier ladder); reasoning / speed tiers are editorial estimates (no official grids)",
+    "hero_desc": "Language / video / image / speech — full multimodal lineup · M4 / M4-Highspeed flagship with 1M context · H3 video up to 2K · Speech-2.8 voice — Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-21) · The price column shows official CNY prices verbatim (no USD tier ladder); reasoning / speed tiers are editorial estimates (no official grids)",
     "stats": [
       {
         "num": "22",
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "MiniMax Model Selection Guide",
-    "footer_updated": "2026-12-15",
+    "footer_updated": "2026-12-21",
     "footer_rules": "MiniMax-M4 = 2.74T native multimodal open-source flagship (1M context) · M4-Highspeed = 2–3× faster variant (pay-as-you-go only) · DeepSeek-Flash = DeepSeek V4.1 Flash third-party model (peak/off-peak pricing) · -M3.1-Flash = previous Frontier Coding (adjustable thinking depth) · MiniMax-H3 = 2K video flagship · -Lite = low-cost batch · speech-2.8-hd / -turbo = speech synthesis · prices are official CNY unit prices · M2.5 / M2.7 series retired 2026-11-18, music models retired 2026-08-20",
-    "footer_sources": "Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-15)"
+    "footer_sources": "Sources: <a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax pricing overview</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">model list</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">models intro</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">text generation guide</a> (synced 2026-12-21)"
   },
   "legend": "default",
   "legend_overrides": {
@@ -869,6 +869,33 @@
           "legacy",
           "MiniMax-H3",
           "Previous-generation video model; 768P 6s ¥2.00, 768P 10s ¥4.00, 1080P 6s ¥3.50, 512P 6s ¥0.60, 512P 10s ¥1.00 (CNY per video)"
+        ],
+        [
+          {
+            "id": "T2V-01 / T2V-01-Director",
+            "badges": []
+          },
+          "legacy",
+          "MiniMax-H3",
+          "01-series legacy text-to-video model (720P 6s, retained for compatibility); ¥3.00 / video"
+        ],
+        [
+          {
+            "id": "I2V-01 / I2V-01-live / I2V-01-Director",
+            "badges": []
+          },
+          "legacy",
+          "MiniMax-H3",
+          "01-series legacy image-to-video models (720P 6s, retained for compatibility); ¥3.00 / video"
+        ],
+        [
+          {
+            "id": "S2V-01",
+            "badges": []
+          },
+          "legacy",
+          "MiniMax-H3",
+          "01-series legacy subject-reference video generation model (720P 6s, retained for compatibility); ¥4.50 / video"
         ],
         [
           {

@@ -8,16 +8,16 @@
     "title": "MiniMax 模型选择指南 2026",
     "eyebrow": "MINIMAX MODEL SELECTION GUIDE · 2026",
     "h1": "MiniMax 模型选择指南",
-    "hero_desc": "语言 / 视频 / 图片 / 语音全模态 · M4 / M4-Highspeed 旗舰 1M 上下文 · H3 视频最高 2K · Speech-2.8 语音 — 数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-15 同步）· 价格列直显官方人民币单价（不套 USD 阶梯档），推理 / 速度档位为编辑性估计（官方无分级格数）",
+    "hero_desc": "语言 / 视频 / 图片 / 语音全模态 · M4 / M4-Highspeed 旗舰 1M 上下文 · H3 视频最高 2K · Speech-2.8 语音 — 数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-21 同步）· 价格列直显官方人民币单价（不套 USD 阶梯档），推理 / 速度档位为编辑性估计（官方无分级格数）",
     "stats": [
       {"num": "22", "icon": "i-models", "label": "收录模型"},
       {"num": "4", "icon": "i-modes", "label": "模型系列"},
       {"num": "1M", "icon": "i-ruler", "label": "最大上下文"}
     ],
     "footer_title": "MiniMax 模型选择指南",
-    "footer_updated": "2026-12-15",
+    "footer_updated": "2026-12-21",
     "footer_rules": "MiniMax-M4 = 2.74T 原生多模态开源旗舰（1M 上下文）· M4-Highspeed = 2–3× 高速版（按量付费）· DeepSeek-Flash = DeepSeek V4.1 Flash 三方模型（峰谷计价）· -M3.1-Flash = 上一代 Frontier Coding（思考深度可调）· MiniMax-H3 = 2K 视频旗舰 · -Lite = 低成本批量 · speech-2.8-hd / -turbo = 语音合成 · 价格为人民币（元）官方单价 · M2.5 / M2.7 系列 2026-11-18 下线、音乐模型 2026-08-20 下线",
-    "footer_sources": "数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax 定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-15 同步）"
+    "footer_sources": "数据来源：<a href=\"https://platform.minimax.cn/docs/pricing/overview\" target=\"_blank\" rel=\"noopener noreferrer\">MiniMax 定价概览</a> · <a href=\"https://platform.minimax.cn/docs/faq/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型列表</a> · <a href=\"https://platform.minimax.cn/docs/guides/models-intro\" target=\"_blank\" rel=\"noopener noreferrer\">模型概览</a> · <a href=\"https://platform.minimax.cn/docs/guides/text-generation\" target=\"_blank\" rel=\"noopener noreferrer\">文本生成指南</a>（2026-12-21 同步）"
   },
   "legend": "default",
   "legend_overrides": {
@@ -384,6 +384,24 @@
           "legacy",
           "MiniMax-H3",
           "上一代视频模型；768P 6s ¥2.00、768P 10s ¥4.00、1080P 6s ¥3.50、512P 6s ¥0.60、512P 10s ¥1.00（元/视频）"
+        ],
+        [
+          {"id": "T2V-01 / T2V-01-Director", "badges": []},
+          "legacy",
+          "MiniMax-H3",
+          "01 系列历史文生视频模型（720P 6s，兼容保留）；¥3.00 / 视频"
+        ],
+        [
+          {"id": "I2V-01 / I2V-01-live / I2V-01-Director", "badges": []},
+          "legacy",
+          "MiniMax-H3",
+          "01 系列历史图生视频模型（720P 6s，兼容保留）；¥3.00 / 视频"
+        ],
+        [
+          {"id": "S2V-01", "badges": []},
+          "legacy",
+          "MiniMax-H3",
+          "01 系列历史主体参考视频生成模型（720P 6s，兼容保留）；¥4.50 / 视频"
         ],
         [
           {"id": "image-01", "badges": []},

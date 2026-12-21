@@ -446,19 +446,25 @@ TRANSLATE.update({
     "该快照已停用": "This snapshot has been shut down",
     "语音转文字、文字转语音、实时对话与音频理解。<span class=\"mono\">gpt-live-1.1</span> 为最新全双工语音模型；旧版 TTS 与转写模型正按计划弃用。按使用时长计费的模型以分钟计价。": "Speech-to-text, text-to-speech, realtime conversation and audio understanding. <span class=\"mono\">gpt-live-1.1</span> is the latest full-duplex voice model; older TTS and transcription models are being deprecated on schedule. Models billed by duration are priced per minute.",
     "需 Daybreak Red 授权": "Requires Daybreak Red authorization",
+    "上一代全双工语音模型，多语言自然对话；按分钟计费": "Previous-generation full-duplex voice model for natural multilingual conversation; billed per minute",
+    "已宣布弃用，2027-06-01 停用，官方推荐 gpt-live-1.2": "Deprecated; shuts down 2027-06-01; official replacement gpt-live-1.2",
+    "最新全双工语音模型（2026-12-18），支持全双工实时视频与屏幕共享、可调 speech_eagerness；含视频通话 $0.07/分钟":
+        "Latest full-duplex voice model (2026-12-18), supports full-duplex live video and screen sharing, adjustable speech_eagerness; video sessions $0.07/min",
+    "语音转文字、文字转语音、实时对话与音频理解。<span class=\"mono\">gpt-live-1.2</span> 为最新全双工语音模型（支持实时视频）；旧版 TTS 与转写模型正按计划弃用。按使用时长计费的模型以分钟计价。":
+        "Speech-to-text, text-to-speech, realtime conversation and audio understanding. <span class=\"mono\">gpt-live-1.2</span> is the latest full-duplex voice model (with live video); older TTS and transcription models are being deprecated on schedule. Models billed by duration are priced per minute.",
 })
 
-_HERO_ZH = ("99+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源："
+_HERO_ZH = ("100+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源："
             "<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · "
             "<a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · "
             "<a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（{date} 同步）")
-_HERO_EN = ("99+ models · multimodal · reasoning · context window · price tiers — Sources: "
+_HERO_EN = ("100+ models · multimodal · reasoning · context window · price tiers — Sources: "
             "<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI official docs</a> · "
             "<a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry docs</a> · "
             "<a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced {date})")
 _SOURCES_ZH = _HERO_ZH.split(" — 数据来源：", 1)[1]
 _SOURCES_EN = _HERO_EN.split(" — Sources: ", 1)[1]
-for _date in ('2026-09-05', '2026-12-04', '2026-12-15'):
+for _date in ('2026-09-05', '2026-12-04', '2026-12-15', '2026-12-21'):
     TRANSLATE[_HERO_ZH.format(date=_date)] = _HERO_EN.format(date=_date)
     TRANSLATE["数据来源：" + _SOURCES_ZH.format(date=_date)] = "Sources: " + _SOURCES_EN.format(date=_date)
 

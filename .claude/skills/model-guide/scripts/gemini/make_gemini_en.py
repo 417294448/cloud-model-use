@@ -536,6 +536,44 @@ TRANSLATE.update({
     "最高 8K · 原生透明图层": "Up to 8K · native alpha layers",
 })
 
+TRANSLATE.update({
+    "2026-11 起发布的最新一代：统一 1M 上下文（输入输出合计），默认输出 64K、长解码模式最高 1M；全系支持思考、PDF 输入与 Agentic 工作流；2026-12 新增 Helium 接替 Hydrogen 的高性价比位置":
+        "Latest generation, released from 2026-11: unified 1M context (input + output), 64K default output and up to 1M in long-decode mode; all support thinking, PDF input and agentic workflows; Helium (2026-12) takes over Hydrogen's best-value slot",
+    "70+ 语言 / 2000+ 音色": "70+ languages / 2000+ voices",
+    "<span class=\"mono-dim\">$0.09/分钟（含视频 $0.105）</span>": "<span class=\"mono-dim\">$0.09/min ($0.105 with video)</span>",
+    "<span class=\"mono-dim\">Live Interactions API 双向流</span>": "<span class=\"mono-dim\">Live Interactions API bidirectional stream</span>",
+    "Gemini 4 / Helium / Live 1 / 3 / 2.5 全系 · Nano Banana 图像 · Omni / Genie 视频 · Lyria 音乐 · 智能体与机器人模型 — 数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-21 同步）":
+        "Gemini 4 / Helium / Live 1 / 3 / 2.5 family · Nano Banana image · Omni / Genie video · Lyria music · agents & robotics models — Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-21)",
+    "数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-21 同步）":
+        "Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-21)",
+    "以下为本页已收录模型中的弃用/关停信息（关停日期为官方公布的最早可能日期）。数据来源：Gemini 官方弃用计划（2026-12-21 同步）":
+        "Retirement info for the models covered on this page (shutdown dates are the earliest official dates). Source: Gemini official deprecation schedule (synced 2026-12-21)",
+    "Live API 实时音视频对话（Duplex 为全双工）": "Live API realtime audio/video chat (Duplex is full-duplex)",
+    "pro = 旗舰 · flash = 快速均衡 · lite = 省钱 · helium = 第四代高效前沿 · nano-banana = 图像 · omni = 视频 · genie = 实时世界 · live = 实时 · duplex = 全双工 · preview = 预览":
+        "pro = flagship · flash = fast balanced · lite = budget · helium = 4th-gen efficient frontier · nano-banana = image · omni = video · genie = realtime world · live = realtime · duplex = full-duplex · preview = preview",
+    "上一代多模态决策模型：文本/图像/视频/音频/PDF 的 yes/no、分类与评分（Decisions API），零输出 token，输入 $0.10/1M；建议升级 Decision 2":
+        "Previous-gen multimodal decision model: yes/no, classification and scoring over text/image/video/audio/PDF (Decisions API), zero output tokens, $0.10/1M input; upgrade to Decision 2 recommended",
+    "下一代生产级实时对话模型（2026-12-16），隐式缓存输入 95% 折扣；$0.75/$4.5 + 音频 $12":
+        "Next-generation production realtime conversation model (2026-12-16), 95% discount on implicitly cached input; $0.75/$4.5 + audio $12",
+    "全双工看听说 / 2000+ 音色": "Full-duplex see/listen/speak / 2000+ voices",
+    "前沿网络安全模型（2026-12-16），仅限 Fairwind Beacon 计划审核伙伴；$6/$30":
+        "Frontier cybersecurity model (2026-12-16), approved Fairwind Beacon partners only; $6/$30",
+    "氢的高效继任：输出 token 减少 40%+，高频编码与并行子代理，$1.5/$7.5":
+        "Hydrogen's efficient successor: 40%+ fewer output tokens, high-frequency coding and parallel subagents, $1.5/$7.5",
+    "第二代决策模型（2026-12-15）：速度更快、准确率更高，支持 256K 长上下文；零输出 token，输入 $0.10/1M":
+        "Second-generation decision model (2026-12-15): faster and more accurate, 256K long context; zero output tokens, $0.10/1M input",
+    "第四代用代号命名：Carbon 最强推理 · Neon 前沿快速 · Hydrogen 高性价比 · Helium 氢的高效继任 · Argon 已弃用":
+        "Fourth generation uses codenames: Carbon = top reasoning · Neon = frontier fast · Hydrogen = best value · Helium = efficient Hydrogen successor · Argon = deprecated",
+    "网络防御": "Cyber defense",
+    "语音转文字、文字转语音、实时对话与实时翻译；Live 系列经 WebSocket / WebRTC 双向流式交互；Gemini 4 Live 之后新增 Gemini Live 1（生产级实时对话升级）与 Gemini Live Duplex 1（全双工看听说），Transcribe 1 为新一代转写模型":
+        "Speech-to-text, text-to-speech, realtime chat & translation; Live models stream bidirectionally over WebSocket / WebRTC; after Gemini 4 Live, Gemini Live 1 (production realtime upgrade) and Gemini Live Duplex 1 (full-duplex see/listen/speak) were added; Transcribe 1 is the new-generation transcription model",
+    "面向日常编码与 Agentic 的前代高性价比前沿智能，已被 Helium 取代；$1.5/$7.5":
+        "Previous-generation best-value frontier intelligence for everyday coding and agentic workflows, superseded by Helium; $1.5/$7.5",
+    "首款全双工模型（2026-12-16），看/听/说同步，主要优化英语；思考 token 按 $1.5/$7.5 另计":
+        "First full-duplex model (2026-12-16), sees/listens/speaks simultaneously, primarily optimized for English; thinking tokens billed separately at $1.5/$7.5",
+    "高频编码 / 子代理": "High-volume coding / Subagents",
+})
+
 MISSING = []
 
 

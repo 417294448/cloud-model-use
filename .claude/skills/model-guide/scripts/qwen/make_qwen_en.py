@@ -644,6 +644,20 @@ TRANSLATE.update({
         'The following are legacy/sunset models already covered on this page; migrate per the suggestions and do not use in new projects. Source: <a href="https://help.aliyun.com/zh/model-studio/speech-recognition" target="_blank" rel="noopener noreferrer">Alibaba Cloud Bailian official docs</a> (synced 2026-12-04)',
 })
 
+TRANSLATE.update({
+    '通义千问（Qwen）全系列模型解析（qwen4 新一代） · 混合思考 · 全模态 · 视觉生成 · 语音全链路 · 开源部署 — 数据来源：阿里云百炼官方文档 <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">模型大全</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">模型价格</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">分类文档</a>（2026-12-21 同步）':
+        'Qwen (Tongyi Qianwen) full-family model guide (qwen4 new generation) · hybrid thinking · omni-modal · visual generation · full speech pipeline · open-source deployment — Sources: Alibaba Cloud Bailian official docs <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">Model list</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">Model pricing</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">Category docs</a> (synced 2026-12-21)',
+    '数据来源：阿里云百炼官方文档 <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">模型大全</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">模型价格</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">分类文档</a>（2026-12-21 同步）':
+        'Sources: Alibaba Cloud Bailian official docs <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank" rel="noopener noreferrer">Model list</a> · <a href="https://help.aliyun.com/zh/model-studio/billing" target="_blank" rel="noopener noreferrer">Model pricing</a> · <a href="https://help.aliyun.com/zh/model-studio/vision-model" target="_blank" rel="noopener noreferrer">Category docs</a> (synced 2026-12-21)',
+    '以下为本页已收录模型中的旧版/下线信息，请按建议迁移，勿在新项目中使用。数据来源：<a href="https://help.aliyun.com/zh/model-studio/speech-recognition" target="_blank" rel="noopener noreferrer">阿里云百炼官方文档</a>（2026-12-21 同步）':
+        'The following are legacy/sunset models already covered on this page; migrate per the suggestions and do not use in new projects. Source: <a href="https://help.aliyun.com/zh/model-studio/speech-recognition" target="_blank" rel="noopener noreferrer">Alibaba Cloud Bailian official docs</a> (synced 2026-12-21)',
+    '翻译、文档解析、深度研究、决策与音频理解/生成等垂直场景专用模型':
+        'Vertical-use models for translation, document parsing, deep research, decision and audio understanding/generation',
+    '音频理解': 'Audio understanding',
+    '语音识别、分角色转写与通用音频理解，64K 输入/输出；¥6/¥2.7':
+        'Speech recognition, speaker-attributed transcription and general audio understanding, 64K input/output; ¥6/¥2.7',
+})
+
 
 def tr_pattern(s):
     """日期后缀 / 下线迁移类文案的模式翻译（避免逐条枚举）。"""

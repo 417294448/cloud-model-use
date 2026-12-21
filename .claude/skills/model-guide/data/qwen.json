@@ -14,10 +14,10 @@
     "title": "通义千问模型选择指南 2026",
     "eyebrow": "QWEN MODEL SELECTION GUIDE · 2026",
     "h1": "通义千问模型选择指南",
-    "hero_desc": "通义千问（Qwen）全系列模型解析（qwen4 新一代） · 混合思考 · 全模态 · 视觉生成 · 语音全链路 · 开源部署 — 数据来源：阿里云百炼官方文档 <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型大全</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">模型价格</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">分类文档</a>（2026-12-04 同步）",
+    "hero_desc": "通义千问（Qwen）全系列模型解析（qwen4 新一代） · 混合思考 · 全模态 · 视觉生成 · 语音全链路 · 开源部署 — 数据来源：阿里云百炼官方文档 <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型大全</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">模型价格</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">分类文档</a>（2026-12-21 同步）",
     "stats": [
       {
-        "num": "172",
+        "num": "173",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "通义千问模型选择指南",
-    "footer_updated": "2026-12-04",
+    "footer_updated": "2026-12-21",
     "footer_rules": "qwen4 = 新一代 · max = 旗舰 · plus = 均衡 · flash = 省钱 · omni = 全模态 · vl = 视觉 · asr/tts = 语音 · realtime = 实时",
-    "footer_sources": "数据来源：阿里云百炼官方文档 <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型大全</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">模型价格</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">分类文档</a>（2026-12-04 同步）"
+    "footer_sources": "数据来源：阿里云百炼官方文档 <a href=\"https://help.aliyun.com/zh/model-studio/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型大全</a> · <a href=\"https://help.aliyun.com/zh/model-studio/billing\" target=\"_blank\" rel=\"noopener noreferrer\">模型价格</a> · <a href=\"https://help.aliyun.com/zh/model-studio/vision-model\" target=\"_blank\" rel=\"noopener noreferrer\">分类文档</a>（2026-12-21 同步）"
   },
   "legend_overrides": {
     "ranges": {
@@ -2792,7 +2792,7 @@
       "title": "专用模型",
       "icon": "i-target",
       "nav": "专用",
-      "desc": "翻译、文档解析、深度研究、决策与音频生成等垂直场景专用模型",
+      "desc": "翻译、文档解析、深度研究、决策与音频理解/生成等垂直场景专用模型",
       "columns": [
         "模型 ID",
         "定位",
@@ -2960,6 +2960,18 @@
           "low",
           "结构化决策",
           "分类/判断/评分并返回概率与置信度；268K 上下文，0.3元/1M 输入"
+        ],
+        [
+          {
+            "id": "qwen-audio-3.1-understanding",
+            "badges": [
+              "NEW"
+            ]
+          },
+          "balanced",
+          "high",
+          "音频理解",
+          "语音识别、分角色转写与通用音频理解，64K 输入/输出；¥6/¥2.7"
         ],
         [
           {
@@ -3321,7 +3333,7 @@
       "title": "旧版与即将下线模型",
       "icon": "i-circle-off",
       "nav": "旧版",
-      "desc": "以下为本页已收录模型中的旧版/下线信息，请按建议迁移，勿在新项目中使用。数据来源：<a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">阿里云百炼官方文档</a>（2026-12-04 同步）",
+      "desc": "以下为本页已收录模型中的旧版/下线信息，请按建议迁移，勿在新项目中使用。数据来源：<a href=\"https://help.aliyun.com/zh/model-studio/speech-recognition\" target=\"_blank\" rel=\"noopener noreferrer\">阿里云百炼官方文档</a>（2026-12-21 同步）",
       "table_class": "deprecated",
       "columns": [
         "模型 ID",

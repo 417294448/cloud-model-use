@@ -14,13 +14,13 @@
     "title": "OpenAI 模型选择指南 2026",
     "eyebrow": "OPENAI MODEL SELECTION GUIDE · 2026",
     "h1": "OpenAI 模型选择指南",
-    "hero_desc": "99+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-15 同步）",
+    "hero_desc": "100+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-21 同步）",
     "home_href": "./index.html",
     "home_title": "返回模型价格对比工具",
     "home_label": "对比工具",
     "stats": [
       {
-        "num": "99",
+        "num": "100",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -36,9 +36,9 @@
       }
     ],
     "footer_title": "OpenAI 模型选择指南",
-    "footer_updated": "2026-12-15",
+    "footer_updated": "2026-12-21",
     "footer_rules": "版本号越大越新 · mini = 省钱 · pro = 增强 · codex = 编程 · nano = 极速 · o 系列 = 推理 · realtime = 实时音频",
-    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-15 同步）"
+    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-21 同步）"
   },
   "sections": [
     {
@@ -76,7 +76,7 @@
         {
           "icon": "i-audio",
           "task": "实时语音对话",
-          "model": "gpt-live-1.1"
+          "model": "gpt-live-1.2"
         },
         {
           "icon": "i-search",
@@ -211,7 +211,7 @@
         [
           "-realtime / -live",
           "实时双向音频 / 实时语音",
-          "gpt-realtime-2.1, gpt-live-1.1"
+          "gpt-realtime-2.1, gpt-live-1.2"
         ]
       ],
       "table_class": "rules",
@@ -1686,7 +1686,7 @@
       "id": "audio",
       "title": "语音 & 音频模型",
       "icon": "i-audio",
-      "desc": "语音转文字、文字转语音、实时对话与音频理解。<span class=\"mono\">gpt-live-1.1</span> 为最新全双工语音模型；旧版 TTS 与转写模型正按计划弃用。按使用时长计费的模型以分钟计价。",
+      "desc": "语音转文字、文字转语音、实时对话与音频理解。<span class=\"mono\">gpt-live-1.2</span> 为最新全双工语音模型（支持实时视频）；旧版 TTS 与转写模型正按计划弃用。按使用时长计费的模型以分钟计价。",
       "kind": "table",
       "columns": [
         "模型 ID",
@@ -1711,11 +1711,40 @@
       "rows": [
         [
           {
-            "id": "gpt-live-1.1",
+            "id": "gpt-live-1.2",
             "badges": [
               "NEW",
               "推荐"
             ]
+          },
+          "high",
+          {
+            "label": "实时对话",
+            "icon": "i-audio"
+          },
+          [
+            "text",
+            "audio",
+            "video"
+          ],
+          {
+            "items": [
+              "text",
+              "audio"
+            ],
+            "cls": "t-teal"
+          },
+          5,
+          {
+            "t": "plain",
+            "v": "Active $0.05/分钟"
+          },
+          "最新全双工语音模型（2026-12-18），支持全双工实时视频与屏幕共享、可调 speech_eagerness；含视频通话 $0.07/分钟"
+        ],
+        [
+          {
+            "id": "gpt-live-1.1",
+            "badges": []
           },
           "high",
           {
@@ -1738,7 +1767,7 @@
             "t": "plain",
             "v": "Active $0.05/分钟"
           },
-          "最新全双工语音模型（2026-12），多语言自然对话；按分钟计费"
+          "上一代全双工语音模型，多语言自然对话；按分钟计费"
         ],
         [
           {
@@ -2111,7 +2140,7 @@
             "t": "plain",
             "v": "按分钟计费"
           },
-          "已宣布弃用，2027-06-01 停用，官方推荐 gpt-live-1.1"
+          "已宣布弃用，2027-06-01 停用，官方推荐 gpt-live-1.2"
         ],
         [
           {
@@ -3433,7 +3462,7 @@
           "—",
           "deprecated",
           "2027-06-01",
-          "gpt-live-1.1",
+          "gpt-live-1.2",
           "官方推荐替代"
         ],
         [
@@ -3648,7 +3677,7 @@
             "text": "实时语音对话"
           },
           {
-            "id": "gpt-live-1.1",
+            "id": "gpt-live-1.2",
             "badges": []
           },
           "gpt-realtime-2.1",
