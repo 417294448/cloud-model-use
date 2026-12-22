@@ -464,7 +464,7 @@ _HERO_EN = ("100+ models · multimodal · reasoning · context window · price t
             "<a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure model retirement</a> (synced {date})")
 _SOURCES_ZH = _HERO_ZH.split(" — 数据来源：", 1)[1]
 _SOURCES_EN = _HERO_EN.split(" — Sources: ", 1)[1]
-for _date in ('2026-09-05', '2026-12-04', '2026-12-15', '2026-12-21'):
+for _date in ('2026-09-05', '2026-12-04', '2026-12-15', '2026-12-21', '2026-12-22'):
     TRANSLATE[_HERO_ZH.format(date=_date)] = _HERO_EN.format(date=_date)
     TRANSLATE["数据来源：" + _SOURCES_ZH.format(date=_date)] = "Sources: " + _SOURCES_EN.format(date=_date)
 
@@ -475,6 +475,14 @@ TRANSLATE.update({
     "o 系列推理模型已全部进入弃用/退役阶段；深度推理请迁移至 GPT-6.3 / GPT-6.2 系列（支持可配置推理强度 reasoning_effort: low/medium/high）。": "The o-series reasoning models have all been deprecated/retired; migrate deep reasoning to GPT-6.3 / GPT-6.2 (configurable reasoning_effort: low/medium/high).",
     "专为代码生成和编程任务优化，针对 Codex CLI 与 Codex VS Code 扩展优化。官方已将 GPT-5.x Codex 独立模型全部标记弃用或停用，新项目建议改用 GPT-6.2 Sol / GPT-6.3 Astra。": "Optimized for code generation and programming, tailored for Codex CLI and the Codex VS Code extension. OpenAI has marked all standalone GPT-5.x Codex models as deprecated or shut down; new projects should use GPT-6.2 Sol / GPT-6.3 Astra.",
     "版本号 (4→5→6→6.3)": "Version (4→5→6→6.3)",
+})
+
+TRANSLATE.update({
+    "<span class=\"mono-dim\">仅限邀请</span>": "<span class=\"mono-dim\">Invite-only</span>",
+    "GPT-Ada（2026-12-21）：OpenAI Voyager 计划首款前沿模型，仅面向受邀企业与研究机构（Codex / API / 合作平台），无公开定价与 ChatGPT 入口；支持文本、图像、音频输入与文本输出，官方展示用于芯片设计、内核优化、软件工程、机器人与物理研究；上下文与输出上限官方未公布":
+        "GPT-Ada (2026-12-21): the first frontier model in OpenAI's Voyager program, available only to invited enterprises and research organizations (Codex / API / partner platforms), with no public pricing and no ChatGPT access; accepts text, image and audio input and returns text, showcased officially for chip design, kernel optimization, software engineering, robotics and physics research; context window and output limit not officially published",
+    "OpenAI 最先进的模型，推荐用于大多数任务。GPT-6.3 系列（2026-12）为最新旗舰，同时支持 Chat Completions 与 Responses API；GPT-Ada（2026-12-21）为 Voyager 邀请制前沿模型，无公开定价与 ChatGPT 入口；GPT-5.x 及更早模型正陆续弃用/退役，请按页末弃用表规划迁移。":
+        "OpenAI's most advanced models, recommended for most tasks. GPT-6.3 (2026-12) is the latest flagship and supports both Chat Completions and the Responses API; GPT-Ada (2026-12-21) is the invite-only Voyager frontier model with no public pricing and no ChatGPT access; GPT-5.x and older models are being deprecated/retired — plan migrations via the deprecation table at the bottom of the page.",
 })
 
 MISSING = []

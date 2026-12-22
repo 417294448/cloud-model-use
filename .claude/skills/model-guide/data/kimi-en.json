@@ -14,10 +14,10 @@
     "title": "Moonshot Kimi Model Selection Guide 2026",
     "eyebrow": "MOONSHOT KIMI MODEL SELECTION GUIDE · 2026",
     "h1": "Moonshot Kimi Model Selection Guide",
-    "hero_desc": "Full Kimi K3.1 Pro / K3 lineup · 1M context · native visual understanding · always-on thinking with reasoning_effort · K2 retirement & migration — Sources: <a href=\"https://platform.kimi.ai/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">official model list</a> · <a href=\"https://platform.kimi.ai/docs/pricing/chat\" target=\"_blank\" rel=\"noopener noreferrer\">inference pricing</a> · <a href=\"https://platform.kimi.ai/docs/api/models-overview\" target=\"_blank\" rel=\"noopener noreferrer\">parameter reference</a> (synced 2026-12-07) · Reasoning / speed tiers are editorial estimates (no official grids)",
+    "hero_desc": "Full Kimi K3.2 Flash / K3.1 Pro / K3 lineup · 1M context · native visual understanding · always-on thinking with reasoning_effort · K2 retirement & migration — Sources: <a href=\"https://platform.kimi.ai/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">official model list</a> · <a href=\"https://platform.kimi.ai/docs/pricing/chat\" target=\"_blank\" rel=\"noopener noreferrer\">inference pricing</a> · <a href=\"https://platform.kimi.ai/docs/api/models-overview\" target=\"_blank\" rel=\"noopener noreferrer\">parameter reference</a> (synced 2026-12-22) · Reasoning / speed tiers are editorial estimates (no official grids)",
     "stats": [
       {
-        "num": "6",
+        "num": "7",
         "icon": "i-models",
         "label": "Models"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Moonshot Kimi Model Selection Guide",
-    "footer_updated": "2026-12-07",
-    "footer_rules": "kimi-k3.1-pro = most capable flagship · -highspeed = same intelligence at 2-3× speed · kimi-k3 = previous open-source flagship · all K3 models: 1M context + always-on thinking (depth via reasoning_effort) · K2 series retires end of Dec 2026 · prices in USD / 1M tokens",
-    "footer_sources": "Sources: <a href=\"https://platform.kimi.ai/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Kimi official model list</a> · <a href=\"https://platform.kimi.ai/docs/pricing/chat\" target=\"_blank\" rel=\"noopener noreferrer\">inference pricing</a> · <a href=\"https://platform.kimi.ai/docs/api/models-overview\" target=\"_blank\" rel=\"noopener noreferrer\">model parameter reference</a> · <a href=\"https://platform.kimi.ai/docs/pricing/batch\" target=\"_blank\" rel=\"noopener noreferrer\">Batch pricing</a> (synced 2026-12-07)"
+    "footer_updated": "2026-12-22",
+    "footer_rules": "kimi-k3.1-pro = most capable flagship · kimi-k3.2-flash = first Flash model for high-throughput, low-cost workloads · -highspeed = same intelligence at 2-3× speed · kimi-k3 = previous open-source flagship · all K3 models: 1M context + always-on thinking (depth via reasoning_effort) · K2 series retires end of Dec 2026 · prices in USD / 1M tokens",
+    "footer_sources": "Sources: <a href=\"https://platform.kimi.ai/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Kimi official model list</a> · <a href=\"https://platform.kimi.ai/docs/pricing/chat\" target=\"_blank\" rel=\"noopener noreferrer\">inference pricing</a> · <a href=\"https://platform.kimi.ai/docs/api/models-overview\" target=\"_blank\" rel=\"noopener noreferrer\">model parameter reference</a> · <a href=\"https://platform.kimi.ai/docs/pricing/batch\" target=\"_blank\" rel=\"noopener noreferrer\">Batch pricing</a> (synced 2026-12-22)"
   },
   "legend": "default",
   "legend_overrides": {
@@ -91,6 +91,11 @@
         },
         {
           "icon": "i-coin",
+          "task": "High-frequency, low-cost / high throughput",
+          "model": "kimi-k3.2-flash"
+        },
+        {
+          "icon": "i-coin",
           "task": "Cost-sensitive (existing users)",
           "model": "kimi-k2.6"
         }
@@ -119,6 +124,11 @@
           "kimi-k3.1-pro",
           "First model of the K3.1 series and the most capable flagship to date (3T-class open-weight)",
           "kimi-k3.1-pro"
+        ],
+        [
+          "kimi-k3.2-flash",
+          "First Flash model of the K3.2 line, focused on speed and cost efficiency (1M context)",
+          "kimi-k3.2-flash"
         ],
         [
           "-highspeed",
@@ -168,7 +178,7 @@
       "title": "K3 Series (current)",
       "icon": "i-spark",
       "nav": "K3 Series",
-      "desc": "Currently sold K3 series: 1,048,576-token context across the board, native visual understanding (text / image / video input), always-on thinking that cannot be disabled — depth is tuned via reasoning_effort (low / high / max, default max); context caching is enabled automatically (default TTL 5m), hits billed at the cached-input price and writes billed by 5m / 1h TTL tier; kimi-k3.1-pro and kimi-k3 support Batch at 60% of the standard price",
+      "desc": "Current K3 series sold on the API (kimi-k3.2-flash / k3.1-pro / k3): 1,048,576-token context across the board, native visual understanding (text / image / video input), always-on thinking that cannot be disabled, depth tuned via reasoning_effort (kimi-k3.2-flash supports low / medium / high / xhigh / max; the others low / high / max; default max); context caching is enabled automatically (default TTL 5m), hits billed at the cached-input price and writes billed by 5m / 1h TTL tier; kimi-k3.1-pro and kimi-k3 support Batch at 60% of the standard price, while kimi-k3.2-flash is not yet listed for Batch or the public API and requires contacting sales for access",
       "columns": [
         "Model ID",
         "Tier",
@@ -196,9 +206,36 @@
       "rows": [
         [
           {
-            "id": "kimi-k3.1-pro",
+            "id": "kimi-k3.2-flash",
             "badges": [
               "NEW",
+              "Rec"
+            ]
+          },
+          "balanced",
+          "low",
+          [
+            "text",
+            "image",
+            "video"
+          ],
+          4,
+          5,
+          {
+            "v": "1M",
+            "hi": true
+          },
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "128K",
+          "Kimi's first Flash model (released 2026-12-22) for high-frequency, latency-sensitive and high-throughput everyday workloads; input $0.30 / output $1.20, cached input $0.006 (98% less than uncached input), cache writes 5m $0.30 / 1h $0.60, flat pricing across the full 1M context; thinking is always on and cannot be disabled, <span class=\"mono-dim\">reasoning_effort</span> supports low / medium / high / xhigh / max (default max); <span class=\"mono-dim\">max_completion_tokens</span> defaults to 128K and can be raised to 1M; currently requires contacting sales and is not yet generally available on the API; reasoning / speed tiers are editorial estimates"
+        ],
+        [
+          {
+            "id": "kimi-k3.1-pro",
+            "badges": [
               "Rec"
             ]
           },
@@ -605,6 +642,16 @@
           "kimi-k3",
           "kimi-k3.1-pro",
           "<span class=\"tag t-teal\">Batch 60%</span> <span class=\"mono-dim\">async concurrency</span>"
+        ],
+        [
+          {
+            "icon": "i-coin",
+            "text": "High throughput / low cost",
+            "note": "First Flash model"
+          },
+          "kimi-k3.2-flash",
+          "kimi-k3.1-pro",
+          "<span class=\"tag t-teal\">1M context</span> <span class=\"mono-dim\">$0.30 / $1.20</span>"
         ],
         [
           {

@@ -241,6 +241,29 @@ TRANSLATE = {
     '弃用': 'Deprecated',
 }
 
+TRANSLATE.update({
+    'Claude Opus / Sonnet / Haiku 全系 · Fable 5.2 超旗舰 · Opus 5.6 / Sonnet 5.6 新旗舰 · 5.6 / 5.5 全系 1M 上下文 · 中英双语 — 数据来源：Anthropic Claude Platform 官方文档 <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">价格</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer">模型弃用</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">模型总览</a>（2026-12-22 同步）':
+        'Claude Opus / Sonnet / Haiku family · Fable 5.2 super-flagship · Opus 5.6 / Sonnet 5.6 new flagship · 1M context across the 5.6 / 5.5 family · bilingual — Sources: Anthropic Claude Platform official docs <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer">Model deprecations</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> (synced 2026-12-22)',
+    '数据来源：Anthropic Claude Platform 官方文档 <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">价格</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer">模型弃用</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">模型总览</a>（2026-12-22 同步）':
+        'Sources: Anthropic Claude Platform official docs <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer">Model deprecations</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> (synced 2026-12-22)',
+    '以下 Claude API 模型已退役或已弃用（退役后请求返回 404，无宽限期），请按官方推荐迁移。数据来源：Anthropic 官方模型弃用页（2026-12-22 同步）':
+        'These Claude API models are retired or deprecated (retired requests return 404, no grace period); migrate per official recommendation. Source: Anthropic official model deprecations page (synced 2026-12-22)',
+    '当前 API 在售模型全谱：Fable 5.2 为 2026 超旗舰（2026-11-09 发布，$8/$40），Opus 5.6 为现役旗舰（2026-12-21 发布，$4/$20），Sonnet 5.6 为均衡性价比（2026-12-21 发布，$2/$10），Haiku 5.5 为快速经济（≤100K 提示 $0.10/$0.50）。5.6 / 5.5 全系均支持 1M 上下文 / 128K 输出、文本/图像输入与 PDF/长文档；Batch 半价，缓存输入约 1 折。价格为 USD / 1M tokens':
+        'Full spectrum of models currently on the API: Fable 5.2 is the 2026 super-flagship (released 2026-11-09, $8/$40), Opus 5.6 the current flagship (released 2026-12-21, $4/$20), Sonnet 5.6 balanced value (released 2026-12-21, $2/$10), Haiku 5.5 fast & budget ($0.10/$0.50 for ≤100K prompts). The 5.6 / 5.5 family supports 1M context / 128K output, text/image input and PDF/long documents; Batch at half price, cached input ~1/10. Prices in USD / 1M tokens',
+    'Opus 5.6（2026-12-21 发布）：长程 Agentic 编码 / 知识工作新旗舰；强化学习提升推理与自我检查，FrontierCode 2.0 中等 effort 得分 56%（Opus 5.5 为 31%）且单次成本更低；与 Sonnet 5.6 同样采用 preserved thinking 常开不可关 + summarized thinking；$4/$20（与前代同价）':
+        'Opus 5.6 (released 2026-12-21): new flagship for long-horizon Agentic coding / knowledge work; reinforcement learning improves reasoning and self-checking, scoring 56% on FrontierCode 2.0 at medium effort (Opus 5.5: 31%) at lower cost per run; like Sonnet 5.6, uses always-on preserved thinking that cannot be disabled plus summarized thinking; $4/$20 (same price as the previous generation)',
+    'Opus 5.5（2026-09-22 发布，仍可用）：上一代长程 Agentic 编码 / 知识工作旗舰；被 Opus 5.6 同价取代，新项目建议升级；$4/$20':
+        'Opus 5.5 (released 2026-09-22, still available): previous-generation flagship for long-horizon Agentic coding / knowledge work; superseded by Opus 5.6 at the same price; upgrade for new projects; $4/$20',
+    'Sonnet 5.6（2026-12-21 发布）：速度与智能最佳结合，面向范围明确的编码 / Agent / 企业工作负载；与 Opus 5.6 同样采用 preserved thinking 常开不可关 + summarized thinking；$2/$10（与前代同价）':
+        'Sonnet 5.6 (released 2026-12-21): the best combination of speed and intelligence for well-scoped coding / agent / enterprise workloads; like Opus 5.6, uses always-on preserved thinking that cannot be disabled plus summarized thinking; $2/$10 (same price as the previous generation)',
+    'Sonnet 5.5（2026-09-28 发布，仍可用）：上一代均衡性价比模型；被 Sonnet 5.6 同价取代，新项目建议升级；$2/$10':
+        'Sonnet 5.5 (released 2026-09-28, still available): previous-generation balanced-value model; superseded by Sonnet 5.6 at the same price; upgrade for new projects; $2/$10',
+    'Opus：4.5 → 4.6 → 4.7 → 4.8 → 5 → 5.5 → 5.6；Sonnet：4.5 → 4.6 → 5 → 5.5 → 5.6；Fable：5 → 5.1 → 5.2，越大越新':
+        'Opus: 4.5 → 4.6 → 4.7 → 4.8 → 5 → 5.5 → 5.6; Sonnet: 4.5 → 4.6 → 5 → 5.5 → 5.6; Fable: 5 → 5.1 → 5.2; higher = newer',
+    '<span class="mono-dim">长程 Agentic 编码 · FrontierCode 2.0 56%</span>':
+        '<span class="mono-dim">Long-horizon Agentic coding · FrontierCode 2.0 56%</span>',
+})
+
 MISSING = []
 
 

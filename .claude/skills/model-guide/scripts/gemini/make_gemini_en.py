@@ -574,6 +574,31 @@ TRANSLATE.update({
     "高频编码 / 子代理": "High-volume coding / Subagents",
 })
 
+TRANSLATE.update({
+    "Gemini 4 / Helium / Live 1 / 3 / 2.5 全系 · Nano Banana 图像 · Omni / Genie 视频 · Lyria 4 音乐 · 智能体与机器人模型 — 数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-22 同步）":
+        "Gemini 4 / Helium / Live 1 / 3 / 2.5 family · Nano Banana image · Omni / Genie video · Lyria 4 music · agents & robotics models — Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-22)",
+    "数据来源：Google AI for Developers 官方文档 <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">模型清单</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">价格</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">关停计划</a>（2026-12-22 同步）":
+        "Sources: Google AI for Developers official docs <a href=\"https://ai.google.dev/gemini-api/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">Model list</a> · <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://ai.google.dev/gemini-api/docs/deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Deprecations</a> (synced 2026-12-22)",
+    "以下为本页已收录模型中的弃用/关停信息（关停日期为官方公布的最早可能日期）。数据来源：Gemini 官方弃用计划（2026-12-22 同步）":
+        "Retirement info for the models covered on this page (shutdown dates are the earliest official dates). Source: Gemini official deprecation schedule (synced 2026-12-22)",
+    "按请求次数计费，每次编辑轮次单独计费": "Billed per request, with each edit turn billed separately",
+    "完整歌曲 / 多轮编辑": "Full songs / multi-turn editing",
+    "$0.10/首": "$0.10/song",
+    "约 45 秒–5 分钟": "~45 sec – 5 min",
+    "最新旗舰（2026-12-15 GA，仅付费层）：48kHz 立体声生成，支持乐器参考音源与多轮编辑（延长 / 局部重绘 / 改风格 / 歌词编辑翻译 / 分轨增删替换）；每次请求与每次编辑均按 $0.10 计费，无免费层":
+        "Latest flagship (GA 2026-12-15, paid tier only): 48kHz stereo generation with instrumental reference conditioning and multi-turn editing (extend / inpaint a window / restyle / lyrics edit & translate / add, remove or swap stems); every request and every edit turn is billed at $0.10, with no free tier",
+    "上一代旗舰（2026-09 发布），全曲音乐生成与结构连贯性；被 lyria-4 取代，建议迁移":
+        "Previous-generation flagship (released 2026-09) for full-song music generation with structural coherence; superseded by lyria-4, migration recommended",
+    "上一代旗舰（Full Song），建议迁移 lyria-4":
+        "Previous-generation flagship (Full Song); migrate to lyria-4",
+    "高保真实时音乐生成，细粒度创作控制；2026-12-15 关停，无自动路由，迁移 lyria-4 / lyria-3.5 / lyria-3-clip-preview":
+        "High-fidelity realtime music generation with fine-grained creative control; shuts down 2026-12-15 with no automatic rerouting; migrate to lyria-4 / lyria-3.5 / lyria-3-clip-preview",
+    "<span class=\"ctx\">$0.10/首 · 支持多轮编辑</span>":
+        "<span class=\"ctx\">$0.10/song · multi-turn editing</span>",
+    "2026-12-15 关停，无自动路由，改用非实时 Lyria 4 / Lyria 3.5":
+        "Shuts down 2026-12-15 with no automatic rerouting; use non-realtime Lyria 4 / Lyria 3.5",
+})
+
 MISSING = []
 
 

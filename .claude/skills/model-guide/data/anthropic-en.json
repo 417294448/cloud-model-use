@@ -14,10 +14,10 @@
     "title": "Anthropic Claude Model Selection Guide 2026",
     "eyebrow": "ANTHROPIC CLAUDE MODEL SELECTION GUIDE · 2026",
     "h1": "Anthropic Claude Model Selection Guide",
-    "hero_desc": "Claude Opus / Sonnet / Haiku family · Fable 5.2 super-flagship · Opus 5.5 new flagship · 1M context across the 5.5 family · bilingual — Sources: Anthropic Claude Platform official docs <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/model-deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Model deprecations</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\" target=\"_blank\" rel=\"noopener noreferrer\">Models overview</a> (synced 2026-12-04)",
+    "hero_desc": "Claude Opus / Sonnet / Haiku family · Fable 5.2 super-flagship · Opus 5.6 / Sonnet 5.6 new flagship · 1M context across the 5.6 / 5.5 family · bilingual — Sources: Anthropic Claude Platform official docs <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/model-deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Model deprecations</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\" target=\"_blank\" rel=\"noopener noreferrer\">Models overview</a> (synced 2026-12-22)",
     "stats": [
       {
-        "num": "13",
+        "num": "15",
         "icon": "i-models",
         "label": "Models"
       },
@@ -33,9 +33,9 @@
       }
     ],
     "footer_title": "Anthropic Claude Model Selection Guide",
-    "footer_updated": "2026-12-04",
+    "footer_updated": "2026-12-22",
     "footer_rules": "opus = flagship & strongest · sonnet = balanced value · haiku = fast & budget · fable = super-flagship · higher version = newer · Batch at half price · cached input ~1/10",
-    "footer_sources": "Sources: Anthropic Claude Platform official docs <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/model-deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Model deprecations</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\" target=\"_blank\" rel=\"noopener noreferrer\">Models overview</a> (synced 2026-12-04)"
+    "footer_sources": "Sources: Anthropic Claude Platform official docs <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">Pricing</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/model-deprecations\" target=\"_blank\" rel=\"noopener noreferrer\">Model deprecations</a> · <a href=\"https://platform.claude.com/docs/en/about-claude/models/overview\" target=\"_blank\" rel=\"noopener noreferrer\">Models overview</a> (synced 2026-12-22)"
   },
   "legend": "default",
   "legend_overrides": {
@@ -57,7 +57,7 @@
         {
           "icon": "i-chat",
           "task": "Chat / Writing",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "icon": "i-brain",
@@ -72,22 +72,22 @@
         {
           "icon": "i-code",
           "task": "Coding / Agentic",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "icon": "i-target",
           "task": "Complex agents / Tool use",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "icon": "i-doc",
           "task": "Long-document understanding",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "icon": "i-eye",
           "task": "Image / PDF understanding",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "icon": "i-coin",
@@ -107,12 +107,12 @@
         {
           "icon": "i-monitor",
           "task": "Long output / Content generation",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "icon": "i-share",
           "task": "Batch offline jobs",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ]
     },
@@ -138,7 +138,7 @@
         [
           "Opus / Sonnet / Haiku",
           "Three series: flagship strongest / balanced value / fast & budget",
-          "claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5"
+          "claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5"
         ],
         [
           "claude- prefix",
@@ -157,8 +157,8 @@
         ],
         [
           "Version progression",
-          "Opus: 4.5 → 4.6 → 4.7 → 4.8 → 5 → 5.5; Sonnet: 4.5 → 4.6 → 5 → 5.5; Fable: 5 → 5.1 → 5.2; higher = newer",
-          "claude-opus-5 → claude-opus-5-5，claude-fable-5-1 → claude-fable-5-2"
+          "Opus: 4.5 → 4.6 → 4.7 → 4.8 → 5 → 5.5 → 5.6; Sonnet: 4.5 → 4.6 → 5 → 5.5 → 5.6; Fable: 5 → 5.1 → 5.2; higher = newer",
+          "claude-opus-5 → claude-opus-5-6，claude-fable-5-1 → claude-fable-5-2"
         ],
         [
           "-YYYYMMDD snapshot",
@@ -183,7 +183,7 @@
       "title": "Claude Current Models (Fable / Opus / Sonnet / Haiku)",
       "icon": "i-models",
       "nav": "Current models",
-      "desc": "Full spectrum of models currently on the API: Fable 5.2 is the 2026 super-flagship (released 2026-11-09, $8/$40), Opus 5.5 the current flagship ($4/$20), Sonnet 5.5 balanced value ($2/$10), Haiku 5.5 fast & budget ($0.10/$0.50 for ≤100K prompts). The 5.5 family supports 1M context / 128K output, text/image input and PDF/long documents; Batch at half price, cached input ~1/10. Prices in USD / 1M tokens",
+      "desc": "Full spectrum of models currently on the API: Fable 5.2 is the 2026 super-flagship (released 2026-11-09, $8/$40), Opus 5.6 the current flagship (released 2026-12-21, $4/$20), Sonnet 5.6 balanced value (released 2026-12-21, $2/$10), Haiku 5.5 fast & budget ($0.10/$0.50 for ≤100K prompts). The 5.6 / 5.5 family supports 1M context / 128K output, text/image input and PDF/long documents; Batch at half price, cached input ~1/10. Prices in USD / 1M tokens",
       "columns": [
         "Model ID",
         "Tier",
@@ -262,7 +262,7 @@
         ],
         [
           {
-            "id": "claude-opus-5-5",
+            "id": "claude-opus-5-6",
             "badges": [
               "NEW",
               "Rec"
@@ -278,7 +278,24 @@
             "hi": true
           },
           "128K",
-          "Opus 5.5 (released 2026-09-22): flagship for long-horizon Agentic coding / knowledge work; ~20% cheaper than Opus 5, cache reads as low as $0.20/MTok; $4/$20"
+          "Opus 5.6 (released 2026-12-21): new flagship for long-horizon Agentic coding / knowledge work; reinforcement learning improves reasoning and self-checking, scoring 56% on FrontierCode 2.0 at medium effort (Opus 5.5: 31%) at lower cost per run; like Sonnet 5.6, uses always-on preserved thinking that cannot be disabled plus summarized thinking; $4/$20 (same price as the previous generation)"
+        ],
+        [
+          {
+            "id": "claude-opus-5-5",
+            "badges": []
+          },
+          "flagship",
+          "high",
+          5,
+          3,
+          "1M",
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "128K",
+          "Opus 5.5 (released 2026-09-22, still available): previous-generation flagship for long-horizon Agentic coding / knowledge work; superseded by Opus 5.6 at the same price; upgrade for new projects; $4/$20"
         ],
         [
           {
@@ -350,7 +367,7 @@
         ],
         [
           {
-            "id": "claude-sonnet-5-5",
+            "id": "claude-sonnet-5-6",
             "badges": [
               "NEW",
               "Rec"
@@ -366,7 +383,24 @@
             "hi": true
           },
           "128K",
-          "Sonnet 5.5 (released 2026-09-28): 30%+ faster than Sonnet 5 at lower per-task cost; coding & Agentic near Opus; $2/$10"
+          "Sonnet 5.6 (released 2026-12-21): the best combination of speed and intelligence for well-scoped coding / agent / enterprise workloads; like Opus 5.6, uses always-on preserved thinking that cannot be disabled plus summarized thinking; $2/$10 (same price as the previous generation)"
+        ],
+        [
+          {
+            "id": "claude-sonnet-5-5",
+            "badges": []
+          },
+          "balanced",
+          "high",
+          4,
+          4,
+          "1M",
+          {
+            "v": "1M",
+            "hi": true
+          },
+          "128K",
+          "Sonnet 5.5 (released 2026-09-28, still available): previous-generation balanced-value model; superseded by Sonnet 5.6 at the same price; upgrade for new projects; $2/$10"
         ],
         [
           {
@@ -444,7 +478,7 @@
       "title": "Retired / Deprecated Models & Migration Guide",
       "icon": "i-circle-off",
       "nav": "Retired",
-      "desc": "These Claude API models are retired or deprecated (retired requests return 404, no grace period); migrate per official recommendation. Source: Anthropic official model deprecations page (synced 2026-12-04)",
+      "desc": "These Claude API models are retired or deprecated (retired requests return 404, no grace period); migrate per official recommendation. Source: Anthropic official model deprecations page (synced 2026-12-22)",
       "table_class": "deprecated",
       "columns": [
         "Model ID",
@@ -468,7 +502,7 @@
           },
           "deprecated",
           "2027-01-22",
-          "claude-opus-5-5",
+          "claude-opus-5-6",
           "Deprecated; migrate before retirement"
         ],
         [
@@ -478,7 +512,7 @@
           },
           "retired",
           "2026-11-30",
-          "claude-sonnet-5-5",
+          "claude-sonnet-5-6",
           "Retired; migrate directly"
         ],
         [
@@ -628,8 +662,8 @@
             "icon": "i-chat",
             "text": "Chat / Writing"
           },
-          "claude-sonnet-5-5",
-          "claude-opus-5-5",
+          "claude-sonnet-5-6",
+          "claude-opus-5-6",
           "<span class=\"plain\">$2/$10 · balanced value</span>"
         ],
         [
@@ -638,7 +672,7 @@
             "text": "Complex reasoning / Math"
           },
           "claude-fable-5-2",
-          "claude-opus-5-5",
+          "claude-opus-5-6",
           "<span class=\"tag t-teal\"><svg class=\"ic\"><use href=\"#i-brain\"/></svg><span class=\"dots\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i></span>Top</span>"
         ],
         [
@@ -646,9 +680,9 @@
             "icon": "i-code",
             "text": "Coding / Agentic"
           },
-          "claude-opus-5-5",
-          "claude-sonnet-5-5",
-          "<span class=\"mono-dim\">Long-horizon Agentic coding · 20% cheaper</span>"
+          "claude-opus-5-6",
+          "claude-sonnet-5-6",
+          "<span class=\"mono-dim\">Long-horizon Agentic coding · FrontierCode 2.0 56%</span>"
         ],
         [
           {
@@ -656,7 +690,7 @@
             "text": "Extreme long-horizon autonomous tasks"
           },
           "claude-fable-5-2",
-          "claude-opus-5-5",
+          "claude-opus-5-6",
           "<span class=\"mono-dim\">thinking always on · effort default high</span>"
         ],
         [
@@ -665,8 +699,8 @@
             "text": "Long-document understanding",
             "note": "~1M tokens"
           },
-          "claude-opus-5-5",
-          "claude-sonnet-5-5",
+          "claude-opus-5-6",
+          "claude-sonnet-5-6",
           "<span class=\"ctx hi\">1M context</span>"
         ],
         [
@@ -674,8 +708,8 @@
             "icon": "i-eye",
             "text": "Image / PDF understanding"
           },
-          "claude-opus-5-5",
-          "claude-sonnet-5-5",
+          "claude-opus-5-6",
+          "claude-sonnet-5-6",
           "<div class=\"mods\"><span class=\"tag mod-ico\" title=\"Image\"><svg class=\"ic\"><use href=\"#i-image\"/></svg></span><span class=\"tag mod-ico\" title=\"PDF\"><svg class=\"ic\"><use href=\"#i-doc\"/></svg></span></div> all models"
         ],
         [
@@ -684,7 +718,7 @@
             "text": "High-throughput, low cost"
           },
           "claude-haiku-5-5",
-          "claude-sonnet-5-5",
+          "claude-sonnet-5-6",
           "<span class=\"plain\">$0.10/$0.50 · fastest</span>"
         ],
         [
@@ -693,7 +727,7 @@
             "text": "Low-latency realtime assistant"
           },
           "claude-haiku-5-5",
-          "claude-sonnet-5-5",
+          "claude-sonnet-5-6",
           "<span class=\"mono-dim\">Haiku fast response</span>"
         ],
         [
@@ -701,7 +735,7 @@
             "icon": "i-share",
             "text": "Batch offline jobs"
           },
-          "claude-sonnet-5-5",
+          "claude-sonnet-5-6",
           "claude-haiku-5-5",
           "<span class=\"mono-dim\">Batch API at half price</span>"
         ]

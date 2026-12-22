@@ -1,7 +1,7 @@
 # cloud-model-use
 
 [![Pages: 14](https://img.shields.io/badge/pages-14-0e7490)](#project-structure)
-[![Models: 460+](https://img.shields.io/badge/models-460%2B-0d9463)](#project-structure)
+[![Models: 470+](https://img.shields.io/badge/models-470%2B-0d9463)](#project-structure)
 [![Vendors: 7](https://img.shields.io/badge/vendors-7-2563eb)](#project-structure)
 [![Languages: zh / en](https://img.shields.io/badge/languages-zh%20%2F%20en-f4f6f8)](#internationalization)
 

@@ -165,6 +165,26 @@ TRANSLATE = {
     'GA': 'GA', '正式版': 'GA',
 }
 
+TRANSLATE.update({
+    'Kimi K3.2 Flash / K3.1 Pro / K3 全系解析 · 1M 上下文 · 原生视觉理解 · 思考常开 + reasoning_effort · K2 系列退役迁移 — 数据来源：<a href="https://platform.kimi.ai/docs/models" target="_blank" rel="noopener noreferrer">官方模型清单</a> · <a href="https://platform.kimi.ai/docs/pricing/chat" target="_blank" rel="noopener noreferrer">推理价格</a> · <a href="https://platform.kimi.ai/docs/api/models-overview" target="_blank" rel="noopener noreferrer">参数对照</a>（2026-12-22 同步）· 推理 / 速度档位为编辑性估计（官方无分级格数）':
+        'Full Kimi K3.2 Flash / K3.1 Pro / K3 lineup · 1M context · native visual understanding · always-on thinking with reasoning_effort · K2 retirement & migration — Sources: <a href="https://platform.kimi.ai/docs/models" target="_blank" rel="noopener noreferrer">official model list</a> · <a href="https://platform.kimi.ai/docs/pricing/chat" target="_blank" rel="noopener noreferrer">inference pricing</a> · <a href="https://platform.kimi.ai/docs/api/models-overview" target="_blank" rel="noopener noreferrer">parameter reference</a> (synced 2026-12-22) · Reasoning / speed tiers are editorial estimates (no official grids)',
+    '数据来源：<a href="https://platform.kimi.ai/docs/models" target="_blank" rel="noopener noreferrer">Kimi 官方模型清单</a> · <a href="https://platform.kimi.ai/docs/pricing/chat" target="_blank" rel="noopener noreferrer">推理价格</a> · <a href="https://platform.kimi.ai/docs/api/models-overview" target="_blank" rel="noopener noreferrer">模型参数对照</a> · <a href="https://platform.kimi.ai/docs/pricing/batch" target="_blank" rel="noopener noreferrer">Batch 价格</a>（2026-12-22 同步）':
+        'Sources: <a href="https://platform.kimi.ai/docs/models" target="_blank" rel="noopener noreferrer">Kimi official model list</a> · <a href="https://platform.kimi.ai/docs/pricing/chat" target="_blank" rel="noopener noreferrer">inference pricing</a> · <a href="https://platform.kimi.ai/docs/api/models-overview" target="_blank" rel="noopener noreferrer">model parameter reference</a> · <a href="https://platform.kimi.ai/docs/pricing/batch" target="_blank" rel="noopener noreferrer">Batch pricing</a> (synced 2026-12-22)',
+    'kimi-k3.1-pro = 当前最强旗舰 · kimi-k3.2-flash = 首款 Flash 高吞吐低成本模型 · -highspeed = 同智能 2-3× 速度 · kimi-k3 = 上一代开源旗舰 · K3 全系 1M 上下文 + 思考常开（reasoning_effort 调深度）· K2 系列 2026 年 12 月底退役 · 价格为 USD / 1M tokens':
+        'kimi-k3.1-pro = most capable flagship · kimi-k3.2-flash = first Flash model for high-throughput, low-cost workloads · -highspeed = same intelligence at 2-3× speed · kimi-k3 = previous open-source flagship · all K3 models: 1M context + always-on thinking (depth via reasoning_effort) · K2 series retires end of Dec 2026 · prices in USD / 1M tokens',
+    '高频低成本 / 高吞吐': 'High-frequency, low-cost / high throughput',
+    '高吞吐 / 低成本': 'High throughput / low cost',
+    '首款 Flash': 'First Flash model',
+    'K3.2 系列首款 Flash 模型，主打速度与成本效率（1M 上下文）':
+        'First Flash model of the K3.2 line, focused on speed and cost efficiency (1M context)',
+    '当前在售的 K3 系列（kimi-k3.2-flash / k3.1-pro / k3）：全系 1,048,576 tokens 上下文、原生视觉理解（文本 / 图像 / 视频输入）、思考常开不可关，推理深度由 reasoning_effort 调节（kimi-k3.2-flash 支持 low / medium / high / xhigh / max，其余为 low / high / max，默认均为 max）；上下文缓存自动开启（默认 TTL 5m），命中按缓存输入价计费、写入按 5m / 1h 分档；kimi-k3.1-pro 与 kimi-k3 支持 Batch（标准价 60%），kimi-k3.2-flash 暂未列入 Batch 与公开 API，需联系销售开通':
+        'Current K3 series sold on the API (kimi-k3.2-flash / k3.1-pro / k3): 1,048,576-token context across the board, native visual understanding (text / image / video input), always-on thinking that cannot be disabled, depth tuned via reasoning_effort (kimi-k3.2-flash supports low / medium / high / xhigh / max; the others low / high / max; default max); context caching is enabled automatically (default TTL 5m), hits billed at the cached-input price and writes billed by 5m / 1h TTL tier; kimi-k3.1-pro and kimi-k3 support Batch at 60% of the standard price, while kimi-k3.2-flash is not yet listed for Batch or the public API and requires contacting sales for access',
+    'Kimi 首款 Flash 模型（2026-12-22 发布）：面向日常高频、低延迟与高吞吐场景；输入 $0.30 / 输出 $1.20，缓存输入 $0.006（较普通输入便宜 98%），缓存写入 5m $0.30 / 1h $0.60，全 1M 上下文统一计价；思考常开不可关，<span class="mono-dim">reasoning_effort</span> 支持 low / medium / high / xhigh / max（默认 max）；<span class="mono-dim">max_completion_tokens</span> 默认 128K、最高 1M；目前需联系销售开通，暂未全面上线 API；推理 / 速度档位为编辑性估计':
+        'Kimi\'s first Flash model (released 2026-12-22) for high-frequency, latency-sensitive and high-throughput everyday workloads; input $0.30 / output $1.20, cached input $0.006 (98% less than uncached input), cache writes 5m $0.30 / 1h $0.60, flat pricing across the full 1M context; thinking is always on and cannot be disabled, <span class="mono-dim">reasoning_effort</span> supports low / medium / high / xhigh / max (default max); <span class="mono-dim">max_completion_tokens</span> defaults to 128K and can be raised to 1M; currently requires contacting sales and is not yet generally available on the API; reasoning / speed tiers are editorial estimates',
+    '<span class="tag t-teal">1M 上下文</span> <span class="mono-dim">$0.30 / $1.20</span>':
+        '<span class="tag t-teal">1M context</span> <span class="mono-dim">$0.30 / $1.20</span>',
+})
+
 MISSING = []
 
 
