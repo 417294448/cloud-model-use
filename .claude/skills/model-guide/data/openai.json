@@ -14,13 +14,13 @@
     "title": "OpenAI 模型选择指南 2026",
     "eyebrow": "OPENAI MODEL SELECTION GUIDE · 2026",
     "h1": "OpenAI 模型选择指南",
-    "hero_desc": "100+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-22 同步）",
+    "hero_desc": "100+ 模型全解析 · 多模态能力 · 推理强度 · 上下文窗口 · 价格档位 — 数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-29 同步）",
     "home_href": "./index.html",
     "home_title": "返回模型价格对比工具",
     "home_label": "对比工具",
     "stats": [
       {
-        "num": "101",
+        "num": "102",
         "icon": "i-models",
         "label": "收录模型"
       },
@@ -36,9 +36,9 @@
       }
     ],
     "footer_title": "OpenAI 模型选择指南",
-    "footer_updated": "2026-12-22",
+    "footer_updated": "2026-12-29",
     "footer_rules": "版本号越大越新 · mini = 省钱 · pro = 增强 · codex = 编程 · nano = 极速 · o 系列 = 推理 · realtime = 实时音频",
-    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-22 同步）"
+    "footer_sources": "数据来源：<a href=\"https://platform.openai.com/docs/models\" target=\"_blank\" rel=\"noopener noreferrer\">OpenAI 官方文档</a> · <a href=\"https://learn.microsoft.com/zh-cn/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure\" target=\"_blank\" rel=\"noopener noreferrer\">Azure AI Foundry 文档</a> · <a href=\"https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule\" target=\"_blank\" rel=\"noopener noreferrer\">Azure 模型退役计划</a>（2026-12-29 同步）"
   },
   "sections": [
     {
@@ -106,7 +106,7 @@
         {
           "icon": "i-eye",
           "task": "安全攻防研究",
-          "model": "gpt-6-cyber"
+          "model": "gpt-6.2-cyber"
         }
       ],
       "nav": "快速选型"
@@ -141,7 +141,7 @@
         [
           "-cyber",
           "网络安全攻防专用（Daybreak）",
-          "gpt-6-cyber, gpt-5.6-cyber"
+          "gpt-6.2-cyber, gpt-6-cyber, gpt-5.6-cyber"
         ],
         [
           "-mini",
@@ -221,7 +221,7 @@
       "id": "frontier",
       "title": "Frontier 前沿模型",
       "icon": "i-spark",
-      "desc": "OpenAI 最先进的模型，推荐用于大多数任务。GPT-6.3 系列（2026-12）为最新旗舰，同时支持 Chat Completions 与 Responses API；GPT-Ada（2026-12-21）为 Voyager 邀请制前沿模型，无公开定价与 ChatGPT 入口；GPT-5.x 及更早模型正陆续弃用/退役，请按页末弃用表规划迁移。",
+      "desc": "OpenAI 最先进的模型，推荐用于大多数任务。GPT-6.3 系列（2026-12）为最新旗舰，同时支持 Chat Completions 与 Responses API；GPT-6.2 Cyber（2026-12-21）为 Daybreak Red 网络安全专用模型；GPT-Ada（2026-12-21）为 Voyager 邀请制前沿模型，无公开定价与 ChatGPT 入口；GPT-5.x 及更早模型正陆续弃用/退役，请按页末弃用表规划迁移。",
       "kind": "table",
       "columns": [
         "模型 ID",
@@ -445,10 +445,30 @@
         ],
         [
           {
-            "id": "gpt-6-cyber",
+            "id": "gpt-6.2-cyber",
             "badges": [
               "NEW"
             ]
+          },
+          "flagship",
+          "expensive",
+          [
+            "text"
+          ],
+          5,
+          4,
+          {
+            "v": "1.05M",
+            "hi": true
+          },
+          "922K",
+          "128K",
+          "GPT-6.2 Cyber（2026-12-21）：Daybreak Red 最强网络安全模型，用于漏洞挖掘、补丁验证与二进制逆向；需 Daybreak Red 授权，仅 Responses API，文本输入输出，$40/$200（>272K 输入 $80/$300）"
+        ],
+        [
+          {
+            "id": "gpt-6-cyber",
+            "badges": []
           },
           "flagship",
           "expensive",
@@ -464,7 +484,7 @@
           },
           "922K",
           "128K",
-          "GPT-6 网络安全专用（Daybreak Red），需单独申请访问，$20/$100"
+          "GPT-6 网络安全专用（Daybreak Red），已被 GPT-6.2 Cyber 取代；需单独申请访问，$20/$100"
         ],
         [
           {
@@ -3820,10 +3840,10 @@
             "text": "网络安全研究"
           },
           {
-            "id": "gpt-6-cyber",
+            "id": "gpt-6.2-cyber",
             "badges": []
           },
-          "gpt-5.6-cyber",
+          "gpt-6-cyber, gpt-5.6-cyber",
           {
             "t": "mono",
             "v": "需 Daybreak Red 授权"
